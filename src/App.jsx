@@ -1,17 +1,17 @@
 import './App.css'
 import Home from "../src/pages/Home";
+import { Route, Routes } from "react-router-dom";
 
 function App() {
 
-
   return (
-    <>
-      <div>
-        <h1 className="text-2xl font-bold text-[red]">hello welcome to iserviceweb...</h1>
-        <Home/>
-      </div> 
-    </>
-  )
+
+        <Routes>
+          <Route path="/" element={<Home />} />
+        </Routes>
+
+   
+  );
 }
 
 export default App
