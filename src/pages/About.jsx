@@ -3,7 +3,9 @@ import { Link } from "react-router-dom";
 
 function About() {
   return (
-    <div><Link to="/home">Return Home</Link></div>
+    <div className='text-2xl text-red-500'>
+      <Link to="/">Return Home</Link>
+    </div>
   )
 }
 
