@@ -5,10 +5,10 @@ function Home() {
   return (
     <div className="">
       {" "}
-      <h1 className="text-2xl font-bold text-[red]">
+      <h1 className=" p-2 text-2xl font-bold text-[red]">
         hello welcome to iserviceweb
       </h1>
-      <NavBar/>
+      <NavBar />
     </div>
   );
 }
