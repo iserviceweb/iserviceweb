@@ -1,4 +1,3 @@
-import "./App.css";
 import Home from "../src/pages/Home";
 import About from "./pages/About";
 import Technology from "./pages/Technology";

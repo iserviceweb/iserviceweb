@@ -17,7 +17,7 @@ function Intro() {
             }}
           />
         </div>
-        <div className="mx-auto max-w-2xl py-32 sm:py-48 lg:py-56">
+        <div className="mx-auto max-w-2xl py-28 sm:py-44 lg:py-52">
           {/* <div className="hidden sm:mb-8 sm:flex sm:justify-center">
             <div className="relative rounded-full px-3 py-1 text-sm leading-6 text-gray-600 ring-1 ring-gray-900/10 hover:ring-gray-900/20">
               Announcing our next round of funding.{" "}
@@ -29,9 +29,9 @@ function Intro() {
           </div> */}
           <div className="text-center">
             <h1 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl">
-              Enhance Your Online Presence
+              Enhance Your Online Presence today
             </h1>
-            <p className="mt-6 text-lg leading-8 text-gray-600">
+            <p className="mt-6 text-lg leading-8 text-gray-600 font-[montserrat]">
               Welcome to iserviceweb, your trusted partner in web services. We
               specialize in creating, maintaining, and optimizing websites to
               help businesses thrive in the digital world. Our commitment to
