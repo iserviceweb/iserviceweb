@@ -36,9 +36,9 @@ function NavBar() {
 
     // </div>
 
-    <div className="bg-white">
+    <div className="bg-white ">
       <header className="absolute inset-x-0 top-0 z-50">
-        <div className="flex lg:flex-1 justify-center bg-[#3ab7ff5a]">
+        <div className="flex lg:flex-1 justify-center bg-[#3ab3ff5a]">
           <span className="sr-only">company logo</span>
           <a href="/" className="-m-1.5 p-1.5">
             <img
@@ -47,7 +47,7 @@ function NavBar() {
               alt="iserviceweb logo"
             />
           </a>
-          <h1 className="p-2 text-2xl font-bold text-[#030303]">
+          <h1 className="p-2 max-sm:text-xl text-2xl text-center font-bold text-[#030303]">
             Welcome to iserviceweb
           </h1>
         </div>
@@ -67,7 +67,7 @@ function NavBar() {
               <Bars3Icon className="h-6 w-6" aria-hidden="true" />
             </button>
           </div>
-          <div className="hidden lg:flex lg:gap-x-12">
+          <div className="hidden lg:flex lg:gap-x-12 font-[montserrat]">
             {NAV_LINKS.map((item) => (
               <a
                 key={item.name}
@@ -78,7 +78,7 @@ function NavBar() {
               </a>
             ))}
           </div>
-      
+
           <div className="hidden lg:flex lg:flex-1 lg:justify-end">
             {/* <a
               href="#"
@@ -87,7 +87,6 @@ function NavBar() {
               Log in <span aria-hidden="true">&rarr;</span>
             </a> */}
           </div>
-          
         </nav>
         <Dialog
           as="div"
@@ -117,7 +116,7 @@ function NavBar() {
             </div>
             <div className="mt-6 flow-root">
               <div className="-my-6 divide-y divide-gray-500/10">
-                <div className="space-y-2 py-6">
+                <div className="space-y-2 py-6 font-[montserrat]">
                   {NAV_LINKS.map((item) => (
                     <a
                       key={item.name}
