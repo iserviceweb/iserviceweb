@@ -1,8 +1,9 @@
 import React from "react";
-// import { Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 // import About from "../pages/About";
 // import Technology from "../pages/Technology";
 // import Contact from "../pages/Contact";
+import Home from "../pages/Home";
 import company_logo from "../assets/isw_icon.png"
 import { useState } from "react";
 import { Dialog } from "@headlessui/react";
@@ -13,28 +14,17 @@ function NavBar() {
 
   const NAV_LINKS = [
     { name: "Home", path: "/", component: "" },
-    { name: "Services", path: "/services", component: "" },
-    { name: "About Us", path: "/about", component: "" },
-    { name: "Contact", path: "/contact", component: "" },
-    { name: "Request Service", path: "request-service", component: "" },
-    { name: "Testimonials", path: "/testimonials", component: "" },
-    { name: "Blogs", path: "/blogs", component: "" },
-    { name: "FAQ", path: "/faq", component: "" },
-    { name: "Privacy Policy", path: "/privacy-policy", component: "" },
+    { name: "Services", path: "/", component: "" },
+    { name: "About Us", path: "/", component: "" },
+    { name: "Contact", path: "/", component: "" },
+    { name: "Request Service", path: "/", component: "" },
+    { name: "Testimonials", path: "/", component: "" },
+    { name: "Blogs", path: "/", component: "" },
+    { name: "FAQ", path: "/", component: "" },
+    { name: "Privacy Policy", path: "/", component: "" },
   ];
 
   return (
-    // <div className="bg-slate-500 w-full p-3 flex justify-evenly border-2 border-red-400">
-    //   {NAV_LINKS.map((link) => {
-    //     return (
-    //       <Link to={link.path} key={link.id}>
-    //        {link.name}
-    //       </Link>
-
-    //     );
-    //   })}
-
-    // </div>
 
     <div className="bg-white ">
       <header className="absolute inset-x-0 top-0 z-50">
@@ -69,13 +59,13 @@ function NavBar() {
           </div>
           <div className="hidden lg:flex lg:gap-x-12 font-[montserrat]">
             {NAV_LINKS.map((item) => (
-              <a
+              <Link
                 key={item.name}
-                href={item.href}
+                to={item.path}
                 className="text-sm font-semibold leading-6 text-gray-900"
               >
                 {item.name}
-              </a>
+              </Link>
             ))}
           </div>
 
@@ -118,13 +108,14 @@ function NavBar() {
               <div className="-my-6 divide-y divide-gray-500/10">
                 <div className="space-y-2 py-6 font-[montserrat]">
                   {NAV_LINKS.map((item) => (
-                    <a
+                    <Link
                       key={item.name}
-                      href={item.href}
+                      to={item.path}
                       className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
                     >
                       {item.name}
-                    </a>
+                    </Link>
+ 
                   ))}
                 </div>
                 <div className="py-6">
