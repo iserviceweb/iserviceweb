@@ -69,7 +69,7 @@ function Footer() {
                 </li>
                 <li>
                   <a
-                    href="https://tailwindcss.com/"
+                    href="/"
                     className="hover:underline"
                   >
                     Email

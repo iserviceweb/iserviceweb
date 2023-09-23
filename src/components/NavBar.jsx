@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 // import About from "../pages/About";
 // import Technology from "../pages/Technology";
 // import Contact from "../pages/Contact";
-import Home from "../pages/Home";
+// import Home from "../pages/Home";
 import company_logo from "../assets/isw_icon.png"
 import { useState } from "react";
 import { Dialog } from "@headlessui/react";
@@ -13,15 +13,15 @@ function NavBar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const NAV_LINKS = [
-    { name: "Home", path: "/", component: "" },
-    { name: "Services", path: "/", component: "" },
-    { name: "About Us", path: "/", component: "" },
-    { name: "Contact", path: "/", component: "" },
-    { name: "Request Service", path: "/", component: "" },
-    { name: "Testimonials", path: "/", component: "" },
-    { name: "Blogs", path: "/", component: "" },
-    { name: "FAQ", path: "/", component: "" },
-    { name: "Privacy Policy", path: "/", component: "" },
+    { name: "Home", href: "/", component: "" },
+    { name: "Services", href: "/", component: "" },
+    { name: "About Us", href: "/", component: "" },
+    { name: "Contact", href: "/", component: "" },
+    { name: "Request Service", href: "/", component: "" },
+    { name: "Testimonials", href: "/", component: "" },
+    { name: "Blogs", href: "/", component: "" },
+    { name: "FAQ", href: "/", component: "" },
+    { name: "Privacy Policy", href: "/", component: "" },
   ];
 
   return (
@@ -59,13 +59,13 @@ function NavBar() {
           </div>
           <div className="hidden lg:flex lg:gap-x-12 font-[montserrat]">
             {NAV_LINKS.map((item) => (
-              <Link
+              <a
                 key={item.name}
-                to={item.path}
+                href={item.href}
                 className="text-sm font-semibold leading-6 text-gray-900"
               >
                 {item.name}
-              </Link>
+              </a>
             ))}
           </div>
 
@@ -108,13 +108,13 @@ function NavBar() {
               <div className="-my-6 divide-y divide-gray-500/10">
                 <div className="space-y-2 py-6 font-[montserrat]">
                   {NAV_LINKS.map((item) => (
-                    <Link
+                    <a
                       key={item.name}
-                      to={item.path}
+                      href={item.href}
                       className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
                     >
                       {item.name}
-                    </Link>
+                    </a>
  
                   ))}
                 </div>
