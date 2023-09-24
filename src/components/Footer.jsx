@@ -1,5 +1,5 @@
 import React from "react";
-import company_logo from "../assets/isw_icon.png";
+import logo from "../assets/isw_icon.png";
 
 function Footer() {
   return (
@@ -9,16 +9,16 @@ function Footer() {
           <div className="mb-6 md:mb-0">
             <a href="/" className="flex items-center">
               <img
-                src={company_logo}
+                src={logo}
                 className="h-16 mr-3"
                 alt="iserviceweb Logo"
               />
-              <span className="self-center text-2xl font-semibold whitespace-nowrap dark:text-white">
+              <span className="self-center text-2xl max-sm:text-[1.2rem] font-semibold whitespace-nowrap dark:text-white">
                 iserviceweb
               </span>
             </a>
           </div>
-          <div className="grid grid-cols-2 gap-8 sm:gap-6 sm:grid-cols-3 font-[montserrat]">
+          <div className="grid grid-cols-2 gap-8 sm:gap-6 sm:grid-cols-3 font-[montserrat] max-sm:text-[.879rem]">
             <div>
               <h2 className="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">
                 Company
@@ -68,10 +68,7 @@ function Footer() {
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="/"
-                    className="hover:underline"
-                  >
+                  <a href="/" className="hover:underline">
                     Email
                   </a>
                 </li>

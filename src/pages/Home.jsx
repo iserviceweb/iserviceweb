@@ -1,10 +1,9 @@
-import React from 'react'
-import NavBar from '../components/NavBar';
-import Intro from '../components/Intro';
-import FeatureService from '../components/FeatureService';
-import Testimonial from '../components/Testimonial';
-import Contact from '../components/Contact';
-import Footer from '../components/Footer';
+import React from "react";
+
+import Intro from "../components//Intro";
+import FeatureService from "../components//FeatureService";
+import Testimonial from "../components//Testimonial";
+import Contact from "../components//Contact";
 
 function Home() {
   return (
@@ -17,4 +16,4 @@ function Home() {
   );
 }
 
-export default Home
+export default Home;
