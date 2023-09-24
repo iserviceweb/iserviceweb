@@ -1,4 +1,4 @@
-import Home from "../src/pages/Home";
+import Home from "./pages/Home";
 import About from "./pages/About";
 import Services from "./pages/Services";
 import Technology from "./pages/Technology";

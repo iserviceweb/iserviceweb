@@ -5,11 +5,11 @@ import ServiceIntro from '../components/ServiceIntro';
 
 function Services() {
   return (
-    <div>
-      <ServiceIntro/>
-      <ServiceSection/>
+    <div className="">
+      <ServiceIntro />
+      <ServiceSection />
     </div>
   );
 }
 
-export default Services
+export default Services;
