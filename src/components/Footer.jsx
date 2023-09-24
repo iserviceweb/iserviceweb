@@ -1,4 +1,3 @@
-import React from "react";
 import logo from "../assets/isw_icon.png";
 
 function Footer() {
