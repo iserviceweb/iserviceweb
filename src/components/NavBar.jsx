@@ -1,44 +1,44 @@
 import React from "react";
-import { Link } from "react-router-dom";
+// import { Link } from "react-router-dom";
 // import About from "../pages/About";
 // import Technology from "../pages/Technology";
 // import Contact from "../pages/Contact";
 // import Home from "../pages/Home";
-import company_logo from "../assets/isw_icon.png"
+import logo from "../assets/isw_icon.png"; 
 import { useState } from "react";
 import { Dialog } from "@headlessui/react";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 
 function NavBar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+ 
 
   const NAV_LINKS = [
-    { name: "Home", href: "/", component: "" },
-    { name: "Services", href: "/", component: "" },
-    { name: "About Us", href: "/", component: "" },
-    { name: "Contact", href: "/", component: "" },
-    { name: "Request Service", href: "/", component: "" },
-    { name: "Testimonials", href: "/", component: "" },
-    { name: "Blogs", href: "/", component: "" },
-    { name: "FAQ", href: "/", component: "" },
-    { name: "Privacy Policy", href: "/", component: "" },
+    { name: "Home", href: "/" },
+    { name: "Services", href: "/services"},
+    { name: "About Us", href: "/" },
+    { name: "Contact", href: "/" },
+    { name: "Request Service", href: "/" },
+    { name: "Testimonials", href: "/" },
+    { name: "Blogs", href: "/" },
+    { name: "FAQ", href: "/" },
+    { name: "Privacy Policy", href: "/" },
   ];
 
   return (
-
     <div className="bg-white ">
       <header className="absolute inset-x-0 top-0 z-50">
-        <div className="flex lg:flex-1 justify-center bg-[#3ab3ff5a]">
+        <div className="flex lg:flex-1 justify-center bg-[#00b2f9a0]">
           <span className="sr-only">company logo</span>
           <a href="/" className="-m-1.5 p-1.5">
             <img
               className="h-[3rem] w-auto"
-              src={company_logo}
+              src={logo}
               alt="iserviceweb logo"
             />
           </a>
           <h1 className="p-2 max-sm:text-xl text-2xl text-center font-bold text-[#030303]">
-            Welcome to iserviceweb
+            iserviceweb
           </h1>
         </div>
         <nav
@@ -88,12 +88,15 @@ function NavBar() {
           <Dialog.Panel className="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
             <div className="flex items-center justify-between">
               <a href="#" className="-m-1.5 p-1.5">
-                <span className="sr-only">Your Company</span>
-                <img
-                  className="h-[3rem] w-auto"
-                  src={company_logo}
-                  alt="iserviceweb logo"
-                />
+                <div className="flex justify-between items-center ">
+                  <span className="sr-only">Your Company</span>
+                  <img
+                    className="h-[3rem] w-auto"
+                    src={logo}
+                    alt="iserviceweb logo"
+                  />
+                  <span className="px-2">iserviceweb</span>
+                </div>
               </a>
               <button
                 type="button"
@@ -115,7 +118,6 @@ function NavBar() {
                     >
                       {item.name}
                     </a>
- 
                   ))}
                 </div>
                 <div className="py-6">
