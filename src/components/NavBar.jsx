@@ -4,25 +4,24 @@ import React from "react";
 // import Technology from "../pages/Technology";
 // import Contact from "../pages/Contact";
 // import Home from "../pages/Home";
-import logo from "../assets/isw_icon.png"; 
+import logo from "../assets/isw_icon.png";
 import { useState } from "react";
 import { Dialog } from "@headlessui/react";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 
 function NavBar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
- 
 
   const NAV_LINKS = [
     { name: "Home", href: "/" },
-    { name: "Services", href: "/services"},
-    { name: "About Us", href: "/" },
+    { name: "Services", href: "/services" },
+    { name: "About ", href: "/" },
     { name: "Contact", href: "/" },
     { name: "Request Service", href: "/" },
     { name: "Testimonials", href: "/" },
     { name: "Blogs", href: "/" },
     { name: "FAQ", href: "/" },
-    { name: "Privacy Policy", href: "/" },
+    { name: "Privacy", href: "/" },
   ];
 
   return (
@@ -37,7 +36,7 @@ function NavBar() {
               alt="iserviceweb logo"
             />
           </a>
-          <h1 className="p-2 max-sm:text-xl text-2xl text-center font-bold text-[#030303]">
+          <h1 className="p-2 max-sm:text-xl text-2xl text-center font-normal text-[#030303]">
             iserviceweb
           </h1>
         </div>

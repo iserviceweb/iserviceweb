@@ -59,7 +59,7 @@ function Testimonials() {
   return (
     <section className="relative isolate overflow-hidden bg-white px-6 py-20 sm:py-20 lg:px-8">
       <div className="lg:max-w-auto text-center">
-        <p className="mt-2 text-3xl max-sm:text-[1.72rem] text-center font-bold tracking-tight text-gray-900 sm:text-4xl">
+        <p className="mt-2 max-sm:text-[1.72rem] font-normal tracking-tighter text-gray-900 sm:text-3xl">
           What Our Clients Say
         </p>
         <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 font-[montserrat]">
