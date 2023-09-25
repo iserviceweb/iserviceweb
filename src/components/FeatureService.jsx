@@ -36,7 +36,7 @@ export default function Example() {
               <h2 className="text-base font-semibold leading-7 text-[#00b1f9] font-[montserrat]">
                 work smarter
               </h2>
-              <p className="mt-2 text-3xl max-sm:text-[1.72rem] font-bold tracking-tight text-gray-900 sm:text-4xl">
+              <p className="mt-2 max-sm:text-[1.72rem] font-normal tracking-tighter text-gray-900 sm:text-3xl">
                 Stay Ahead with Modern Web Solutions
               </p>
               <p className="mt-6 text-lg leading-8 max-sm:text-[1rem] text-gray-600 font-[montserrat]">
