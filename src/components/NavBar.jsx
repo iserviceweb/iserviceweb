@@ -1,5 +1,5 @@
 import React from "react";
-// import { Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 // import About from "../pages/About";
 // import Technology from "../pages/Technology";
 // import Contact from "../pages/Contact";
@@ -13,15 +13,15 @@ function NavBar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const NAV_LINKS = [
-    { name: "Home", href: "/" },
-    { name: "Services", href: "/services" },
-    { name: "About ", href: "/" },
-    { name: "Contact", href: "/" },
-    { name: "Request Service", href: "/" },
-    { name: "Testimonials", href: "/" },
-    { name: "Blogs", href: "/" },
-    { name: "FAQ", href: "/" },
-    { name: "Privacy", href: "/" },
+    { name: "Home", to: "/" },
+    { name: "Services", to: "/services" },
+    { name: "About ", to: "/" },
+    { name: "Contact", to: "/" },
+    { name: "Request Service", to: "/" },
+    { name: "Testimonials", to: "/" },
+    { name: "Blogs", to: "/" },
+    { name: "FAQ", to: "/" },
+    { name: "Privacy", to: "/" },
   ];
 
   return (
@@ -29,13 +29,13 @@ function NavBar() {
       <header className="absolute inset-x-0 top-0 z-50">
         <div className="flex lg:flex-1 justify-center bg-[#00b2f9a0]">
           <span className="sr-only">company logo</span>
-          <a href="/" className="-m-1.5 p-1.5">
+          <Link to="/" className="-m-1.5 p-1.5">
             <img
               className="h-[3rem] w-auto"
               src={logo}
               alt="iserviceweb logo"
             />
-          </a>
+          </Link>
           <h1 className="p-2 max-sm:text-xl text-2xl text-center font-normal text-[#030303]">
             iserviceweb
           </h1>
@@ -58,19 +58,19 @@ function NavBar() {
           </div>
           <div className="hidden lg:flex lg:gap-x-12 font-[montserrat]">
             {NAV_LINKS.map((item) => (
-              <a
+              <Link
                 key={item.name}
-                href={item.href}
+                to={item.to}
                 className="text-sm font-semibold leading-6 text-gray-900"
               >
                 {item.name}
-              </a>
+              </Link>
             ))}
           </div>
 
           <div className="hidden lg:flex lg:flex-1 lg:justify-end">
             {/* <a
-              href="#"
+              to="#"
               className="text-sm font-semibold leading-6 text-gray-900"
             >
               Log in <span aria-hidden="true">&rarr;</span>
@@ -86,7 +86,7 @@ function NavBar() {
           <div className="fixed inset-0 z-50" />
           <Dialog.Panel className="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
             <div className="flex items-center justify-between">
-              <a href="#" className="-m-1.5 p-1.5">
+              <a to="/" className="-m-1.5 p-1.5">
                 <div className="flex justify-between items-center ">
                   <span className="sr-only">Your Company</span>
                   <img
@@ -110,18 +110,18 @@ function NavBar() {
               <div className="-my-6 divide-y divide-gray-500/10">
                 <div className="space-y-2 py-6 font-[montserrat]">
                   {NAV_LINKS.map((item) => (
-                    <a
+                    <Link
                       key={item.name}
-                      href={item.href}
+                      to={item.to}
                       className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
                     >
                       {item.name}
-                    </a>
+                    </Link>
                   ))}
                 </div>
                 <div className="py-6">
                   {/* <a
-                    href="#"
+                    to="#"
                     className="-mx-3 block rounded-lg px-3 py-2.5 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
                   >
                     Log in

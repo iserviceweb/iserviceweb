@@ -1,7 +1,4 @@
-
-
 function Intro() {
-
   return (
     <div className="bg-white">
       <div className="relative isolate px-6 pt-12 lg:px-8">
