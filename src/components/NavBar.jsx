@@ -9,7 +9,8 @@ import { useState } from "react";
 import { Dialog } from "@headlessui/react";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 
-function NavBar() {
+
+function NavBar({ currentPage }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const NAV_LINKS = [
@@ -25,7 +26,7 @@ function NavBar() {
   ];
 
   return (
-    <div className="bg-white ">
+    <div className="">
       <header className="absolute inset-x-0 top-0 z-50">
         <div className="flex lg:flex-1 justify-center bg-[#00b2f9a0]">
           <span className="sr-only">company logo</span>
