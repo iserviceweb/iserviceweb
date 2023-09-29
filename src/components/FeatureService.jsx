@@ -1,9 +1,10 @@
 import {
   CloudArrowUpIcon,
-  LockClosedIcon,
+ GlobeAltIcon,
   ServerIcon,
 } from "@heroicons/react/20/solid";
 import ui_work from "../assets/ph_ui.png";
+import { Link } from "react-router-dom"
 
 const features = [
   {
@@ -13,15 +14,15 @@ const features = [
     icon: CloudArrowUpIcon,
   },
   {
-    name: "Domain & Email.",
-    description:
-      "Professional domain names and emails. We connect domains and set up business emails seamlessly.",
-    icon: LockClosedIcon,
-  },
-  {
     name: "Website Creation.",
     description:
       "Unlock your online potential. We create custom websites with user-friendly designs.",
+    icon: GlobeAltIcon,
+  },
+  {
+    name: "Domain Transfer.",
+    description:
+      "Effortless domain name transfers. Seamlessly move your domains to our platform.",
     icon: ServerIcon,
   },
 ];
@@ -33,22 +34,22 @@ export default function Example() {
         <div className="mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-2">
           <div className="lg:pr-8 lg:pt-4">
             <div className="lg:max-w-lg ">
-              <h2 className="text-base font-semibold leading-7 text-[#00b1f9] font-[montserrat]">
+              <h2 className="text-base font-semibold leading-7 font-[montserrat]">
                 work smarter
               </h2>
               <p className="mt-2 max-sm:text-[1.72rem] font-normal tracking-tighter text-gray-900 sm:text-3xl">
-                Stay Ahead with Modern Web Solutions
+                <span className="text-[#00b1f9]">Top Rated</span> Services
               </p>
               <p className="mt-6 text-lg leading-8 max-sm:text-[1rem] text-gray-600 font-[montserrat]">
                 Are your websites up to date? Our experts ensure design
                 integrity, responsiveness, and flawless functionality. Keep your
                 online presence fresh and engaging.{" "}
-                <a
-                  href="/"
+                <Link
+                  to="/services"
                   className="text-sm font-semibold leading-6 text-gray-900"
                 >
                   Learn more <span aria-hidden="true">→</span>
-                </a>
+                </Link>
               </p>
               <dl className="mt-10 max-w-xl space-y-8 text-base leading-7 text-gray-600 lg:max-w-none">
                 {features.map((feature) => (
