@@ -1,4 +1,5 @@
 import logo from "../assets/isw_icon.png";
+import { Link } from "react-router-dom";
 
 function Footer() {
   return (
@@ -34,9 +35,9 @@ function Footer() {
                   </a>
                 </li>
                 <li className="mb-4">
-                  <a href="/" className="hover:underline">
+                  <Link to="/services" className="hover:underline">
                     Services
-                  </a>
+                  </Link>
                 </li>
                 <li className="mb-4">
                   <a href="/" className="hover:underline">

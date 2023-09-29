@@ -1,5 +1,11 @@
 
 import web_service_bg from "../assets/web_service_bg.png"
+import {
+ WifiIcon,
+  UsersIcon,
+  GlobeAltIcon,
+  CheckCircleIcon,
+} from "@heroicons/react/20/solid";
 
 
 const links = [
@@ -7,11 +13,15 @@ const links = [
   { name: "Mobile-responsive and SEO-friendly websites", href: "#" },
   { name: "Enhanced user experience for higher conversions", href: "#" },
 ];
+
 const stats = [
-  { name: "work worldwide", value: "12" },
-  { name: "Full-time ", value: "300+" },
-  { name: "Hours per week", value: "40" },
-  { name: "Remote", value: "Unlimited" },
+  { name: "Global Reach", icon: <WifiIcon className="w-8 h-8" /> },
+  { name: "Experienced Team", icon: <UsersIcon className="w-8 h-8" /> },
+  { name: "Remote Collaboration", icon: <GlobeAltIcon className="w-8 h-8" /> },
+  {
+    name: "Client Satisfaction",
+    icon: <CheckCircleIcon className="w-8 h-8" />,
+  },
 ];
 
 function ServiceIntro() {
@@ -71,7 +81,7 @@ function ServiceIntro() {
                   {stat.name}
                 </dt>
                 <dd className="text-2xl font-normal leading-9 tracking-tight text-white">
-                  {stat.value}
+                  {stat.icon}
                 </dd>
               </div>
             ))}

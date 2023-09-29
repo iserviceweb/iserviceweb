@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 // import About from "../pages/About";
 // import Technology from "../pages/Technology";
 // import Contact from "../pages/Contact";
@@ -10,8 +10,10 @@ import { Dialog } from "@headlessui/react";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 
 
-function NavBar({ currentPage }) {
+function NavBar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  let location = useLocation();
+  const isServicesPage = location.pathname === "/services";
 
   const NAV_LINKS = [
     { name: "Home", to: "/" },
@@ -54,7 +56,9 @@ function NavBar({ currentPage }) {
               onClick={() => setMobileMenuOpen(true)}
             >
               <span className="sr-only">Open main menu</span>
-              <Bars3Icon className="h-6 w-6" aria-hidden="true" />
+              <Bars3Icon aria-hidden="true" className={`h-6 w-6 ${
+                isServicesPage ? "text-white" : "text-base"
+              }`} />
             </button>
           </div>
           <div className="hidden lg:flex lg:gap-x-12 font-[montserrat]">
@@ -62,7 +66,9 @@ function NavBar({ currentPage }) {
               <Link
                 key={item.name}
                 to={item.to}
-                className="text-sm font-semibold leading-6 text-gray-900"
+                className={`text-sm font-semibold leading-6 ${
+                  isServicesPage ? "text-white" : "text-gray-900"
+                }`}
               >
                 {item.name}
               </Link>
@@ -114,7 +120,7 @@ function NavBar({ currentPage }) {
                     <Link
                       key={item.name}
                       to={item.to}
-                      className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
+                      className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-100"
                     >
                       {item.name}
                     </Link>
