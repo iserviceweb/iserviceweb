@@ -1,39 +1,19 @@
-/*
-  This example requires some changes to your config:
-  
-  ```
-  // tailwind.config.js
-  module.exports = {
-    // ...
-    theme: {
-      extend: {
-        gridTemplateRows: {
-          '[auto,auto,1fr]': 'auto auto 1fr',
-        },
-      },
-    },
-    plugins: [
-      // ...
-      require('@tailwindcss/aspect-ratio'),
-    ],
-  }
-  ```
-*/
 
+// import { Link } from "react-router-dom"
 import ph_ui from '../assets/ph_ui.png'
 import ux_signIn from '../assets/ux_signIn.png'
 import graphic_design from '../assets/graphic_design.png'
 import ph_video_img from '../assets/ph_vid_img.png'
 import { StarIcon } from "@heroicons/react/20/solid";
+import { Link } from 'react-router-dom';
 
 
 const product = {
   name: "Website Creation",
   price: "Request Quote",
-  href: "/",
   breadcrumbs: [
-    { id: 1, name: "Business", href: "#" },
-    { id: 2, name: "Build", href: "#" },
+    { id: 1, name: "Business"},
+    { id: 2, name: "Services" },
   ],
   images: [
     {
@@ -42,29 +22,54 @@ const product = {
     },
     {
       src: graphic_design,
-      alt: "Model wearing plain black basic tee.",
+      alt: "Graphic design",
     },
     {
       src: ph_video_img,
-      alt: "Model wearing plain gray basic tee.",
+      alt: "Modern hero video on webpage",
     },
     {
       src: ux_signIn,
-      alt: "Model wearing plain white basic tee.",
+      alt: "Modern Sign In page",
     },
   ],
  
  
   description:
     "At PressLike, a branding-centric marketing firm, innovative app development was championed. Google Cloud Functions were leveraged for backend optimization, complemented by the integration of React Native for a user-friendly front-end, ultimately streamlining operations. This approach facilitated simplified user interactions through the configuration of third-party services, thereby enhancing customer service and daily operational efficiency.",
-  highlights: [
-    "User-Friendly Interface",
-    "Efficient Backend Optimization",
-    "Enhanced Operations Streamlining",
-    "Branding-Centric Approach",
-  ],
+  services: [
+  "User-Friendly Interface",
+  "Efficient Backend Optimization",
+  "Enhanced Operations Streamlining",
+  "Branding-Centric Approach",
+  "Website Updates",
+  "Update existing websites",
+  "Ensure design integrity",
+  "Ensure responsiveness and functionality",
+  "Domain Transfers",
+  "Connect new domain names to websites",
+  "Set up professional email addresses",
+  "Provide guidance on configurations",
+  "Website Creation",
+  "Develop custom websites from scratch",
+  "Responsive and user-friendly designs",
+  "Implement interactive features",
+  "Troubleshooting",
+  "Diagnose and resolve website issues",
+  "Enhance performance and security",
+  "Collaborate with in-house engineers",
+  "Consultation",
+  "Expert advice on website strategies",
+  "Tailor solutions to client objectives",
+  "Collaborate to assess unique needs",
+  "Client Support",
+  "Maintain open communication channels",
+  "Address client queries and concerns",
+  "Foster client-centric relationships",
+  "Web Development Tutoring"
+],
   details:
-    "Request a Quote for our app's development, encompassing efficient backend optimization, user-friendly front-end integration, and streamlined operational enhancements. We look forward to your response.",
+    "Request a Quote for our app's development, encompassing efficient backend optimization, user-friendly front-end integration, and streamlined operational enhancements. Depending on the services of choice, the complexity of the project, and the timeline, we will provide a more accurate estimate. Please note that the estimated price below is for reference purposes only and is a sample price. We can provide more accurate pricing after you have requested a service and spoken with someone in our sales team. We look forward to your response.",
 };
 const reviews = { href: "#", average: 4, totalCount: 117 };
 
@@ -184,28 +189,26 @@ function ServiceSection() {
                   ))}
                 </div>
                 <p className="sr-only">{reviews.average} out of 5 stars</p>
-                <a
-                  href={reviews.href}
-                  className="ml-3 text-sm font-medium text-indigo-600 hover:text-indigo-500 font-[montserrat]"
-                >
+                <p className="ml-3 text-sm font-medium text-indigo-600 hover:text-indigo-500 font-[montserrat]">
                   {reviews.totalCount} reviews
-                </a>
+                </p>
               </div>
               <div className="mt-10">
                 <h2 className="text-sm font-medium text-gray-900">Details</h2>
               </div>
               <div className="mt-4 space-y-6 font-[montserrat]">
                 <p className="text-sm text-gray-600">{product.details}</p>
+                <p>Estimated Price: $XXXX (Sample Price)</p>
               </div>
             </div>
 
             <form className="mt-10">
-              <button
-                type="submit"
+              <Link
+                to="/contact"
                 className="mt-10 flex w-full items-center justify-center rounded-md border border-transparent bg-indigo-600 px-8 py-3 text-base font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
               >
-                Request
-              </button>
+                Request a Quote
+              </Link>
             </form>
           </div>
 
@@ -218,17 +221,25 @@ function ServiceSection() {
                 <p className="text-base text-gray-900 font-[montserrat]">
                   {product.description}
                 </p>
+                <a
+                  href="https://app.amazingagent.com/"
+                  target="_blank"
+                  alt="presslike-clients-page"
+                  className="text-sm font-semibold leading-6 text-gray-900 underline decoration-sky-500"
+                >
+                  Learn more <span aria-hidden="true">→</span>
+                </a>
               </div>
             </div>
 
             <div className="mt-10">
-              <h3 className="text-sm font-medium text-gray-900">Highlights</h3>
+              <h3 className="text-sm font-medium text-gray-900">Services</h3>
 
               <div className="mt-4 font-[montserrat]">
                 <ul role="list" className="list-disc space-y-2 pl-4 text-sm">
-                  {product.highlights.map((highlight) => (
-                    <li key={highlight} className="text-gray-400">
-                      <span className="text-gray-600">{highlight}</span>
+                  {product.services.map((service) => (
+                    <li key={service} className="text-gray-400">
+                      <span className="text-gray-600">{service}</span>
                     </li>
                   ))}
                 </ul>

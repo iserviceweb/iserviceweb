@@ -8,11 +8,7 @@ function Footer() {
         <div className="md:flex md:justify-between">
           <div className="mb-6 md:mb-0">
             <a href="/" className="flex items-center">
-              <img
-                src={logo}
-                className="h-16 mr-3"
-                alt="iserviceweb Logo"
-              />
+              <img src={logo} className="h-16 mr-3" alt="iserviceweb Logo" />
               <span className="self-center text-2xl max-sm:text-[1.2rem] font-semibold whitespace-nowrap dark:text-white">
                 iserviceweb
               </span>
@@ -25,21 +21,21 @@ function Footer() {
               </h2>
               <ul className="text-gray-500 dark:text-gray-400 font-medium">
                 <li className="mb-4">
-                  <a href="/" className="hover:underline">
+                  <Link to="/" className="hover:underline">
                     Home
-                  </a>
+                  </Link>
                 </li>
                 <li className="mb-4">
-                  <a href="/" className="hover:underline">
+                  <Link to="/about" className="hover:underline">
                     About
-                  </a>
+                  </Link>
                 </li>
                 <li className="mb-4">
                   <Link to="/services" className="hover:underline">
                     Services
                   </Link>
                 </li>
-                <li className="mb-4">
+                {/* <li className="mb-4">
                   <a href="/" className="hover:underline">
                     Blog
                   </a>
@@ -53,7 +49,7 @@ function Footer() {
                   <a href="/" className="hover:underline">
                     Portfolio
                   </a>
-                </li>
+                </li> */}
               </ul>
             </div>
 
@@ -63,12 +59,22 @@ function Footer() {
               </h2>
               <ul className="text-gray-500 dark:text-gray-400 font-medium">
                 <li className="mb-4">
-                  <a href="/" className="hover:underline">
+                  <a
+                    href="tel:+16465358422"
+                    className="hover:underline"
+                    title="Click to Call"
+                    alt="Click to Call"
+                  >
                     Phone
                   </a>
                 </li>
                 <li>
-                  <a href="/" className="hover:underline">
+                  <a
+                    href="mailto:info@iservicewebsites.com"
+                    title="Contact via Email"
+                    alt="Contact via Email"
+                    className="hover:underline"
+                  >
                     Email
                   </a>
                 </li>
@@ -81,15 +87,15 @@ function Footer() {
               </h2>
               <ul className="text-gray-500 dark:text-gray-400 font-medium">
                 <li className="mb-4">
-                  <a href="/" className="hover:underline">
+                  <Link to="/privacy" className="hover:underline">
                     Privacy Policy
-                  </a>
+                  </Link>
                 </li>
-                <li>
+                {/* <li>
                   <a href="/" className="hover:underline">
                     Terms & Conditions
                   </a>
-                </li>
+                </li> */}
               </ul>
             </div>
           </div>
@@ -103,7 +109,8 @@ function Footer() {
             </a>
             . All Rights Reserved.
           </span>
-          <div className="flex mt-4 space-x-5 sm:justify-center sm:mt-0">
+          {/* Social Icons */}
+          {/* <div className="flex mt-4 space-x-5 sm:justify-center sm:mt-0">
             <a
               href="#"
               className="text-gray-500 hover:text-gray-900 dark:hover:text-white"
@@ -194,7 +201,7 @@ function Footer() {
               </svg>
               <span className="sr-only">Dribbble account</span>
             </a>
-          </div>
+          </div> */}
         </div>
       </div>
     </footer>

@@ -1,17 +1,15 @@
-
-import web_service_bg from "../assets/web_service_bg.png"
+import web_service_bg from "../assets/web_service_bg.png";
 import {
- WifiIcon,
+  WifiIcon,
   UsersIcon,
   GlobeAltIcon,
   CheckCircleIcon,
 } from "@heroicons/react/20/solid";
 
-
 const links = [
-  { name: "Customized design to match your brand.", href: "#" },
-  { name: "Mobile-responsive and SEO-friendly websites", href: "#" },
-  { name: "Enhanced user experience for higher conversions", href: "#" },
+  { name: "Customized brand matching design" },
+  { name: "Mobile-responsive, SEO-friendly websites" },
+  { name: "Improved user experience, higher conversions" },
 ];
 
 const stats = [
@@ -56,9 +54,9 @@ function ServiceIntro() {
           }}
         />
       </div>
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-6 lg:px-8 py-20 sm:py-20 lg:py-44">
         <div className="mx-auto max-w-2xl lg:mx-0">
-          <h2 className="text-4xl font-normal tracking-tight text-white sm:text-6xl">
+          <h2 className="text-4xl font-normal tracking-tighter text-white sm:text-6xl">
             Our Services
           </h2>
           <p className="mt-6 text-lg leading-8 text-gray-300 font-[montserrat]">

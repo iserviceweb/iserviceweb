@@ -1,9 +1,5 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
-// import About from "../pages/About";
-// import Technology from "../pages/Technology";
-// import Contact from "../pages/Contact";
-// import Home from "../pages/Home";
 import logo from "../assets/isw_icon.png";
 import { useState } from "react";
 import { Dialog } from "@headlessui/react";
@@ -17,29 +13,41 @@ function NavBar() {
 
   const NAV_LINKS = [
     { name: "Home", to: "/" },
+    { name: "About ", to: "/about" },
     { name: "Services", to: "/services" },
-    { name: "About ", to: "/" },
-    { name: "Contact", to: "/" },
-    { name: "Request Service", to: "/" },
-    { name: "Testimonials", to: "/" },
-    { name: "Blogs", to: "/" },
-    { name: "FAQ", to: "/" },
-    { name: "Privacy", to: "/" },
+    { name: "Contact", to: "/contact" },
+    // { name: "Request Service", to: "/" },
+    // { name: "Testimonials", to: "/" },
+    // { name: "Blogs", to: "/" },
+    // { name: "FAQ", to: "/" },
+    // { name: "Privacy", to: "/" },
   ];
 
   return (
     <div className="">
       <header className="absolute inset-x-0 top-0 z-50">
-        <div className="flex lg:flex-1 justify-center bg-[#00b2f9a0]">
+        <div
+          className={`mt-1 shadow-md flex lg:flex-1 justify-center bg-opacity-50 backdrop-blur-xl drop-shadow-lg ${
+            isServicesPage
+              ? " bg-opacity-[0.11] backdrop-blur-xl drop-shadow-lg bg-slate-200"
+              : "none"
+          }`}
+        >
           <span className="sr-only">company logo</span>
           <Link to="/" className="-m-1.5 p-1.5">
             <img
-              className="h-[3rem] w-auto"
+              className={`h-[3rem] w-auto ${
+                isServicesPage ? "rounded-full" : "none"
+              }`}
               src={logo}
               alt="iserviceweb logo"
             />
           </Link>
-          <h1 className="p-2 max-sm:text-xl text-2xl text-center font-normal text-[#030303]">
+          <h1
+            className={`  p-2 max-sm:text-xl text-2xl text-center font-normal text-[#030303] ${
+              isServicesPage ? "text-white " : "none"
+            }`}
+          >
             iserviceweb
           </h1>
         </div>
@@ -56,18 +64,23 @@ function NavBar() {
               onClick={() => setMobileMenuOpen(true)}
             >
               <span className="sr-only">Open main menu</span>
-              <Bars3Icon aria-hidden="true" className={`h-6 w-6 ${
-                isServicesPage ? "text-white" : "text-base"
-              }`} />
+              <Bars3Icon
+                aria-hidden="true"
+                className={`h-6 w-6 ${
+                  isServicesPage ? "text-white" : "text-base"
+                }`}
+              />
             </button>
           </div>
-          <div className="hidden lg:flex lg:gap-x-12 font-[montserrat]">
+          <div className="hidden lg:flex lg:gap-x-12 font-[montserrat]  ">
             {NAV_LINKS.map((item) => (
               <Link
                 key={item.name}
                 to={item.to}
                 className={`text-sm font-semibold leading-6 ${
-                  isServicesPage ? "text-white" : "text-gray-900"
+                  isServicesPage
+                    ? "text-white rounded-lg p-1 hover:bg-violet-400 active:bg-violet-300 focus:outline-none focus:ring focus:ring-violet-300"
+                    : "text-gray-900 rounded-lg p-1 hover:bg-violet-400 active:bg-violet-300 focus:outline-none focus:ring focus:ring-violet-300"
                 }`}
               >
                 {item.name}

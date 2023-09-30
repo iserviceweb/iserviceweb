@@ -1,10 +1,10 @@
 import React from "react";
-
+import ContactForm from "../components/ContactForm"
 
 function Contact() {
   return (
-    <div className="text-2xl text-red-500">
-      
+    <div className="">
+      <ContactForm />
     </div>
   );
 }

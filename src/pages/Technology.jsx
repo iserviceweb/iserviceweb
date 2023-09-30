@@ -1,10 +1,12 @@
 import React from 'react'
+import TechClasses from '../components/TechClasses';
 
 
 function Technology() {
   return (
-    <div className="text-2xl text-red-500">
+    <div className="">
      
+     <TechClasses/>
     </div>
   );
 }
