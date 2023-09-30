@@ -1,6 +1,6 @@
-import { PaperClipIcon } from "@heroicons/react/20/solid";
 
-export default function PrivacyPolicy() {
+
+function PrivacyPolicy() {
   return (
     <div>
       <div className="max-w-4xl mx-auto mt-2 px-12 py-24 sm:py-32  grid grid-cols-1 gap-x-8 gap-y-16 lg:mx-0 lg:max-w-none lg:grid-cols-2 lg:items-start lg:gap-y-10">
@@ -213,3 +213,5 @@ export default function PrivacyPolicy() {
     </div>
   );
 }
+
+export default PrivacyPolicy

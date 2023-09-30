@@ -1,7 +1,5 @@
 import logo from "../assets/isw_icon.png";
 
-// Define a Testimonial component
-
 function Testimonials() {
   const RENDER_TESTIMONIALS = [
     {

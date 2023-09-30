@@ -1,5 +1,4 @@
 
-// import { Link } from "react-router-dom"
 import ph_ui from '../assets/ph_ui.png'
 import ux_signIn from '../assets/ux_signIn.png'
 import graphic_design from '../assets/graphic_design.png'

@@ -27,7 +27,7 @@ const features = [
   },
 ];
 
-export default function Example() {
+function FeatureService() {
   return (
     <div className="overflow-hidden bg-white py-20 sm:py-20">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -81,3 +81,5 @@ export default function Example() {
     </div>
   );
 }
+
+export default FeatureService

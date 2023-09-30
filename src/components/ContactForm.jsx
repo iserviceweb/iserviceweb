@@ -1,4 +1,4 @@
-import React,{ useState } from "react";
+import { useState } from "react";
 import { db } from "../FirebaseConfig";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import emailjs from "emailjs-com";
@@ -11,8 +11,8 @@ function classNames(...classes) {
 }
 
 function ContactForm() {
-  const [agreed, setAgreed] = useState(false);
   const database = collection(db, "formData");
+  const [agreed, setAgreed] = useState(false);
   const [showSuccessMessage, setShowSuccessMessage] = useState(false);
   const [name, setName] = useState("");
   const [last, setLastName] = useState("");
