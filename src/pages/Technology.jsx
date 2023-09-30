@@ -1,4 +1,3 @@
-import React from 'react'
 import TechClasses from '../components/TechClasses';
 
 

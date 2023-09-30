@@ -4,7 +4,8 @@ import {
   LightBulbIcon,
 } from "@heroicons/react/20/solid";
 import logo from "../assets/isw_icon.png"
-export default function Example() {
+
+function AboutInfo() {
   return (
     
     <div className=" relative isolate overflow-hidden bg-white px-6 py-24 sm:py-32  lg:overflow-visible lg:px-0">
@@ -145,3 +146,5 @@ export default function Example() {
     </div>
   );
 }
+
+export default AboutInfo

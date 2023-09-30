@@ -1,8 +1,8 @@
-import React from "react";
 import tech_class from "../assets/tech_class.png"
 import student_learning from "../assets/students_learning.png"
 import css_code from "../assets/css_code.png"
 import javascript_class from "../assets/javascript_class.png"
+
 const features = [
   {
     name: "HTML 01",

@@ -1,4 +1,3 @@
-import React from 'react'
 import ServiceSection from '../components/ServiceSection';
 import ServiceIntro from '../components/ServiceIntro';
 

@@ -1,17 +1,18 @@
-import Home from "./pages/Home";
-import About from "./pages/About";
-import Services from "./pages/Services";
-import Contact from "./pages/Contact";
+import React, { useState, useEffect, lazy, Suspense } from "react";
 import { Route, Routes } from "react-router-dom";
-import Footer from "./components/Footer";
 import NavBar from "./components/NavBar";
-import PrivacyPolicy from "./pages/PrivacyPolicy";
+import Footer from "./components/Footer";
 import Loader from "./components/Loader";
-import React, { useState, useEffect} from "react"
-import Technology from "./pages/Technology";
+
+// Use lazy loading for your route components
+const Home = lazy(() => import("./pages/Home"));
+const About = lazy(() => import("./pages/About"));
+const Services = lazy(() => import("./pages/Services"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Technology = lazy(() => import("./pages/Technology"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 
 function App() {
-
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -19,6 +20,7 @@ function App() {
       setIsLoading(false);
     }, 1000);
   }, []);
+
   return (
     <div>
       {isLoading ? (
@@ -26,14 +28,16 @@ function App() {
       ) : (
         <>
           <NavBar />
-          <Routes>
-            <Route exact path="/" element={<Home />} />
-            <Route path="/services" element={<Services />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/Contact" element={<Contact />} />
-            <Route path="/privacy" element={<PrivacyPolicy />} />
-            <Route path="/technology" element={<Technology />} />
-          </Routes>
+          <Suspense fallback={<div>Loading...</div>}>
+            <Routes>
+              <Route exact path="/" element={<Home />} />
+              <Route path="/services" element={<Services />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/privacy" element={<PrivacyPolicy />} />
+              <Route path="/technology" element={<Technology />} />
+            </Routes>
+          </Suspense>
           <Footer />
         </>
       )}
