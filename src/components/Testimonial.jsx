@@ -28,7 +28,7 @@ function Testimonials() {
   ];
 
   return (
-    <section className="relative isolate overflow-hidden bg-white px-6 py-20 sm:py-20 lg:px-8 ">
+    <section className="relative isolate overflow-hidden bg-white px-6 py-20 sm:py-28 lg:px-8 ">
       <div className="lg:max-w-auto text-center">
         <p className="mt-2 max-sm:text-[1.72rem] font-normal tracking-tighter text-gray-900 sm:text-3xl">
           What Our <span className="text-[#00b2f9a0]">Clients</span> Say

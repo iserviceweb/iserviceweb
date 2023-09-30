@@ -6,4 +6,10 @@
   html {
     font-family: 'Zen Dots', cursive;
   }
+  .zen-dots-font {
+    font-family: 'Zen Dots', cursive;
+  }
+   .montserrat-font {
+    font-family: 'Montserrat', sans-serif;
+  }
 }
