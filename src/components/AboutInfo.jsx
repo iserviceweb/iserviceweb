@@ -7,7 +7,6 @@ import logo from "../assets/isw_icon.png"
 
 function AboutInfo() {
   return (
-    
     <div className=" relative isolate overflow-hidden bg-white px-6 py-24 sm:py-32  lg:overflow-visible lg:px-0">
       <div className="absolute inset-0 -z-10 overflow-hidden">
         <svg
@@ -43,7 +42,7 @@ function AboutInfo() {
       <div className="mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 lg:mx-0 lg:max-w-none lg:grid-cols-2 lg:items-start lg:gap-y-10">
         <div className="lg:col-span-2 lg:col-start-1 lg:row-start-1 lg:mx-auto lg:grid lg:w-full lg:max-w-7xl lg:grid-cols-2 lg:gap-x-8 lg:px-8">
           <div className="lg:pr-4">
-            <div className="lg:max-w-lg">
+            <div className="lg:max-w-lg relative isolate px-6 pt-12 lg:px-8">
               <p className="text-base font-semibold leading-7 text-indigo-600">
                 About iserviceweb
               </p>
@@ -59,11 +58,11 @@ function AboutInfo() {
             </div>
           </div>
         </div>
-        <div className="-ml-12 -mt-12 p-12 lg:sticky lg:top-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:overflow-hidden">
+        <div className="md:mx-auto lg:-ml-12 lg:-mt-12 lg:p-12 lg:sticky lg:top-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:overflow-hidden">
           <img
-            className="w-[48rem] max-w-none rounded-full  shadow-xl ring-1 ring-gray-400/10 sm:w-[57rem]"
+            className="max-sm:w-[14rem] max-sm:mx-auto max-md:mx-auto sm:w-[22rem] max-w-none rounded-full shadow-lg ring-1 ring-gray-400/10 lg:w-[57rem]"
             src={logo}
-            alt=""
+            alt="compnay logo"
           />
         </div>
         <div className="lg:col-span-2 lg:col-start-1 lg:row-start-2 lg:mx-auto lg:grid lg:w-full lg:max-w-7xl lg:grid-cols-2 lg:gap-x-8 lg:px-8">
