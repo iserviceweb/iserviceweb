@@ -12,4 +12,7 @@
    .montserrat-font {
     font-family: 'Montserrat', sans-serif;
   }
+  .error-color{
+    color:rgb(252,165,165);
+  }
 }

@@ -3,9 +3,11 @@ import {
   BoltIcon,
   LightBulbIcon,
 } from "@heroicons/react/20/solid";
-import logo from "../assets/isw_icon.png"
+import logo from "../assets/isw_logo.png";
 
 function AboutInfo() {
+ 
+  
   return (
     <div className=" relative isolate overflow-hidden bg-white px-6 py-24 sm:py-32  lg:overflow-visible lg:px-0">
       <div className="absolute inset-0 -z-10 overflow-hidden">
@@ -42,14 +44,15 @@ function AboutInfo() {
       <div className="mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 lg:mx-0 lg:max-w-none lg:grid-cols-2 lg:items-start lg:gap-y-10">
         <div className="lg:col-span-2 lg:col-start-1 lg:row-start-1 lg:mx-auto lg:grid lg:w-full lg:max-w-7xl lg:grid-cols-2 lg:gap-x-8 lg:px-8">
           <div className="lg:pr-4">
-            <div className="lg:max-w-lg relative isolate px-6 pt-12 lg:px-8">
+            <div className="lg:max-w-lg relative isolate  pt-12 lg:px-2">
               <p className="text-base font-semibold leading-7 text-indigo-600">
                 About iserviceweb
               </p>
-              <h1 className="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+              <h1 class="lg:text-6xl md:text-[3rem] sm:text-[2rem] leading-normal tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900 ">
                 Our Commitment to Excellence
               </h1>
-              <p className="mt-6 text-xl leading-8 text-gray-700 montserrat-font">
+
+              <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
                 At iServiceWeb, we're driven by a passion for innovation and a
                 commitment to excellence in the digital realm. Our mission is to
                 empower individuals and businesses to succeed in the
@@ -146,4 +149,4 @@ function AboutInfo() {
   );
 }
 
-export default AboutInfo
+export default AboutInfo;

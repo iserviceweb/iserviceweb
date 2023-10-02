@@ -1,10 +1,10 @@
 import {
   CloudArrowUpIcon,
- GlobeAltIcon,
+  GlobeAltIcon,
   ServerIcon,
 } from "@heroicons/react/20/solid";
 import ui_work from "../assets/ph_ui.png";
-import { Link } from "react-router-dom"
+import { Link } from "react-router-dom";
 
 const features = [
   {
@@ -34,13 +34,13 @@ function FeatureService() {
         <div className="mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-2">
           <div className="lg:pr-8 lg:pt-4">
             <div className="lg:max-w-lg ">
-              <h2 className="text-base font-semibold leading-7 font-[montserrat]">
+              <h2 className="text-base font-semibold leading-7 montserrat-font">
                 work smarter
               </h2>
               <p className="mt-2 max-sm:text-[1.72rem] font-normal tracking-tighter text-gray-900 sm:text-3xl">
                 <span className="text-[#00b1f9]">Top Rated</span> Services
               </p>
-              <p className="mt-6 text-lg leading-8 max-sm:text-[1rem] text-gray-600 font-[montserrat]">
+              <p className="mt-6 text-lg leading-8 max-sm:text-[1rem] text-gray-600 montserrat-font">
                 Are your websites up to date? Our experts ensure design
                 integrity, responsiveness, and flawless functionality. Keep your
                 online presence fresh and engaging.{" "}
@@ -61,7 +61,7 @@ function FeatureService() {
                       />
                       {feature.name}
                     </dt>{" "}
-                    <dd className="inline font-[montserrat]">
+                    <dd className="inline montserrat-font">
                       {feature.description}
                     </dd>
                   </div>
@@ -82,4 +82,4 @@ function FeatureService() {
   );
 }
 
-export default FeatureService
+export default FeatureService;

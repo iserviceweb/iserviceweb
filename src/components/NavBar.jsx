@@ -2,8 +2,8 @@ import { Link, useLocation } from "react-router-dom";
 import logo from "../assets/isw_icon.png";
 import { useState } from "react";
 import { Dialog } from "@headlessui/react";
+import { Popover, Transition } from "@headlessui/react";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
-
 
 function NavBar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -21,12 +21,13 @@ function NavBar() {
     // { name: "FAQ", to: "/" },
     // { name: "Privacy", to: "/" },
   ];
+  
 
   return (
     <div className="">
       <header className="absolute inset-x-0 top-0 z-50">
         <div
-          className={`mt-1 shadow-md flex lg:flex-1 justify-center bg-opacity-50 backdrop-blur-xl drop-shadow-lg ${
+          className={` shadow-md flex items-center lg:flex-1 justify-center bg-opacity-50 backdrop-blur-xl drop-shadow-lg ${
             isServicesPage
               ? " bg-opacity-[0.11] backdrop-blur-xl drop-shadow-lg bg-slate-200"
               : "none"
@@ -71,7 +72,7 @@ function NavBar() {
               />
             </button>
           </div>
-          <div className="hidden lg:flex lg:gap-x-12 font-[montserrat]  ">
+          <div className="hidden lg:flex lg:gap-x-12 montserrat-font  ">
             {NAV_LINKS.map((item) => (
               <Link
                 key={item.name}
@@ -96,6 +97,7 @@ function NavBar() {
             </a> */}
           </div>
         </nav>
+
         <Dialog
           as="div"
           className="lg:hidden"
@@ -103,7 +105,7 @@ function NavBar() {
           onClose={setMobileMenuOpen}
         >
           <div className="fixed inset-0 z-50" />
-          <Dialog.Panel className="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
+          <Dialog.Panel className=" bg-opacity-[0.11] backdrop-blur-xl drop-shadow-lg bg-slate-200 fixed max-w-[80%] inset-y-0 right-0 z-50 w-full overflow-y-auto px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
             <div className="flex items-center justify-between">
               <a to="/" className="-m-1.5 p-1.5">
                 <div className="flex justify-between items-center ">
@@ -127,25 +129,26 @@ function NavBar() {
             </div>
             <div className="mt-6 flow-root">
               <div className="-my-6 divide-y divide-gray-500/10">
-                <div className="space-y-2 py-6 font-[montserrat]">
+                <div className="space-y-2 py-6 montserrat-font">
                   {NAV_LINKS.map((item) => (
                     <Link
                       key={item.name}
                       to={item.to}
                       className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-100"
+                      onClick={() => setMobileMenuOpen(false)}
                     >
                       {item.name}
                     </Link>
                   ))}
                 </div>
-                <div className="py-6">
-                  {/* <a
+                {/* <div className="py-6">
+                  <a
                     to="#"
                     className="-mx-3 block rounded-lg px-3 py-2.5 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
                   >
                     Log in
-                  </a> */}
-                </div>
+                  </a>
+                </div> */}
               </div>
             </div>
           </Dialog.Panel>
