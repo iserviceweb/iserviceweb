@@ -14,7 +14,7 @@ function Footer() {
               </span>
             </a>
           </div>
-          <div className="grid grid-cols-2 gap-8 sm:gap-6 sm:grid-cols-3 font-[montserrat] max-sm:text-[.879rem]">
+          <div className="grid grid-cols-2 gap-8 sm:gap-6 sm:grid-cols-3 montserrat-font max-sm:text-[.879rem]">
             <div>
               <h2 className="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">
                 Company
@@ -101,7 +101,7 @@ function Footer() {
           </div>
         </div>
         <hr className="my-6 border-gray-200 sm:mx-auto dark:border-gray-700 lg:my-8" />
-        <div className="sm:flex sm:items-center sm:justify-between font-[montserrat]">
+        <div className="sm:flex sm:items-center sm:justify-between montserrat-font">
           <span className="text-sm max-sm:text-[.7rem] text-gray-500 sm:text-center dark:text-gray-400">
             © 2023{" "}
             <a href="/" className="hover:underline">

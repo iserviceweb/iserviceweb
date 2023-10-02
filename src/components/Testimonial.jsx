@@ -1,5 +1,7 @@
-import logo from "../assets/isw_icon.png";
 
+import contractor from "../assets/contractor.png";
+import developer from "../assets/developer.png";
+import freelancer from "../assets/freelancer.png";
 function Testimonials() {
   const RENDER_TESTIMONIALS = [
     {
@@ -7,21 +9,20 @@ function Testimonials() {
         "'I just love my website updates, Thank you for simplifying my website.'",
       author: "",
       role: "CEO of Fixitartie",
-      imageSrc:
-        "https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
+      imageSrc: contractor,
     },
     {
       quote: "'Exceptional developer with loads of talent, Thank you!'",
       author: "",
       role: "Senior Engineer",
-      imageSrc: "https://example.com/second-image.jpg",
+      imageSrc: developer,
     },
     {
       quote:
-        "'learn web development from iserviceweb, now im working as a freelancer!'",
+        "'learn web development from iserviceweb, now im helping my business grow!'",
       author: "",
-      role: "Founder of Startup Y",
-      imageSrc: "https://example.com/third-image.jpg",
+      role: "Founder of Startup",
+      imageSrc: freelancer,
     },
   ];
 
@@ -31,14 +32,14 @@ function Testimonials() {
         <p className="mt-2 max-sm:text-[1.72rem] font-normal tracking-tighter text-gray-900 sm:text-3xl">
           What Our <span className="text-[#00b2f9a0]">Clients</span> Say
         </p>
-        <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 font-[montserrat]">
+        <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
           Join the list of satisfied clients who have experienced exceptional
           results with us.
         </p>
         {/* <img className="mx-auto h-16" src={company_logo} alt="" /> */}
       </div>
       {/* mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-2" */}
-      <div className="p-4 grid lg:grid-cols-3 lg:flex-row justify-evenly">
+      <div className=" grid gap-4 lg:grid-cols-3 lg:flex-row justify-evenly">
         {/* Render each testimonial using the Testimonial component */}
         {RENDER_TESTIMONIALS.map((testimonial, index) => (
           <Testimonial
@@ -46,8 +47,7 @@ function Testimonials() {
             quote={testimonial.quote}
             author={testimonial.author}
             role={testimonial.role}
-            imageSrc={logo}
-            // imageSrc={testimonial.imageSrc}
+            imageSrc={testimonial.imageSrc}
           />
         ))}
       </div>
@@ -55,12 +55,11 @@ function Testimonials() {
   );
 }
 
-
 function Testimonial({ quote, author, role, imageSrc }) {
   return (
-    <div className="bg-white  rounded-lg shadow-lg mx-4 mt-10 p-4 ">
+    <div className="bg-white  rounded-lg shadow-lg mx-auto mt-10 p-4 ">
       <figure className="sm:flex-col lg:flex-col justify-center">
-        <blockquote className="text-center max-sm:text-[base] font-normal italic leading-8 text-gray-900 sm:text-xl sm:leading-9 font-[montserrat] sm:w-auto lg:w-full whitespace-normal ">
+        <blockquote className="text-center max-sm:text-[base] font-normal italic leading-8 text-gray-900 sm:text-xl sm:leading-9 montserrat-font sm:w-auto lg:w-full whitespace-normal ">
           <p className="px-4">{quote}</p>
         </blockquote>
         <figcaption className="mt-10 ">
@@ -87,7 +86,5 @@ function Testimonial({ quote, author, role, imageSrc }) {
     </div>
   );
 }
-
-
 
 export default Testimonials;

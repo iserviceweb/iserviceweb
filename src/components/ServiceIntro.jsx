@@ -27,7 +27,7 @@ function ServiceIntro() {
     <div className="relative isolate overflow-hidden  py-24 sm:py-32 bg-blend-overlay">
       <img
         src={web_service_bg}
-        alt=""
+        alt="services background"
         className="absolute inset-0 -z-10 h-full w-full object-cover object-right md:object-center"
       />
       <div
@@ -54,18 +54,18 @@ function ServiceIntro() {
           }}
         />
       </div>
-      <div className="mx-auto max-w-7xl px-6 lg:px-8 py-20 sm:py-20 lg:py-44">
+      <div className="relative isolate px-6 pt-12 lg:px-8">
         <div className="mx-auto max-w-2xl lg:mx-0">
           <h2 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] tracking-tighter max-sm:text-[1.72rem] font-normal text-white ">
             Our Services
           </h2>
-          <p className="mt-6 text-lg leading-8 text-gray-300 font-[montserrat]">
+          <p className="mt-6 text-lg leading-8 text-gray-300 montserrat-font">
             Our web design and development services are tailored to create
             stunning, user-friendly websites that engage your audience.
           </p>
         </div>
         <div className="mx-auto mt-10 max-w-2xl lg:mx-0 lg:max-w-none">
-          <div className="grid grid-cols-1 gap-x-8 gap-y-6 text-base font-semibold leading-7 text-white sm:grid-cols-2 md:flex lg:gap-x-10 font-[montserrat]">
+          <div className="grid grid-cols-1 gap-x-8 gap-y-6 text-base font-semibold leading-7 text-white sm:grid-cols-2 md:flex lg:gap-x-10 montserrat-font">
             {links.map((link) => (
               <a key={link.name} href={link.href}>
                 {link.name} <span aria-hidden="true">&rarr;</span>
@@ -75,7 +75,7 @@ function ServiceIntro() {
           <dl className="mt-16 grid grid-cols-1 gap-8 sm:mt-20 sm:grid-cols-2 lg:grid-cols-4">
             {stats.map((stat) => (
               <div key={stat.name} className="flex flex-col-reverse">
-                <dt className="text-base leading-7 text-gray-300 font-[montserrat]">
+                <dt className="text-base leading-7 text-gray-300 montserrat-font">
                   {stat.name}
                 </dt>
                 <dd className="text-2xl font-normal leading-9 tracking-tight text-white">

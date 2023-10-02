@@ -30,7 +30,7 @@ function Intro() {
             <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900 ">
               Enhance Your Online Presence today
             </h1>
-            <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 font-[montserrat]">
+            <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
               Welcome to iserviceweb, your trusted partner in web services. We
               specialize in creating, maintaining, and optimizing websites to
               help businesses thrive in the digital world. Our commitment to

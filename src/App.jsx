@@ -1,16 +1,16 @@
 import React, { useState, useEffect, lazy, Suspense } from "react";
 import { Route, Routes } from "react-router-dom";
-import NavBar from "./components/NavBar";
-import Footer from "./components/Footer";
-import Loader from "./components/Loader";
 
-// Use lazy loading for your route components
 const Home = lazy(() => import("./pages/Home"));
 const About = lazy(() => import("./pages/About"));
 const Services = lazy(() => import("./pages/Services"));
 const Contact = lazy(() => import("./pages/Contact"));
 const Technology = lazy(() => import("./pages/Technology"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const NavBar = lazy(() => import("./components/NavBar"));
+const Footer = lazy(() => import("./components/Footer"));
+const Loader = lazy(() => import("./components/Loader"));
+
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -26,7 +26,7 @@ function App() {
       {isLoading ? (
         <Loader type="screen" />
       ) : (
-        <>
+          <>
           <NavBar />
           <Suspense fallback={<div>Loading...</div>}>
             <Routes>
