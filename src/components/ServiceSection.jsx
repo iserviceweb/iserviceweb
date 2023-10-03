@@ -65,7 +65,7 @@ const product = {
     "Web Development Tutoring",
   ],
   details:
-    "Request a Quote for our app's development, encompassing efficient backend optimization, user-friendly front-end integration, and streamlined operational enhancements. Depending on the services of choice, the complexity of the project, and the timeline, we will provide a more accurate estimate. Please note that the estimated price below is for reference purposes only and is a sample price. We can provide more accurate pricing after you have requested a service and spoken with someone in our sales team. We look forward to your response.",
+    "Are you interested in our app's development, which includes efficient backend optimization, user-friendly front-end integration, and streamlined operational enhancements? The price for our services can vary based on your specific needs, the complexity of your project, and the timeline. Please note: that the price mentioned here is for reference purposes only and serves as a sample. For a more accurate estimate tailored to your project, feel free to reach out to our sales team. We're here to assist you and look forward to your response.",
 };
 const reviews = { href: "#", average: 4, totalCount: 117 };
 

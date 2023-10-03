@@ -98,7 +98,7 @@ function Footer() {
                 </li>
                 <li>
                   <Link to="/terms" className="hover:underline">
-                    Terms & Conditions
+                    Terms & Services
                   </Link>
                 </li>
               </ul>

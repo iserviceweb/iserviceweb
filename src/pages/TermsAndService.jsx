@@ -125,9 +125,9 @@ function TermsAndServices() {
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
                 <p>Effective Date: 10/02/2023</p>
-                <h3 className="text-lg font-semibold mt-4">
+                <h4 className="text-md font-semibold mt-4">
                   Refund and Return Eligibility
-                </h3>
+                </h4>
                 <p>
                   At iServiceWeb, we are committed to providing you with
                   high-quality services. However, there may be circumstances
@@ -337,8 +337,7 @@ function TermsAndServices() {
                   We believe in open communication and working collaboratively
                   to address concerns. To initiate informal negotiations, please
                   contact our customer support team at
-                  info@iservicewebsites.com, and please provide details, such as
-                  email or phone number. When contacting us, be prepared to
+                  info@iservicewebsites.com. When contacting us, be prepared to
                   describe your dispute in detail to help us understand the
                   issue better.
                 </p>
@@ -440,19 +439,12 @@ function TermsAndServices() {
                 Limitation of Liability
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
+                <h4 className="text-md font-semibold mt-4">
+                  Liability Amount:
+                </h4>
                 <p>
-                  Do you want to limit the amount of your liability for any
-                  claims against your platform? Yes, limit to lesser of both of
-                  the above
-                </p>
-                <p>
-                  Do you want to limit the length of time that you can be liable
-                  for a user claim? No
-                </p>
-                <p>Select the currency type for the liability amount: USD</p>
-                <p>
-                  What is the maximum dollar amount you will be liable for?
-                  $10,000.00
+                  We offer the option to limit your liability for any claims
+                  against your platform to a maximum of $10,000.00 USD.
                 </p>
               </dd>
             </div>
@@ -464,7 +456,10 @@ function TermsAndServices() {
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
                 <p>
-                  Learn more about our <Link to="privacy">Privacy Policy</Link>
+                  Learn more about our{" "}
+                  <Link to="/privacy" className="underline decoration-sky-500">
+                    Privacy Policy
+                  </Link>
                 </p>
               </dd>
             </div>
@@ -539,13 +534,15 @@ function TermsAndServices() {
                 </h4>
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
+                <h4 className="text-md font-semibold mt-4">
+                  Resolution Process:
+                </h4>
                 <p>
                   We encourage informal negotiations and mediation as the
-                  primary resolution means in disputes. If informal negotiations
-                  do not lead to a resolution, both parties agree to engage in
-                  arbitration. The arbitration process will take place in the
-                  State of New York and adhere to the rules set forth by
-                  iServiceWeb.
+                  primary means of dispute resolution. If informal negotiations
+                  fail to resolve the dispute, both parties agree to engage in
+                  arbitration following the rules set forth by iServiceWeb, with
+                  arbitration taking place in the State of New York.
                 </p>
               </dd>
             </div>
@@ -581,7 +578,7 @@ function TermsAndServices() {
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
                 <p>iserviceweb</p>
                 <p>info@iservicewebsites.com</p>
-                <p>Brooklyn, NY</p>
+                <p>New York, NY</p>
               </dd>
             </div>
 

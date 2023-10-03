@@ -13,12 +13,13 @@ const AiFillCheckCircle = lazy(() =>
 );
 
 const SERVICE_OPTIONS = [
-  "Website Updates",
-  "Domain & Email",
   "Website Creation",
+  "Website Updates",
+  "Domain Transfer",
   "Troubleshooting",
-  "Consultation",
   "Client Support",
+  "Consultation",
+  "Other",
 ];
 
 function ContactForm() {
@@ -255,10 +256,11 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
             Request a Service
           </h1>
           <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
-            Do you have any questions or need assistance? Feel free to reach out
-            to us. Whether you're looking for website updates, help with domain
-            setup, or expert consultation, we are here to support you in
-            achieving your online goals. Your success is our top priority.
+            Have questions or need assistance? We're just a message away!
+            Whether it's sprucing up your website, tackling domain setup, or
+            seeking expert advice, our dedicated team is here to empower you in
+            reaching your online aspirations. Your success is our driving force
+            – let's work together to make it happen!
           </p>
         </div>
       </div>
@@ -357,15 +359,7 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
                     <label htmlFor="country" className="sr-only ">
                       Country
                     </label>
-                    {/* <select
-                      id="country"
-                      name="country"
-                      className=" rounded-md border-2  pl-1 pr-1 block text-gray-400 focus:ring-2 focus:ring-inset max-sm:text-xs  focus:ring-indigo-600 sm:text-sm montserrat-font"
-                    >
-                      <option>US</option>
-                      <option>CA</option>
-                      <option>EU</option>
-                    </select> */}
+
                     <select
                       id="country"
                       name="country"
@@ -411,7 +405,7 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
                   name="company"
                   id="company"
                   placeholder="Enter company..."
-                  className="truncate mt-2 block w-full rounded-md border-1 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
+                  className="truncate mt-2 block w-full rounded-md border border-gray-300 border-1 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
                 />
                 {errors.company && (
                   <span className=" text-sm  error-color tracking-wider font-normal">
@@ -529,7 +523,7 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
                       value={selectedService}
                       onChange={(e) => setSelectedService(e.target.value)}
                       id="selected-service"
-                      className="truncate mt-2 block w-full rounded-md border-1 border border-gray-300 px-3.5 py-2  shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 montserrat-font
+                      className="truncate mt-2 block w-full rounded-md  px-3.5 py-2  shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 montserrat-font
                       bg-transparent bg-none max-sm:text-xs text-gray-400  montserrat-font"
                     >
                       <option value="">Select a service...</option>
@@ -569,7 +563,7 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
                   />
                 </div>
                 {errors.message && (
-                  <span className="text-sm  text-[#c26060] font-normal tracking-wider">
+                  <span className="text-sm  error-color font-normal tracking-wider">
                     {errors.message}
                   </span>
                 )}

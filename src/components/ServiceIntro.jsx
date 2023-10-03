@@ -59,7 +59,7 @@ function ServiceIntro() {
           <h2 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] tracking-tighter max-sm:text-[1.72rem] font-normal text-white ">
             Our Services
           </h2>
-          <p className="mt-6 text-lg leading-8 text-gray-300 montserrat-font">
+          <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-300 montserrat-font">
             Our web design and development services are tailored to create
             stunning, user-friendly websites that engage your audience.
           </p>
