@@ -1,20 +1,20 @@
-import logo from "../assets/isw_icon.png";
+import icon from "../assets/isw_icon.png";
 import { Link } from "react-router-dom";
 
 function Footer() {
   return (
     <footer className="bg-white dark:bg-gray-900">
-      <div className="mx-auto w-full max-w-screen-xl p-4 py-6 lg:py-8">
+      <div className="mx-auto w-full max-w-screen-xl p-8 lg:py-8">
         <div className="md:flex md:justify-between">
           <div className="mb-6 md:mb-0">
             <a href="/" className="flex items-center">
-              <img src={logo} className="h-16 mr-3" alt="iserviceweb Logo" />
-              <span className="self-center text-2xl max-sm:text-[1.2rem] font-semibold whitespace-nowrap dark:text-white">
+              <img src={icon} className="h-8 mr-1" alt="iserviceweb Logo" />
+              <span className="self-center text-xl max-sm:text-[1.2rem] font-semibold whitespace-nowrap dark:text-white">
                 iserviceweb
               </span>
             </a>
           </div>
-          <div className="grid grid-cols-2 gap-8 sm:gap-6 sm:grid-cols-3 montserrat-font max-sm:text-[.879rem]">
+          <div className=" md:justify-end grid grid-cols-2 gap-8 sm:gap-6 sm:grid-cols-3 montserrat-font max-sm:text-[.879rem]">
             <div>
               <h2 className="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">
                 Company
@@ -27,12 +27,17 @@ function Footer() {
                 </li>
                 <li className="mb-4">
                   <Link to="/about" className="hover:underline">
-                    About
+                    About Us
                   </Link>
                 </li>
                 <li className="mb-4">
                   <Link to="/services" className="hover:underline">
                     Services
+                  </Link>
+                </li>
+                <li className="mb-4">
+                  <Link to="/requests" className="hover:underline">
+                    Requests
                   </Link>
                 </li>
                 {/* <li className="mb-4">
@@ -55,20 +60,10 @@ function Footer() {
 
             <div>
               <h2 className="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">
-                Contact
+                Contact Us
               </h2>
               <ul className="text-gray-500 dark:text-gray-400 font-medium">
                 <li className="mb-4">
-                  <a
-                    href="tel:+16465358422"
-                    className="hover:underline"
-                    title="Click to Call"
-                    alt="Click to Call"
-                  >
-                    Phone
-                  </a>
-                </li>
-                <li>
                   <a
                     href="mailto:info@iservicewebsites.com"
                     title="Contact via Email"
@@ -76,6 +71,16 @@ function Footer() {
                     className="hover:underline"
                   >
                     Email
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="tel:+16465358422"
+                    className="hover:underline"
+                    title="Click to Call"
+                    alt="Click to Call"
+                  >
+                    Phone
                   </a>
                 </li>
               </ul>
@@ -91,11 +96,11 @@ function Footer() {
                     Privacy Policy
                   </Link>
                 </li>
-                {/* <li>
-                  <a href="/" className="hover:underline">
+                <li>
+                  <Link to="/terms" className="hover:underline">
                     Terms & Conditions
-                  </a>
-                </li> */}
+                  </Link>
+                </li>
               </ul>
             </div>
           </div>
