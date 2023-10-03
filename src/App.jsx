@@ -10,24 +10,12 @@ const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsAndService = lazy(() => import("./pages/TermsAndService"));
 const NavBar = lazy(() => import("./components/NavBar"));
 const Footer = lazy(() => import("./components/Footer"));
-const Loader = lazy(() => import("./components/Loader"));
 
 
 function App() {
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    setTimeout(() => {
-      setIsLoading(false);
-    }, 1000);
-  }, []);
-
+ 
   return (
-    <div>
-      {isLoading ? (
-        <Loader type="screen" />
-      ) : (
-        <>
+      <>
           <NavBar />
           <Suspense fallback={<div>Loading...</div>}>
             <Routes>
@@ -42,8 +30,6 @@ function App() {
           </Suspense>
           <Footer />
         </>
-      )}
-    </div>
   );
 }
 

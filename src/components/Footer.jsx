@@ -5,7 +5,7 @@ function Footer() {
   return (
     <footer className="bg-white dark:bg-gray-900">
       <div className="mx-auto w-full max-w-screen-xl p-8 lg:py-8">
-        <div className="md:flex md:justify-between">
+        <div className="md:flex md:justify-between sm:justify-evenly">
           <div className="mb-6 md:mb-0">
             <a href="/" className="flex items-center">
               <img src={icon} className="h-8 mr-1" alt="iserviceweb Logo" />
@@ -14,7 +14,7 @@ function Footer() {
               </span>
             </a>
           </div>
-          <div className=" md:justify-end grid grid-cols-2 gap-8 sm:gap-6 sm:grid-cols-3 montserrat-font max-sm:text-[.879rem]">
+          <div className="lg:text-base sm:text-sm md:justify-end grid grid-cols-2  gap-8 sm:gap-6 sm:grid-cols-4 montserrat-font max-sm:text-[.879rem]">
             <div>
               <h2 className="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">
                 Company
@@ -71,6 +71,19 @@ function Footer() {
               </ul>
             </div>
 
+            <div>
+              <h2 className="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">
+                Hours
+              </h2>
+              <ul className="text-gray-500 dark:text-gray-400 font-medium">
+                <li className="mb-4">
+                  <p>Monday - Friday </p>
+                </li>
+                <li>
+                  <p > 8AM - 5PM EST</p>
+                </li>
+              </ul>
+            </div>
             <div>
               <h2 className="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">
                 Legal
