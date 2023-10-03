@@ -236,7 +236,7 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
   }
 
   return (
-    <div className="isolate bg-white px-6 pt-12 py-20 sm:py-28 lg:px-8 ">
+    <div className="isolate bg-white px-6  pt-12 py-20 sm:py-28 lg:px-8 ">
       <div
         className="absolute inset-x-0 top-[-10rem] -z-10 transform-gpu overflow-hidden blur-3xl sm:top-[-20rem]"
         aria-hidden="true"
@@ -252,7 +252,7 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
       <div className="text-center  ">
         <div className="mx-auto max-w-2xl py-20 sm:py-20 lg:py-44">
           <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900">
-            Get in Touch
+            Request a Service
           </h1>
           <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
             Do you have any questions or need assistance? Feel free to reach out
@@ -263,7 +263,7 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
         </div>
       </div>
       <form onSubmit={handleSubmit}>
-        <div className="overflow-hidden mx-auto mt-16 max-w-5xl sm:mt-20">
+        <div className="overflow-hidden mx-auto mt-16 max-w-5xl max-sm:px-2">
           <div className="py-5 sm:p-6">
             <div className="grid gap-6">
               <div className="col-span-6 sm:col-span-3 ">
@@ -285,7 +285,7 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
                       id="first-name"
                       placeholder="Enter first name..."
                       autoComplete="given-name"
-                      className="truncate mt-2 block w-full rounded-md border-1 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
+                      className="truncate mt-2 block w-full rounded-md border border-gray-300 border-1 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
                     />
                     {errors.name && (
                       <span className="text-sm  error-color font-normal tracking-wider">
@@ -309,7 +309,7 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
                       id="last-name"
                       placeholder="Enter last name..."
                       autoComplete="family-name"
-                      className="truncate mt-2 block w-full rounded-md border-1 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
+                      className="truncate mt-2 block w-full rounded-md border-1 border border-gray-300 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
                     />
                     {errors.last && (
                       <span className="text-sm  error-color font-normal tracking-wider">
@@ -337,7 +337,7 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
                     id="email-address"
                     placeholder="Enter email..."
                     autoComplete="email"
-                    className="truncate mt-2 block w-full rounded-md border-1 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
+                    className="truncate mt-2 block w-full rounded-md border-1 border border-gray-300 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
                   />
                   {errors.email && (
                     <span className=" text-sm  error-color tracking-wider font-normal">
@@ -386,7 +386,7 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
                     id="phone-number"
                     placeholder="Enter phone ..."
                     autoComplete="tel"
-                    className="truncate mt-2 block w-full rounded-md border-1 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
+                    className="truncate mt-2 block w-full rounded-md border-1 border border-gray-300 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
                   ></input>
                   {errors.phone && (
                     <span className=" text-sm  error-color tracking-wider font-normal">
@@ -435,7 +435,7 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
                     name="project-examples"
                     id="project-examples"
                     placeholder="Project Examples (e.g., www.example.com)"
-                    className="truncate mt-2 block w-full rounded-md border-1 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
+                    className="truncate mt-2 block w-full rounded-md border-1 border border-gray-300 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
                   />
                   {errors.examples && (
                     <span className="text-sm  error-color tracking-wider font-normal ">
@@ -461,7 +461,7 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
                       name="project-timeline"
                       id="project-timeline"
                       placeholder="Estimated Duration (e.g., 3 to 4 months)"
-                      className="truncate mt-2 block w-full rounded-md border-1 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
+                      className="truncate mt-2 block w-full rounded-md border-1 border border-gray-300 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
                     />
                     {errors.timeline && (
                       <span className="text-sm  error-color tracking-wider font-normal">
@@ -483,7 +483,7 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
                       name="preferred-contact"
                       id="preferred-contact"
                       placeholder="Preferred Contact (e.g., email, phone)"
-                      className="truncate mt-2 block w-full rounded-md border-1 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
+                      className="truncate mt-2 block w-full rounded-md border-1 border border-gray-300 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
                     />
                     {errors.preferredContact && (
                       <span className="text-sm  error-color tracking-wider font-normal">
@@ -510,7 +510,7 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
                       name="budget"
                       id="budget"
                       placeholder="Enter budget range... (e.g. $500 - $1500)"
-                      className="truncate mt-2 block w-full rounded-md border-1 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
+                      className="truncate mt-2 block w-full rounded-md border-1 border border-gray-300 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
                     />
                     {errors.budget && (
                       <span className="text-sm  error-color tracking-wider font-normal">
@@ -529,7 +529,7 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
                       value={selectedService}
                       onChange={(e) => setSelectedService(e.target.value)}
                       id="selected-service"
-                      className="truncate mt-2 block w-full rounded-md border-1 px-3.5 py-2  shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 montserrat-font
+                      className="truncate mt-2 block w-full rounded-md border-1 border border-gray-300 px-3.5 py-2  shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 montserrat-font
                       bg-transparent bg-none max-sm:text-xs text-gray-400  montserrat-font"
                     >
                       <option value="">Select a service...</option>
@@ -562,7 +562,7 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
                     name="service-details"
                     id="service-details"
                     placeholder="Service Details (provide as much information as possible)"
-                    className="block w-full rounded-md border-1 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
+                    className="block w-full rounded-md border-1 border border-gray-300 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
                     cols="0"
                     rows="5"
                     maxLength="280"
@@ -603,7 +603,7 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
                 onClick={handleSubmit}
                 className="block w-4/6 mx-auto rounded-md px-3.5 py-2.5 text-center text-sm font-normal text-white shadow-sm bg-[#00b1f9] hover:bg-indigo-500"
               >
-                Let's talk
+                Request a Service
               </button>
             </div>
           </div>

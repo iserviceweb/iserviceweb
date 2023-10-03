@@ -2,7 +2,6 @@ import { Link, useLocation } from "react-router-dom";
 import logo from "../assets/isw_icon.png";
 import { useState } from "react";
 import { Dialog } from "@headlessui/react";
-import { Popover, Transition } from "@headlessui/react";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 
 function NavBar() {
@@ -12,9 +11,9 @@ function NavBar() {
 
   const NAV_LINKS = [
     { name: "Home", to: "/" },
-    { name: "About ", to: "/about" },
+    { name: "About Us ", to: "/about" },
     { name: "Services", to: "/services" },
-    { name: "Contact", to: "/contact" },
+    { name: "Requests", to: "/requests" },
     // { name: "Request Service", to: "/" },
     // { name: "Testimonials", to: "/" },
     // { name: "Blogs", to: "/" },
@@ -105,7 +104,11 @@ function NavBar() {
           onClose={setMobileMenuOpen}
         >
           <div className="fixed inset-0 z-50" />
-          <Dialog.Panel className=" bg-opacity-[0.11] backdrop-blur-xl drop-shadow-lg bg-slate-200 fixed max-w-[80%] inset-y-0 right-0 z-50 w-full overflow-y-auto px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
+          <Dialog.Panel
+            className={`" bg-opacity-[0.11] backdrop-blur-xl drop-shadow-lg bg-slate-200 fixed max-w-[85%] inset-y-0 right-0 z-50 w-full overflow-y-auto px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10" ${
+              isServicesPage ? "text-white " : "none"
+            }`}
+          >
             <div className="flex items-center justify-between">
               <a to="/" className="-m-1.5 p-1.5">
                 <div className="flex justify-between items-center ">
@@ -120,7 +123,9 @@ function NavBar() {
               </a>
               <button
                 type="button"
-                className="-m-2.5 rounded-md p-2.5 text-gray-700"
+                className={`-m-2.5 rounded-md p-2.5 text-gray-700 ${
+                  isServicesPage ? "text-white" : ""
+                }`}
                 onClick={() => setMobileMenuOpen(false)}
               >
                 <span className="sr-only">Close menu</span>
@@ -134,7 +139,9 @@ function NavBar() {
                     <Link
                       key={item.name}
                       to={item.to}
-                      className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-100"
+                      className={`-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-100 ${
+                        isServicesPage ? "text-white" : ""
+                      }`}
                       onClick={() => setMobileMenuOpen(false)}
                     >
                       {item.name}
