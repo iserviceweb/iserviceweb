@@ -603,7 +603,7 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
           </div>
         </div>
       </form>
-      {isLoading && <Loader type="form" />}
+      {isLoading && <Loader/>}
       {!isLoading && showSuccessMessage && (
         <>
           <Modals />
