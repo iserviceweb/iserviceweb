@@ -105,7 +105,7 @@ function NavBar() {
         >
           <div className="fixed inset-0 z-50" />
           <Dialog.Panel
-            className={`" bg-opacity-[0.11] backdrop-blur-xl drop-shadow-lg bg-slate-200 fixed max-w-[85%] inset-y-0 right-0 z-50 w-full overflow-y-auto px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10" ${
+            className={`" bg-opacity-[0.11] backdrop-blur-xl drop-shadow-lg bg-slate-200 fixed max-w-[85%] inset-y-0 right-0 z-50 w-full overflow-y-auto px-6 py-6 sm:max-w-sm " ${
               isServicesPage ? "text-white " : "none"
             }`}
           >
@@ -123,7 +123,7 @@ function NavBar() {
               </a>
               <button
                 type="button"
-                className={`-m-2.5 rounded-md p-2.5 text-gray-700 ${
+                className={`-m-2.5 rounded-md p-1.5 text-gray-700 ${
                   isServicesPage ? "text-white" : ""
                 }`}
                 onClick={() => setMobileMenuOpen(false)}
