@@ -250,8 +250,8 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
           }}
         />
       </div>
-      <div className="text-center  ">
-        <div className="mx-auto max-w-2xl py-20 sm:py-20 lg:py-44">
+      <div className="text-center">
+        <div className="mx-auto max-w-2xl py-20 sm:py-32 lg:py-44">
           <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900">
             Request a Service
           </h1>
