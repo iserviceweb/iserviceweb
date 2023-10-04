@@ -529,9 +529,7 @@ function TermsAndServices() {
 
             <div className="py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
               <dt className="text-sm font-medium leading-6 text-gray-900">
-                <h4 className="text-md font-semibold mt-4">
                   Dispute Resolution:
-                </h4>
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
                 <h4 className="text-md font-semibold mt-4">
@@ -549,9 +547,7 @@ function TermsAndServices() {
 
             <div className="py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
               <dt className="text-sm font-medium leading-6 text-gray-900">
-                <h4 className="text-md font-semibold mt-4">
                   Compliance with Laws:
-                </h4>
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
                 <h4 className="text-md font-semibold mt-4">Compliance:</h4>

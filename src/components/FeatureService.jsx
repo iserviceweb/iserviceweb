@@ -38,7 +38,7 @@ function FeatureService() {
                 work smarter
               </h2>
               <p className="mt-2 max-sm:text-[1.72rem] font-normal tracking-tighter text-gray-900 sm:text-3xl">
-                <span className="text-[#00b1f9]">Top Rated</span> Services
+                <span className=" text-[#0089f9]">Top Rated</span> Services
               </p>
               <p className="mt-6 text-lg leading-8 max-sm:text-[1rem] text-gray-600 montserrat-font">
                 Are your websites up to date? Our experts ensure design
@@ -56,7 +56,7 @@ function FeatureService() {
                   <div key={feature.name} className="relative pl-9">
                     <dt className="inline font-semibold text-gray-900">
                       <feature.icon
-                        className="absolute left-1 top-1 h-5 w-5 text-[#00b1f9]"
+                        className="absolute left-1 top-1 h-5 w-5 text-[#0089f9]"
                         aria-hidden="true"
                       />
                       {feature.name}
