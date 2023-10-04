@@ -48,7 +48,7 @@ function AboutInfo() {
               <p className="text-base font-semibold leading-7 text-indigo-600">
                 About iserviceweb
               </p>
-              <h1 class="lg:text-6xl md:text-[3rem] sm:text-[2rem] leading-normal tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900 ">
+              <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] leading-normal tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900 ">
                 Our Commitment to Excellence
               </h1>
 

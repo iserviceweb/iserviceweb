@@ -67,7 +67,7 @@ const product = {
   details:
     "Are you interested in our app's development, which includes efficient backend optimization, user-friendly front-end integration, and streamlined operational enhancements? The price for our services can vary based on your specific needs, the complexity of your project, and the timeline. Please note: that the price mentioned here is for reference purposes only and serves as a sample. For a more accurate estimate tailored to your project, feel free to reach out to our sales team. We're here to assist you and look forward to your response.",
 };
-const reviews = { href: "#", average: 4, totalCount: 117 };
+const reviews = { average: 4, totalCount: 117 };
 
 function classNames(...classes) {
   return classes.filter(Boolean).join(" ");
@@ -85,12 +85,11 @@ function ServiceSection() {
             {product.breadcrumbs.map((breadcrumb) => (
               <li key={breadcrumb.id}>
                 <div className="flex items-center montserrat-font">
-                  <a
-                    href={breadcrumb.href}
+                  <p
                     className="mr-2 text-sm font-medium text-gray-900"
                   >
                     {breadcrumb.name}
-                  </a>
+                  </p>
                   <svg
                     width={16}
                     height={20}
@@ -105,13 +104,9 @@ function ServiceSection() {
               </li>
             ))}
             <li className="text-sm ">
-              <a
-                href={product.href}
-                aria-current="page"
-                className="font-medium text-gray-500 hover:text-gray-600 "
-              >
+              <p className="font-medium text-gray-500 hover:text-gray-600 ">
                 {product.name}
-              </a>
+              </p>
             </li>
           </ol>
         </nav>
@@ -216,14 +211,6 @@ function ServiceSection() {
                 <p className="text-base text-gray-900 montserrat-font">
                   {product.description}
                 </p>
-                <a
-                  href="https://app.amazingagent.com/"
-                  target="_blank"
-                  alt="presslike-clients-page"
-                  className="text-sm font-semibold leading-6 text-gray-900 underline decoration-sky-500"
-                >
-                  Learn more <span aria-hidden="true">→</span>
-                </a>
               </div>
             </div>
 

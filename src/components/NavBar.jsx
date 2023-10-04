@@ -35,7 +35,7 @@ function NavBar() {
           <span className="sr-only">company logo</span>
           <Link to="/" className="-m-1.5 p-1.5">
             <img
-              className={`h-[3rem] w-auto ${
+              className={`h-12 w-12 ${
                 isServicesPage ? "rounded-full" : "none"
               }`}
               src={logo}
@@ -140,7 +140,7 @@ function NavBar() {
                       key={item.name}
                       to={item.to}
                       className={`-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-100 ${
-                        isServicesPage ? "text-white" : ""
+                        isServicesPage ? "text-white hover:bg-gray-600" : ""
                       }`}
                       onClick={() => setMobileMenuOpen(false)}
                     >

@@ -13,7 +13,6 @@ function Loader() {
           radius="9"
           color="#7df50d"
           wrapperStyle={{ padding: ".2em" }}
-          wrapperClass=""
           visible={true}
           ariaLabel="rings-loading"
         />
