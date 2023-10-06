@@ -1,5 +1,6 @@
-import React, { useState, useEffect, lazy, Suspense } from "react";
+import React, { lazy, Suspense } from "react";
 import { Route, Routes } from "react-router-dom";
+import FAQPage from "./components/FAQPage";
 
 const Home = lazy(() => import("./pages/Home"));
 const About = lazy(() => import("./pages/About"));
@@ -10,6 +11,7 @@ const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsAndService = lazy(() => import("./pages/TermsAndService"));
 const NavBar = lazy(() => import("./components/NavBar"));
 const Footer = lazy(() => import("./components/Footer"));
+// const FAQPage = lazy(() => import("./components/FAQPage"));
 
 
 function App() {
@@ -26,6 +28,7 @@ function App() {
               <Route path="/privacy" element={<PrivacyPolicy />} />
               <Route path="/terms" element={<TermsAndService/>} />
               <Route path="/technology" element={<Technology />} />
+              <Route path="/faq" element={<FAQPage />} />
             </Routes>
           </Suspense>
           <Footer />
