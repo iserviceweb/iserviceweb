@@ -195,12 +195,15 @@ function PrivacyPolicy() {
                 <ul className="list-disc ml-6">
                   <li>Company Name: iserviceweb</li>
                   <li>
-                    <a
-                      className="text-[#0089f9]"
-                      href="mailto:info@iservicewebsites.com"
-                    >
-                      info@iservicewebsites.com
-                    </a>
+                    <p>
+                      Email:{" "}
+                      <a
+                        className="text-[#0089f9] hover:underline  decoration-sky-500"
+                        href="mailto:info@iservicewebsites.com"
+                      >
+                        info@iservicewebsites.com
+                      </a>
+                    </p>
                   </li>
                   <li>Phone: (646)-535-8422</li>
                   <li>Location: New York, NY, United States</li>

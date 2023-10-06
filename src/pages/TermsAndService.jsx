@@ -574,13 +574,15 @@ function TermsAndServices() {
                 Contact Information
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
-                <p>iserviceweb™ </p>
-                <a
-                  className="text-[#0089f9]"
-                  href="mailto:info@iservicewebsites.com"
-                >
-                  info@iservicewebsites.com
-                </a>
+                <p>iserviceweb </p>
+                <p>
+                  <a
+                    className="text-[#0089f9] hover:underline  decoration-sky-500"
+                    href="mailto:info@iservicewebsites.com"
+                  >
+                    info@iservicewebsites.com
+                  </a>
+                </p>
                 <p>New York, NY</p>
               </dd>
             </div>

@@ -141,7 +141,10 @@ const FAQ_Answers = [
             posting on our website. It is your responsibility to review this
             policy periodically for updates. For more detailed information,
             including specific terms and conditions, please refer to our{" "}
-            <Link to="/terms" className="text-[#0089f9] hover:underline">
+            <Link
+              to="/terms"
+              className="text-[#0089f9] hover:underline  decoration-sky-500"
+            >
               Terms and Service
             </Link>{" "}
             page.
