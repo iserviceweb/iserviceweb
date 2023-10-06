@@ -194,9 +194,15 @@ function PrivacyPolicy() {
                 this policy, please contact us at:
                 <ul className="list-disc ml-6">
                   <li>Company Name: iserviceweb</li>
-                  <li>Email: info@iservicewebsites.com</li>
+                  <li>
+                    <a
+                      className="text-[#0089f9]"
+                      href="mailto:info@iservicewebsites.com"
+                    >
+                      info@iservicewebsites.com
+                    </a>
+                  </li>
                   <li>Phone: (646)-535-8422</li>
-                  {/* <li>Corporate Address: Insert Corporate Address</li> */}
                   <li>Location: New York, NY, United States</li>
                 </ul>
               </dd>
@@ -207,7 +213,7 @@ function PrivacyPolicy() {
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
                 This is version 1.0 of our Privacy Policy, last updated on
-                09/29/2023.
+                10/05/2023.
               </dd>
             </div>
           </dl>

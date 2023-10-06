@@ -119,7 +119,10 @@ function TermsAndServices() {
               </dd>
             </div>
 
-            <div id="return" className="py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
+            <div
+              id="return"
+              className="py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0"
+            >
               <dt className="text-sm font-medium leading-6 text-gray-900">
                 Return Policy
               </dt>
@@ -183,7 +186,6 @@ function TermsAndServices() {
                 </p>
                 <ul className="list-disc ml-6">
                   <li>Email: info@iservicewebsites.com</li>
-                  <li>Phone: 646-535-8422</li>
                 </ul>
                 <h4 className="text-md font-semibold mt-4">
                   Changes to This Policy
@@ -529,7 +531,7 @@ function TermsAndServices() {
 
             <div className="py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
               <dt className="text-sm font-medium leading-6 text-gray-900">
-                  Dispute Resolution:
+                Dispute Resolution:
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
                 <h4 className="text-md font-semibold mt-4">
@@ -547,7 +549,7 @@ function TermsAndServices() {
 
             <div className="py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
               <dt className="text-sm font-medium leading-6 text-gray-900">
-                  Compliance with Laws:
+                Compliance with Laws:
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
                 <h4 className="text-md font-semibold mt-4">Compliance:</h4>
@@ -572,8 +574,13 @@ function TermsAndServices() {
                 Contact Information
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
-                <p>iserviceweb</p>
-                <p>info@iservicewebsites.com</p>
+                <p>iserviceweb™ </p>
+                <a
+                  className="text-[#0089f9]"
+                  href="mailto:info@iservicewebsites.com"
+                >
+                  info@iservicewebsites.com
+                </a>
                 <p>New York, NY</p>
               </dd>
             </div>

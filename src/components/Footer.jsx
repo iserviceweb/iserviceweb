@@ -110,7 +110,7 @@ function Footer() {
             className="text-gray-500 text-sm max-sm:text-md"
           >
             follow us on{" "}
-            <span className="italic text-indigo-600 hover:text-indigo-500  montserrat-font">
+            <span className="italic text-indigo-600 dark:text-indigo-500 hover:text-indigo-400  montserrat-font">
               LinkedIn.{" "}
             </span>
             <span className="sr-only">LinkedIn</span>
