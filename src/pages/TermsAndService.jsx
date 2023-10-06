@@ -119,7 +119,7 @@ function TermsAndServices() {
               </dd>
             </div>
 
-            <div className="py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
+            <div id="return" className="py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
               <dt className="text-sm font-medium leading-6 text-gray-900">
                 Return Policy
               </dt>

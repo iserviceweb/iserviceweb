@@ -23,7 +23,7 @@ function NavBar() {
   
 
   return (
-    <div className="">
+    <div>
       <header className="absolute inset-x-0 top-0 z-50">
         <div
           className={` shadow-md flex items-center lg:flex-1 justify-center bg-opacity-50 backdrop-blur-xl drop-shadow-lg ${

@@ -62,7 +62,7 @@ const product = {
     "Maintain open communication channels",
     "Address client queries and concerns",
     "Foster client-centric relationships",
-    "Web Development Tutoring",
+    "1-0n-1 Web Development Tutoring",
   ],
   details:
     "Are you interested in our app's development, which includes efficient backend optimization, user-friendly front-end integration, and streamlined operational enhancements? The price for our services can vary based on your specific needs, the complexity of your project, and the timeline. Please note: that the price mentioned here is for reference purposes only and serves as a sample. For a more accurate estimate tailored to your project, feel free to reach out to our sales team. We're here to assist you and look forward to your response.",
@@ -85,9 +85,7 @@ function ServiceSection() {
             {product.breadcrumbs.map((breadcrumb) => (
               <li key={breadcrumb.id}>
                 <div className="flex items-center montserrat-font">
-                  <p
-                    className="mr-2 text-sm font-medium text-gray-900"
-                  >
+                  <p className="mr-2 text-sm font-medium text-gray-900">
                     {breadcrumb.name}
                   </p>
                   <svg
@@ -188,7 +186,10 @@ function ServiceSection() {
               </div>
               <div className="mt-4 space-y-6 montserrat-font">
                 <p className="text-sm text-gray-600">{product.details}</p>
-                <p>Estimated Price: $XXXX (Sample Price)</p>
+                <p>
+                  Estimated Price: $XXXX (Actual costs
+                  may vary)
+                </p>
               </div>
             </div>
 
