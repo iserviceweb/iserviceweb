@@ -105,7 +105,7 @@ function NavBar() {
         >
           <div className="fixed inset-0 z-50" />
           <Dialog.Panel
-            className={`" bg-opacity-[0.11] backdrop-blur-xl drop-shadow-lg bg-slate-200 fixed max-w-[85%] inset-y-0 right-0 z-50 w-full overflow-y-auto px-6 py-6 sm:max-w-sm " ${
+            className={` bg-opacity-[0.11] backdrop-blur-xl drop-shadow-lg bg-slate-200 fixed max-w-[85%] inset-y-0 right-0 z-50 w-full overflow-y-auto px-6 py-6 sm:max-w-sm  ${
               isServicesPage ? "text-white " : "none"
             }`}
           >
