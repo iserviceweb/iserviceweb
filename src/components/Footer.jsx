@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 function Footer() {
   return (
     <footer className="bg-white dark:bg-gray-900">
-      <div className="mx-auto w-full max-w-screen-xl p-8 lg:py-8">
+      <div className="mx-auto w-full max-w-screen-xl max-sm:p-6 p-8 lg:py-8">
         <div className="md:flex md:justify-between sm:justify-evenly">
           <div className="mb-6 md:mb-0">
             <a href="/" className="flex items-center">
@@ -99,7 +99,7 @@ function Footer() {
           <span className="text-sm max-sm:text-[.7rem] text-gray-500 sm:text-center dark:text-gray-400">
             © 2023{" "}
             <Link to="/" className="hover:underline">
-              iserviceweb™
+              iserviceweb
             </Link>
             . All Rights Reserved.
           </span>

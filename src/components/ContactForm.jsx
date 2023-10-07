@@ -237,7 +237,7 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
   }
 
   return (
-    <div className="isolate bg-white px-6  pt-12 py-20 sm:py-28 lg:px-8 ">
+    <div className=" bg-white isolate px-6 pt-12 pb-28  lg:px-8 ">
       <div
         className="absolute inset-x-0 top-[-10rem] -z-10 transform-gpu overflow-hidden blur-3xl sm:top-[-20rem]"
         aria-hidden="true"
@@ -251,7 +251,7 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
         />
       </div>
       <div className="text-center">
-        <div className="mx-auto max-w-2xl py-20 sm:py-32 lg:py-44">
+        <div className="mx-auto max-w-2xl py-20 sm:py-20 lg:py-44">
           <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900">
             Request a Service
           </h1>
@@ -593,7 +593,10 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
                 />
                 <span className="ml-2  max-sm:text-xs text-sm text-gray-900">
                   By selecting this, you agree to our{" "}
-                  <Link className="text-indigo-600 max-sm:text-xs" to="/privacy">
+                  <Link
+                    className="text-indigo-600 max-sm:text-xs"
+                    to="/privacy"
+                  >
                     privacy policy.
                   </Link>
                 </span>
