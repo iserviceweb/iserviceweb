@@ -1,7 +1,7 @@
-import ph_ui from "../assets/ph_ui.png";
+import ph_ui from "../assets/brand_ui.png";
 import ux_signIn from "../assets/ux_signIn.png";
 import graphic_design from "../assets/graphic_design.png";
-import ph_video_img from "../assets/ph_vid_img.png";
+import ph_video_img from "../assets/brand_hero.png";
 import { StarIcon } from "@heroicons/react/20/solid";
 import { Link } from "react-router-dom";
 
@@ -32,7 +32,7 @@ const product = {
   ],
 
   description:
-    "At PressLike, a branding-centric marketing firm, innovative app development was championed. Google Cloud Functions were leveraged for backend optimization, complemented by the integration of React Native for a user-friendly front-end, ultimately streamlining operations. This approach facilitated simplified user interactions through the configuration of third-party services, thereby enhancing customer service and daily operational efficiency.",
+    "At a branding-focused marketing startup, a strong emphasis was placed on innovative app development. Cloud-based functions were utilized for backend optimization, alongside the incorporation of a user-friendly React Native interface. This strategy resulted in streamlined operations, allowing for simplified user interactions by seamlessly integrating third-party services. This enhancement improved customer service and boosted daily operational efficiency",
   services: [
     "User-Friendly Interface",
     "Efficient Backend Optimization",
@@ -186,10 +186,7 @@ function ServiceSection() {
               </div>
               <div className="mt-4 space-y-6 montserrat-font">
                 <p className="text-sm text-gray-600">{product.details}</p>
-                <p>
-                  Estimated Price: $XXXX (Actual costs
-                  may vary)
-                </p>
+                <p>Estimated Price: $XXXX (Actual costs may vary)</p>
               </div>
             </div>
 
