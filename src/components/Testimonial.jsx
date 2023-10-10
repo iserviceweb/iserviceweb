@@ -1,14 +1,14 @@
-
 import contractor from "../assets/contractor.png";
 import developer from "../assets/developer.png";
 import freelancer from "../assets/freelancer.png";
+
 function Testimonials() {
   const RENDER_TESTIMONIALS = [
     {
       quote:
         "'I just love my website updates, Thank you for simplifying my website.'",
       author: "",
-      role: "CEO of Fixitartie",
+      role: "Contractor",
       imageSrc: contractor,
     },
     {
