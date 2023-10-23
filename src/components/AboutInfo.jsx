@@ -58,6 +58,23 @@ function AboutInfo() {
                 empower individuals and businesses to succeed in the
                 ever-evolving online landscape.
               </p>
+              <div className="max-w-xl text-base leading-7 text-gray-700 lg:max-w-lg">
+                <h2 className="mt-16 text-2xl font-bold tracking-tight text-gray-900">
+                  Company Philosophy
+                </h2>
+                <p className="mt-6 montserrat-font">
+                  At iServiceWeb, the 'I' in our name signifies much more than
+                  just a letter; it represents the core philosophy that drives
+                  our team. Each member of our company treats it as their own,
+                  instilling a sense of individual entrepreneurial spirit and
+                  ownership. We believe that this self-pride in our work is what
+                  makes 'iServiceWeb' unique. It's not just a name; it's a
+                  symbol of our unwavering commitment to our mission — assisting
+                  individuals and businesses in establishing a strong online
+                  presence. We're here to serve, empower, and help you thrive in
+                  the digital world.
+                </p>
+              </div>
             </div>
           </div>
         </div>

@@ -45,7 +45,7 @@ function Intro() {
               </Link>
               <Link
                 to="/about"
-                className="text-sm font-semibold leading-6 text-gray-900 underline decoration-sky-500"
+                className="text-sm font-semibold leading-6 text-gray-900 underline-offset-2 underline decoration-sky-500"
               >
                 Learn more <span aria-hidden="true">→</span>
               </Link>
