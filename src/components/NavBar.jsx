@@ -14,11 +14,6 @@ function NavBar() {
     { name: "About Us ", to: "/about" },
     { name: "Services", to: "/services" },
     { name: "Requests", to: "/requests" },
-    // { name: "Request Service", to: "/" },
-    // { name: "Testimonials", to: "/" },
-    // { name: "Blogs", to: "/" },
-    // { name: "FAQ", to: "/" },
-    // { name: "Privacy", to: "/" },
   ];
   
 
@@ -35,7 +30,7 @@ function NavBar() {
           <span className="sr-only">company logo</span>
           <Link to="/" className="-m-1.5 p-1.5">
             <img
-              className={`h-12 w-12 ${
+              className={`max-sm:h-6 max-sm:w-6 h-12 w-12 ${
                 isServicesPage ? "rounded-full" : "none"
               }`}
               src={logo}
@@ -43,7 +38,7 @@ function NavBar() {
             />
           </Link>
           <h1
-            className={`  p-2 max-sm:text-xl text-2xl text-center font-normal text-[#030303] ${
+            className={`p-2 max-sm:text-lg text-2xl text-center font-normal text-[#030303] ${
               isServicesPage ? "text-white " : "none"
             }`}
           >
@@ -114,7 +109,7 @@ function NavBar() {
                 <div className="flex justify-between items-center ">
                   <span className="sr-only">Your Company</span>
                   <img
-                    className="h-[3rem] w-auto"
+                    className="max-sm:h-6 max-sm:w-6 h-12 w-12"
                     src={logo}
                     alt="iserviceweb logo"
                   />
