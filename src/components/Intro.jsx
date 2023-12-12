@@ -19,10 +19,10 @@ function Intro() {
         <div className="mx-auto max-w-2xl py-20 sm:py-20 lg:py-44">
           <div className="hidden sm:mb-8 sm:flex sm:justify-center">
             <div className="relative rounded-full px-3 py-1 text-sm leading-6 text-gray-600 ring-1 ring-gray-900/10 hover:ring-gray-900/20">
-             Book your free web consultation now!{" "}
+              Book your free web consultation now!{" "}
               <Link to="/requests" className="font-semibold text-indigo-600">
                 <span className="absolute inset-0" aria-hidden="true" />
-               Get Started <span aria-hidden="true">&rarr;</span>
+                Book your Consultation <span aria-hidden="true">&rarr;</span>
               </Link>
             </div>
           </div>
