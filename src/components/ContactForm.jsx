@@ -18,7 +18,7 @@ const SERVICE_OPTIONS = [
   "Domain Transfer",
   "Troubleshooting",
   "Client Support",
-  "Consultation",
+  "Free Consultation",
   "Other",
 ];
 
@@ -253,14 +253,15 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
       <div className="text-center">
         <div className="mx-auto max-w-2xl py-20 sm:py-20 lg:py-44">
           <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900">
-            Request a Service
+            Request a Service or Free Consultation
           </h1>
           <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
             Have questions or need assistance? We're just a message away!
-            Whether it's sprucing up your website, tackling domain setup, or
-            seeking expert advice, our dedicated team is here to empower you in
-            reaching your online aspirations. Your success is our driving force
-            – let's work together to make it happen!
+            Whether you're ready to jumpstart your project by selecting a
+            service or prefer a free consultation to explore your options, our
+            dedicated team is here to empower you in reaching your online
+            aspirations. Your success is our driving force – let's work together
+            to make it happen!
           </p>
         </div>
       </div>
