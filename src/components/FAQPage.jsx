@@ -129,10 +129,10 @@ const FAQ_Answers = [
             <br />
             Email:{" "}
             <a
-              href="mailto:info@iservicewebsites.com"
+              href="mailto:contact@iservicewebsites.com"
               className="text-[#0089f9] hover:underline decoration-sky-500"
             >
-              info@iservicewebsites.com
+              contact@iservicewebsites.com
             </a>
             <br />
             <br />
@@ -190,21 +190,21 @@ function FAQPage() {
               <ul>
                 {section.questions.map((faq, faqIndex) => (
                   <li
-                  key={faqIndex}
-                  className={`mb-4 max-sm:text-sm  flex justify-between items-center ${
-                    expandedIndex === faqIndex
-                    ? " flex justify-between flex-wrap items-center "
-                    : ""
-                  }`}
+                    key={faqIndex}
+                    className={`mb-4 max-sm:text-sm  flex justify-between items-center ${
+                      expandedIndex === faqIndex
+                        ? " flex justify-between flex-wrap items-center "
+                        : ""
+                    }`}
                   >
                     <button
                       onClick={() => toggleFAQ(faqIndex)}
                       className={` mt-6 montserrat-font ${
                         expandedIndex === faqIndex
-                        ? "text-indigo-600 "
-                        : "text-[#0089f9]"
+                          ? "text-indigo-600 "
+                          : "text-[#0089f9]"
                       } rounded-full px-4 py-2 font-semibold hover:bg-gray-100 focus:outline-none`}
-                      >
+                    >
                       {faq.question}
                     </button>
                     <span

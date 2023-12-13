@@ -30,7 +30,7 @@ function NavBar() {
           <span className="sr-only">company logo</span>
           <Link to="/" className="-m-1.5 p-1.5">
             <img
-              className={`max-sm:h-6 max-sm:w-6 h-12 w-12 ${
+              className={`max-sm:h-6 max-sm:w-6 h-8 w-8 ${
                 isServicesPage ? "rounded-full" : "none"
               }`}
               src={logo}
@@ -109,7 +109,7 @@ function NavBar() {
                 <div className="flex justify-between items-center ">
                   <span className="sr-only">Your Company</span>
                   <img
-                    className="max-sm:h-6 max-sm:w-6 h-12 w-12"
+                    className="max-sm:h-6 max-sm:w-6 h-8 w-8"
                     src={logo}
                     alt="iserviceweb logo"
                   />

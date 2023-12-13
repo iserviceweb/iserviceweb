@@ -68,7 +68,7 @@ function Footer() {
                 </li>
                 <li className="mb-4">
                   <a
-                    href="mailto:info@iservicewebsites.com"
+                    href="mailto:contact@iservicewebsites.com"
                     title="Contact via Email"
                     alt="Contact via Email"
                     className="hover:underline"
