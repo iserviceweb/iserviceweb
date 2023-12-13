@@ -185,7 +185,7 @@ function TermsAndServices() {
                   related to our services, please get in touch with us at:
                 </p>
                 <ul className="list-disc ml-6">
-                  <li>Email: info@iservicewebsites.com</li>
+                  <li>Email: contact@iservicewebsites.com</li>
                 </ul>
                 <h4 className="text-md font-semibold mt-4">
                   Changes to This Policy
@@ -339,8 +339,8 @@ function TermsAndServices() {
                   We believe in open communication and working collaboratively
                   to address concerns. To initiate informal negotiations, please
                   contact our customer support team at
-                  info@iservicewebsites.com. When contacting us, be prepared to
-                  describe your dispute in detail to help us understand the
+                  contact@iservicewebsites.com. When contacting us, be prepared
+                  to describe your dispute in detail to help us understand the
                   issue better.
                 </p>
                 <h4 className="text-md font-semibold mt-4">Mediation Period</h4>
@@ -394,7 +394,7 @@ function TermsAndServices() {
                   If you encounter a dispute or have concerns about our
                   services, we encourage you to contact our customer support
                   team first. You can reach our dedicated support team by
-                  contatcing info@iservicewebsites.com.
+                  contatcing contact@iservicewebsites.com.
                 </p>
               </dd>
             </div>
@@ -578,9 +578,9 @@ function TermsAndServices() {
                 <p>
                   <a
                     className="text-[#0089f9] hover:underline  decoration-sky-500"
-                    href="mailto:info@iservicewebsites.com"
+                    href="mailto:contact@iservicewebsites.com"
                   >
-                    info@iservicewebsites.com
+                    contact@iservicewebsites.com
                   </a>
                 </p>
                 <p>New York, NY</p>

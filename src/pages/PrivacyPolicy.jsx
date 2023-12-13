@@ -1,5 +1,3 @@
-
-
 function PrivacyPolicy() {
   return (
     <div>
@@ -199,9 +197,9 @@ function PrivacyPolicy() {
                       Email:{" "}
                       <a
                         className="text-[#0089f9] hover:underline  decoration-sky-500"
-                        href="mailto:info@iservicewebsites.com"
+                        href="mailto:contact@iservicewebsites.com"
                       >
-                        info@iservicewebsites.com
+                        contact@iservicewebsites.com
                       </a>
                     </p>
                   </li>
@@ -226,4 +224,4 @@ function PrivacyPolicy() {
   );
 }
 
-export default PrivacyPolicy
+export default PrivacyPolicy;
