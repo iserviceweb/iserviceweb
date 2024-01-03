@@ -20,7 +20,7 @@ function Intro() {
           <div className="hidden sm:mb-8 sm:flex sm:justify-center">
             <div className="relative rounded-full px-3 py-1 text-sm leading-6 text-white bg-indigo-500 transform hover:scale-105 transition-transform ring-1 hover:bg-indigo-600 ring-gray-900/10 hover:ring-gray-900/20">
               Book your free web consultation!{" "}
-              <Link to="/requests" className="font-semibold text-yellow-300">
+              <Link to="/consultation" className="font-semibold text-yellow-300">
                 <span className="absolute inset-0" aria-hidden="true" />
                 Schedule Now <span aria-hidden="true">&rarr;</span>
               </Link>
