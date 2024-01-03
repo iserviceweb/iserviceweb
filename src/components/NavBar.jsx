@@ -13,7 +13,9 @@ function NavBar() {
     { name: "Home", to: "/" },
     { name: "About Us ", to: "/about" },
     { name: "Services", to: "/services" },
-    { name: "Requests", to: "/requests" },
+    { name: "Request Service", to: "/consultation" },
+    // { name: "Consultation", to: "/consultation" },
+    // { name: "Pricing", to: "/pricing" },
   ];
   
 
