@@ -2,7 +2,7 @@ import React, { useState, lazy } from "react";
 import { db } from "../FirebaseConfig";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import emailjs from "emailjs-com";
-import Loader from "./Loader";
+import Loader from "../components/Loader";
 import { Link } from "react-router-dom";
 import Modals from "../components/Modals";
 
@@ -22,7 +22,7 @@ const SERVICE_OPTIONS = [
   "Other",
 ];
 
-function ContactForm() {
+function Consultation() {
   const database = collection(db, "formSubmit");
   const [showSuccessMessage, setShowSuccessMessage] = useState(false);
   const [name, setName] = useState("");
@@ -237,7 +237,7 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
   }
 
   return (
-    <div className=" bg-white isolate px-6 pt-12 pb-28  lg:px-8 ">
+    <div id="consultation" className="bg-white isolate px-6 pt-12 pb-28  lg:px-8 ">
       <div
         className="absolute inset-x-0 top-[-10rem] -z-10 transform-gpu overflow-hidden blur-3xl sm:top-[-20rem]"
         aria-hidden="true"
@@ -253,8 +253,11 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
       <div className="text-center">
         <div className="mx-auto max-w-2xl py-20 sm:py-20 lg:py-44">
           <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900">
-            Request a Service or Free Consultation
+            What kind of services are you looking for?
           </h1>
+          {/* <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900">
+            Request a Service or Free Consultation
+          </h1> */}
           <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
             Have questions or need assistance? We're just a message away!
             Whether you're ready to jumpstart your project by selecting a
@@ -625,4 +628,4 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
   );
 }
 
-export default ContactForm;
+export default Consultation;
