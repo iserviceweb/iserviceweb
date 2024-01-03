@@ -82,7 +82,7 @@ const CookieConsentBanner = () => {
             X
           </button>
           <h2 className="mb-4">We Respect your Privacy</h2>
-          <span className="montserrat-font flex flex-wrap">
+          <span className="montserrat-font ">
             We and our third-party partners use cookies and other tracking
             technologies.
             <br />
