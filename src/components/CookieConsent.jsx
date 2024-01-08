@@ -1,5 +1,5 @@
 import React, { useState, useEffect} from "react";
-import CookieConsent from "react-cookie-consent";
+// import CookieConsent from "react-cookie-consent";
 import { Link } from "react-router-dom"
 const CookieConsentBanner = () => {
   const [bannerVisible, setBannerVisible] = useState(true);
@@ -38,62 +38,57 @@ const CookieConsentBanner = () => {
     const expirationDate = new Date();
     expirationDate.setHours(expirationDate.getHours() + 1);
     document.cookie = `userDeclinedCookies=true; expires=${expirationDate.toUTCString()}; path=/`;
-    console.log("Cookies declined");
+    setBannerVisible(false);
   };
 
   return (
     <>
       {bannerVisible && (
-        <CookieConsent
-          location="bottom"
-          buttonText="Accept"
-          declineButtonText="Decline"
-          cookieNameAccept="userAcceptedCookies"
-          cookieNameDecline="userDeclinedCookies"
-          style={{
-            background: "#333",
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            padding: "10px",
-          }}
-          buttonStyle={{
-            color: "#fff",
-            background: "#007BFF",
-            borderRadius: "0.375rem",
-            fontSize: "0.875rem",
-          }}
-          declineButtonStyle={{
-            color: "#fff",
-            fontSize: "0.875rem",
-            background: "#dc3545",
-            marginLeft: "15px",
-            borderRadius: "0.375rem",
-            fontWeight: "normal",
-          }}
-          onAccept={handleAccept}
-          onDecline={handleDecline}
-          enableDeclineButton={true}
-        >
+        <section className="fixed max-w-md p-4 mx-auto bg-white border border-gray-200 dark:bg-gray-800 max-sm:m-3 sm:left-12 bottom-16 dark:border-gray-700 rounded-2xl">
+          <h2 className="font-semibold text-gray-800 dark:text-white">
+            🍪 Cookie Notice
+          </h2>
+
+          <p className="mt-4 text-sm text-gray-600 dark:text-gray-300 montserrat-font ">
+            We use cookies to ensure that we give you the best experience on our
+            website.{" "}
+            <Link to="/privacy" className="text-blue-500 hover:underline">
+              Read cookies policies
+            </Link>
+            .
+          </p>
+
+          <div className="flex max-sm:justify-center items-center justify-between mt-4 gap-x-4 shrink-0 flex-row-reverse">
+
+            <div className="flex gap-x-4">
+              <button
+                className="text-xs bg-[#007BFF] font-medium rounded-lg hover:bg-gray-700 text-white px-4 py-2.5 duration-300 transition-colors focus:outline-none"
+                onClick={handleAccept}
+              >
+                Accept
+              </button>
+
+              <button
+                className="text-xs bg-red-600 font-medium rounded-lg hover:bg-red-500 text-white px-4 py-2.5 duration-300 transition-colors focus:outline-none"
+                onClick={handleDecline}
+              >
+                Decline
+              </button>
+            </div>
+          </div>
+          {/* Close button in the top right corner */}
           <button
             onClick={handleClose}
             className="absolute top-4 right-4 text-white cursor-pointer"
           >
             X
           </button>
-          <h2 className="mb-4">We Respect your Privacy</h2>
-          <span className="montserrat-font ">
-            We and our third-party partners use cookies and other tracking
-            technologies.
-            <br />
-            <Link className="mt-2" to="/privacy" style={{ color: "#007BFF" }}>
-              learn more
-            </Link>
-          </span>
-        </CookieConsent>
+        </section>
       )}
     </>
   );
 };
+
+
 
 export default CookieConsentBanner;
