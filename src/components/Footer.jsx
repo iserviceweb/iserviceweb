@@ -97,7 +97,7 @@ function Footer() {
         <hr className="my-6 border-gray-200 sm:mx-auto dark:border-gray-700 lg:my-8" />
         <div className=" sm:flex max-sm:flex sm:items-center sm:justify-between max-sm:justify-between montserrat-font ">
           <span className="text-sm max-sm:text-[.7rem] text-gray-500 sm:text-center dark:text-gray-400">
-            © 2023{" "}
+            © 2024{" "}
             <Link to="/" className="hover:underline">
               iserviceweb
             </Link>
