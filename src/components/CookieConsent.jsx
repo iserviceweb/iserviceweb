@@ -81,7 +81,7 @@ const CookieConsentBanner = () => {
           {/* Close button in the top right corner */}
           <button
             onClick={handleClose}
-            className="absolute top-4 right-4 text-gray-900 cursor-pointer dark:text-white "
+            className="absolute top-4 right-4 cursor-pointer text-gray-800 dark:text-white "
           >
             X
           </button>
