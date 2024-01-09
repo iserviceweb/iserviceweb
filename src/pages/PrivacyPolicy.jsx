@@ -42,6 +42,36 @@ function PrivacyPolicy() {
                 transactions. We do not collect sensitive information.
               </dd>
             </div>
+            <div className="py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
+              <dt className="text-sm font-medium leading-6 text-gray-900">
+                Cookies
+              </dt>
+              <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
+                We use cookies on our website to enhance your experience and for
+                various purposes. Cookies are small text files that are stored
+                on your device when you visit a website. By using our website,
+                you consent to the use of cookies in accordance with this
+                Privacy Policy.
+                <ul className="list-disc ml-6">
+                  <li>
+                    <strong>Essential Cookies:</strong> These cookies are
+                    necessary for the website to function properly.
+                  </li>
+                  <li>
+                    <strong>Analytics Cookies:</strong> We use analytics cookies
+                    to analyze and improve the performance of our website.
+                  </li>
+                  <li>
+                    <strong>Marketing Cookies:</strong> In the future, we may
+                    use marketing cookies to personalize content and
+                    advertisements.
+                  </li>
+                </ul>
+                If you prefer not to have cookies stored on your device, you can
+                decline them by clicking the "Decline" button in the cookie
+                banner.
+              </dd>
+            </div>
             <div className=" py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
               <dt className="text-sm font-medium leading-6 text-gray-900">
                 Account Creation
@@ -203,7 +233,7 @@ function PrivacyPolicy() {
                       </a>
                     </p>
                   </li>
-                  <li>Phone: (646)-535-8422</li>
+                  <li>Phone: (646)-535-8422 .est</li>
                   <li>Location: New York, NY, United States</li>
                 </ul>
               </dd>
@@ -213,8 +243,8 @@ function PrivacyPolicy() {
                 Version and Effective Date
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
-                This is version 1.0 of our Privacy Policy, last updated on
-                10/05/2023.
+                This is version 1.01 of our Privacy Policy, last updated on
+                1/08/2024.
               </dd>
             </div>
           </dl>
