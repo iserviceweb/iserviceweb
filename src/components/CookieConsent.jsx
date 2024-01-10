@@ -1,5 +1,6 @@
 import React, { useState, useEffect} from "react";
 import { Link } from "react-router-dom"
+import { XMarkIcon } from "@heroicons/react/20/solid";
 const CookieConsentBanner = () => {
   const [bannerVisible, setBannerVisible] = useState(true);
 
@@ -51,11 +52,7 @@ const CookieConsentBanner = () => {
           <p className="mt-4 text-sm text-gray-600 dark:text-gray-300 montserrat-font ">
             We use cookies to ensure that we give you the best experience on our
             website.{" "}
-            <Link
-              to="/privacy"
-              className="text-blue-500 hover:underline"
-              smooth={true}
-            >
+            <Link to="/privacy" className="text-blue-500 hover:underline">
               Read cookies policies
             </Link>
             .
@@ -83,7 +80,7 @@ const CookieConsentBanner = () => {
             onClick={handleClose}
             className="absolute top-4 right-4 cursor-pointer text-gray-800 dark:text-white "
           >
-            X
+            <XMarkIcon className="h-5 w-5" />
           </button>
         </section>
       )}

@@ -2,6 +2,8 @@ import icon from "../assets/isw_icon.png";
 import { Link } from "react-router-dom";
 
 function Footer() {
+
+  const dynamicDate = new Date().getFullYear();
   return (
     <footer className="bg-white dark:bg-gray-900">
       <div className="mx-auto w-full max-w-screen-xl max-sm:p-6 p-8 lg:py-8">
@@ -97,7 +99,7 @@ function Footer() {
         <hr className="my-6 border-gray-200 sm:mx-auto dark:border-gray-700 lg:my-8" />
         <div className=" sm:flex max-sm:flex sm:items-center sm:justify-between max-sm:justify-between montserrat-font ">
           <span className="text-sm max-sm:text-[.7rem] text-gray-500 sm:text-center dark:text-gray-400">
-            © 2024{" "}
+            © {dynamicDate} {" "}
             <Link to="/" className="hover:underline">
               iserviceweb
             </Link>
