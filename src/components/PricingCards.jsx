@@ -1,78 +1,70 @@
-import React, { useState} from "react";
 // import { CardElement, useStripe, useElements } from "@stripe/react-stripe-js";
-import SubscriptionForm from "./Subscribe";
 
-function OurPrices({ monthlyPrice }) {
-  const [amount, setAmount] = useState(50);
-  const [open, setOpen] = useState(false);
-  const interval = monthlyPrice ? "month" : "year";
-  const handleSubmit = (event) => event.preventDefault();
+function PricingCards({ monthlyPrice }) {
+
+  // const interval = monthlyPrice ? "month" : "year";
+
   return (
     <>
-      {open && <SubscriptionForm amount={amount} interval={interval} />}
-      <div className="relative h-screen">
+      <div className="relative isolate overflow-hidden  bg-blend-hue ">
         <img
           src="https://www.tailwindtap.com/assets/components/pricing/flexible-pricing/office.jpg"
           alt="high demand pricing plan background"
-          className="absolute inset-0 w-full h-full object-cover opacity-70"
+          className="absolute inset-0 -z-10 h-full w-full object-cover md:object-center opacity-90"
         />
 
-        <div className="bg-gray-300 font-sans lg:bg-transparent flex flex-col lg:flex-row absolute justify-center lg:top-1/2 lg:left-1/2 lg:transform lg:-translate-x-1/2 lg:-translate-y-1/2 px-5 xl:px-0 py-8 lg:py-0 w-full gap-6 items-center lg:items-stretch">
-          {PRICING_DATA.map((data, index) => (
-            <div key={index} className="relative">
-              <div className="max-w-sm xl:w-[384px] p-6 bg-white group h-full rounded-2xl lg:hover:-translate-y-6 ease-in duration-300 hover:bg-[#061741] hover:text-white border xl:border-none border-[#0B0641]">
-                <div className="flex flex-row gap-5 items-center">
-                  <div>{data.iconComponent}</div>
-                  <span className="text-3xl font-bold">{data.name}</span>
-                </div>
-                <span className="flex mt-4 text-[#A9A9AA] text-2xl">
-                  What You&apos;ll Get
-                </span>
-                {data.benefits.map((data, index) => (
-                  <div
-                    key={index}
-                    className="flex flex-row gap-2.5 items-start mt-6 text-left text-lg"
-                  >
-                    <div className="pt-1 shrink-0">
-                      <RightIcon />
+        {/* start of card */}
+        
+            <div className="m-10 mx-auto montserrat-font lg:bg-transparent flex  justify-center max-2xl:flex-col xl:flex-row lg:flex-row px-5 xl:px-0 py-8 lg:py-0 w-full gap-6 items-center lg:items-stretch z-10">
+              {PRICING_DATA.map((data, index) => (
+                <div key={index} className="relative">
+                  <div className="max-w-sm xl:w-full p-6 bg-white group h-full rounded-2xl lg:hover:-translate-y-6 ease-in duration-300 hover:bg-[#061741] hover:text-white border xl:border-none border-[#0B0641]">
+                    <div className="flex flex-row gap-5 items-center">
+                      <div>{data.iconComponent}</div>
+                      <span className="text-3xl font-bold">{data.name}</span>
                     </div>
-                    <span>{data}</span>
-                  </div>
-                ))}
-                <div className="border border-dashed border-[#A9A9AA] tracking-widest my-4" />
-                <div className="h-36">
-                  <div className="bottom-6 left-6 right-6 absolute">
-                    <div className="flex justify-start items-baseline">
-                      <span className="text-[32px] font-bold">
-                        {/* Use monthlyPrice state to conditionally display monthly or yearly price */}
-                        ${monthlyPrice ? data.monthlyPrice : data.yearlyPrice}
-                      </span>
-                    </div>
-
-                    <form onSubmit={handleSubmit}>
-                      {/* <button type="submit" disabled={!stripe}>
-                        Pay
-                      </button> */}
-
-                      <button
-                        onClick={() => {
-                          setAmount(
-                            monthlyPrice ? data.monthlyPrice : data.yearlyPrice
-                          );
-                          setOpen(true);
-                        }}
-                        type="submit"
-                        className="w-full px-4 py-3 bg-[#FFF5FA] text-[#b41dff] group-hover:text-white group-hover:bg-[#8a1dff] rounded-xl mt-6 font-semibold text-xl"
+                    <span className="flex mt-4 text-[#A9A9AA] text-2xl">
+                      What You&apos;ll Get
+                    </span>
+                    {data.benefits.map((data, index) => (
+                      <div
+                        key={index}
+                        className="flex flex-row gap-2.5 items-start mt-6 text-left text-base"
                       >
-                        Choose
-                      </button>
-                    </form>
+                        <div className="pt-1 shrink-0">
+                          <RightIcon />
+                        </div>
+                        <span>{data}</span>
+                      </div>
+                    ))}
+                    <div className="border border-dashed border-[#A9A9AA] tracking-widest my-4" />
+                    <div className="h-36">
+                      <div className="bottom-6 left-6 right-6 absolute">
+                        <div className="flex justify-start items-baseline">
+                          <span className="text-[32px] font-bold">
+                            {/* Use monthlyPrice state to conditionally display monthly or yearly price */}
+                            $
+                            {monthlyPrice
+                              ? data.monthlyPrice
+                              : data.yearlyPrice}
+                          </span>
+                        </div>
+
+                        <div>
+                          <a
+                            href="/#consultation"
+                            className=" mt-6 flex w-full px-4 py-3 bg-[#FFF5FA] text-[#b41dff] group-hover:text-white group-hover:bg-[#8a1dff] rounded-xl font-semibold text-xl justify-center"
+                          >
+                            Choose
+                          </a>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
+              ))}
             </div>
-          ))}
-        </div>
+            {/* end of card */}
       </div>
     </>
   );
@@ -139,11 +131,11 @@ const PRICING_DATA = [
     name: "Starter",
     iconComponent: <Guardian />,
     benefits: [
-      "Setup: Custom website, mobile-friendly, SEO",
-      "Optimization: Content updates, SEO enhancements.",
-      "Support: Fast response, extended hours.",
-      "Hosting Included: Reliable hosting for static content.",
-      "Flexible Plans: Tiered options, including maintenance for existing CMS websites.",
+      "Setup: Custom landing page website, mobile-friendly",
+      "Optimization: Content updates.",
+      "Pages: two - five website pages.",
+      "Hosting: Your website online.",
+      "Flexibility: Website development or maintenance for existing sites.",
     ],
     monthlyPrice: 50,
     yearlyPrice: 500,
@@ -152,12 +144,12 @@ const PRICING_DATA = [
     name: "Standard",
     iconComponent: <Mage />,
     benefits: [
-      "Choose from WordPress, Webflow, or Wix for your website development",
-      "Basic SEO optimization to improve online visibility.",
-      "Basic security updates and performance checks",
+      "Starter Plan",
+      "SEO optimization to improve online visibility.",
+      "Basic security updates and performance check.",
+      "Up to ten website pages.",
       "Custom branded logo.",
-      "Unlimited minor revisions",
-      "Up to five major revisions.",
+      "10 revisions/ month",
     ],
     monthlyPrice: 100,
     yearlyPrice: 1100,
@@ -166,17 +158,16 @@ const PRICING_DATA = [
     name: "Premium",
     iconComponent: <Phantom />,
     benefits: [
-      "Choose from WordPress, Webflow, or Wix for your website development",
-      "Custom branded logo and business card design.",
+      "Standard Plan",
+      "Custom business card design.",
       "Up to fifteen website pages.",
-      "Unlimited minor revisions",
-      "Unlimited major revisions.",
-      "Regular security updates, performance optimization",
-      "Integration of advanced functionalities (e.g., e-commerce, advanced forms)",
+      "20 revisions/ month",
+      "Regular security updates & performance optimization.",
+      "Integration of advanced functionalities (e.g. animations, transitions, etc)",
     ],
     monthlyPrice: 200,
     yearlyPrice: 2300,
   },
 ];
 
-export default OurPrices;
+export default PricingCards;

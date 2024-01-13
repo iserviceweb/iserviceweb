@@ -54,6 +54,7 @@ function ServiceIntro() {
           }}
         />
       </div>
+      
       <div className="relative isolate px-6 pt-12 lg:py-20 sm:py-28 lg:px-44">
         <div className="mx-auto max-w-2xl lg:mx-0">
           <h2 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] tracking-tighter max-sm:text-[1.72rem] font-normal text-white ">

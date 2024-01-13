@@ -13,13 +13,11 @@ const AiFillCheckCircle = lazy(() =>
 );
 
 const SERVICE_OPTIONS = [
-  "Website Creation",
-  "Website Updates",
-  "Domain Transfer",
-  "Troubleshooting",
-  "Client Support",
+  "Starter($50/Mo or $500/yr)",
+  "Standard ($100/Mo or $1100/yr)",
+  "Premium ($200/Mo or $2300/yr)",
   "Free Consultation",
-  "Other",
+  "General Question?",
 ];
 
 function Consultation() {
@@ -63,12 +61,12 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
     if (name === "") {
       inputErrors.name = "Please enter your first name.";
     }
-    if (last === "") {
-      inputErrors.last = "Please enter your last name.";
-    }
-    if (phone === "") {
-      inputErrors.phone = "enter a phone number.";
-    }
+    // if (last === "") {
+    //   inputErrors.last = "Please enter your last name.";
+    // }
+    // if (phone === "") {
+    //   inputErrors.phone = "enter a phone number.";
+    // }
     if (email === "") {
       inputErrors.email = "Please enter your email.";
     } else if (!/\S+@\S+\.\S+/.test(email)) {
@@ -77,24 +75,24 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
     if (budget === "") {
       inputErrors.budget = "Please add a budget range.";
     }
-    if (company === "") {
-      inputErrors.company = "Please add Company name.";
-    }
+    // if (company === "") {
+    //   inputErrors.company = "Please add Company name.";
+    // }
     if (timeline === "") {
       inputErrors.timeline = "Please add a project timeline.";
     }
-    if (preferredContact === "") {
-      inputErrors.preferredContact = "Please add a preferred form of contact.";
-    }
-    if (examples === "") {
-      inputErrors.examples = "Please add any website examples.";
-    }
+    // if (preferredContact === "") {
+    //   inputErrors.preferredContact = "Please add a preferred form of contact.";
+    // }
+    // if (examples === "") {
+    //   inputErrors.examples = "Please add any website examples.";
+    // }
     if (selectedService === "") {
       inputErrors.selectedService = "Please select a service.";
     }
-    if (message === "") {
-      inputErrors.message = "Please enter a your service details.";
-    }
+    // if (message === "") {
+    //   inputErrors.message = "Please enter a your service details.";
+    // }
     if (privacyPolicyChecked === false && !privacyPolicyChecked) {
       inputErrors.privacyPolicyChecked =
         "Please agree to our privacy policy before submitting.";
@@ -237,7 +235,10 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
   }
 
   return (
-    <div id="consultation" className="bg-white isolate px-6 pt-12 pb-28  lg:px-8 ">
+    <div
+      id="consultation"
+      className="bg-white isolate px-6 pt-12 pb-28  lg:px-8 "
+    >
       <div
         className="absolute inset-x-0 top-[-10rem] -z-10 transform-gpu overflow-hidden blur-3xl sm:top-[-20rem]"
         aria-hidden="true"
@@ -250,21 +251,22 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
           }}
         />
       </div>
-      <div className="text-center">
-        <div className="mx-auto max-w-2xl py-20 sm:py-20 lg:py-44">
-          <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900">
-            What kind of services are you looking for?
-          </h1>
-          {/* <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900">
-            Request a Service or Free Consultation
-          </h1> */}
+      <div className="text-center pt-12">
+        <div className="mx-auto max-w-4xl py-20 sm:py-28 lg:py-20">
+          <h2 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900">
+            Service Request and Pricing
+          </h2>
+
           <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
-            Have questions or need assistance? We're just a message away!
-            Whether you're ready to jumpstart your project by selecting a
-            service or prefer a free consultation to explore your options, our
-            dedicated team is here to empower you in reaching your online
-            aspirations. Your success is our driving force – let's work together
-            to make it happen!
+            Welcome to our versatile inquiry and pricing form page! Whether
+            you're ready to select one of our three plans, request a free
+            consultation, or simply have a general question, you're in the right
+            place. Complete the form below with your basic information and
+            choose the relevant option from the select options drop-down menu.
+            After submitting the form, our team will review your request
+            promptly and get back to you. We're here to assist you in every
+            aspect of your journey. Your success matters to us, and we can't
+            wait to collaborate with you!
           </p>
         </div>
       </div>
@@ -273,13 +275,42 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
           <div className="py-5 sm:p-6">
             <div className="grid gap-6">
               <div className="col-span-6 sm:col-span-3 ">
+                <div className="col-span-6">
+                  <label
+                    htmlFor="selected-service"
+                    className="truncate block text-sm max-sm:text-xs font-normal leading-6 text-gray-900 mt-3"
+                  >
+                    Service Option{" "}
+                    <span className="required-field text-red-500">*</span>
+                  </label>
+                  <select
+                    value={selectedService}
+                    onChange={(e) => setSelectedService(e.target.value)}
+                    id="selected-service"
+                    autoComplete="off"
+                    className="truncate mt-2 block w-full rounded-md px-3.5 py-2 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 montserrat-font bg-transparent bg-none max-sm:text-xs text-gray-900  montserrat-font"
+                  >
+                    <option value="">Service Option</option>
+                    {SERVICE_OPTIONS.map((option, index) => (
+                      <option key={index} value={option}>
+                        {option}
+                      </option>
+                    ))}
+                  </select>
+                  {errors.selectedService && (
+                    <span className="text-sm  error-color tracking-wider font-normal">
+                      {errors.selectedService}
+                    </span>
+                  )}
+                </div>
                 <div className="grid grid-cols-2 gap-6">
                   <div>
                     <label
                       htmlFor="first-name"
-                      className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900"
+                      className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-2"
                     >
-                      First name
+                      First name{" "}
+                      <span className="required-field text-red-500">*</span>
                     </label>
 
                     <input
@@ -302,7 +333,7 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
                   <div className="col-span-1">
                     <label
                       htmlFor="last-name"
-                      className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900"
+                      className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-2"
                     >
                       Last name
                     </label>
@@ -332,7 +363,8 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
                     htmlFor="email-address"
                     className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-3 "
                   >
-                    Email address
+                    Email address{" "}
+                    <span className="required-field text-red-500">*</span>
                   </label>
                   <input
                     value={email}
@@ -400,7 +432,7 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
                   htmlFor="company"
                   className="block text-sm max-sm:text-xs font-normal leading-6 text-gray-900 mt-3 "
                 >
-                  Company Name
+                  Business Name
                 </label>
                 <input
                   value={company}
@@ -426,7 +458,7 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
                     htmlFor="project-examples"
                     className="block text-sm max-sm:text-xs font-normal leading-6 text-gray-900 mt-3"
                   >
-                    Project Examples
+                    Project Examples{" "}
                   </label>
                   <input
                     value={examples}
@@ -453,7 +485,8 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
                       htmlFor="project-timeline"
                       className="truncate block text-sm max-sm:text-xs font-normal leading-6 text-gray-900 mt-3"
                     >
-                      Project Timeline
+                      Project Timeline{" "}
+                      <span className="required-field text-red-500">*</span>
                     </label>
                     <input
                       value={timeline}
@@ -499,12 +532,13 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
                 {/* Project Timeline & Prefered contact end*/}
 
                 <div className="col-span-6 sm:col-span-3 grid grid-cols-2 gap-3">
-                  <div>
+                  {/* <div>
                     <label
                       htmlFor="budget"
                       className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-3"
                     >
-                      Budget Range
+                      Budget Range{" "}
+                      <span className="required-field text-red-500">*</span>
                     </label>
                     <input
                       value={budget}
@@ -513,7 +547,7 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
                       name="budget"
                       id="budget"
                       autoComplete="off"
-                      placeholder="Enter budget range (e.g. $500 - $1500)"
+                      placeholder="Enter budget range (e.g. $500 - $3000)"
                       className="truncate mt-2 block w-full rounded-md border-1 border border-gray-300 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
                     />
                     {errors.budget && (
@@ -521,13 +555,14 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
                         {errors.budget}
                       </span>
                     )}
-                  </div>
-                  <div>
+                  </div> */}
+                  {/* <div>
                     <label
                       htmlFor="selected-service"
                       className="truncate max-sm:text-xs block text-sm font-normal leading-6 text-gray-900 mt-3"
                     >
-                      Selected Service
+                      Selected Service{" "}
+                      <span className="required-field text-red-500">*</span>
                     </label>
                     <select
                       value={selectedService}
@@ -549,14 +584,14 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
                         {errors.selectedService}
                       </span>
                     )}
-                  </div>
+                  </div> */}
                 </div>
 
                 <label
                   htmlFor="service-details"
                   className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-3"
                 >
-                  Service Details
+                  Details
                 </label>
                 <div className="mt-2.5 shadow-md sm:col-span-2">
                   <textarea
@@ -612,7 +647,7 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
                 onClick={handleSubmit}
                 className="block w-4/6 mx-auto rounded-md px-3.5 py-2.5 text-center text-sm font-normal text-white shadow-sm bg-[#0089f9] hover:bg-indigo-500"
               >
-                Request a Service
+                Submit
               </button>
             </div>
           </div>

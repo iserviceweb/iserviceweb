@@ -186,16 +186,16 @@ function ServiceSection() {
               </div>
               <div className="mt-4 space-y-6 montserrat-font">
                 <p className="text-sm text-gray-600">{product.details}</p>
-                <p>Estimated Price: $XXXX (Actual costs may vary)</p>
+                <p>Estimated Price: $500 - 3000 (Actual costs may vary)</p>
               </div>
             </div>
 
             <form className="mt-10">
               <a
-                href="/#consultation"
+                href="/#pricing"
                 className="mt-10 flex w-full items-center justify-center rounded-md border border-transparent bg-indigo-600 px-8 py-3 text-base font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
               >
-                Request a Quote
+                view our prices
               </a>
             </form>
           </div>
