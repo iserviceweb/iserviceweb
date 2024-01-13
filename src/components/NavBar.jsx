@@ -7,9 +7,9 @@ import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 function NavBar() {
   const [bannerVisible, setBannerVisible] = useState(true);
 
-  const handleCloseBanner = () => {
-    setBannerVisible(false);
-  };
+  // const handleCloseBanner = () => {
+  //   setBannerVisible(false);
+  // };
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   let location = useLocation();
   const isServicesPage = location.pathname === "/services";
@@ -18,9 +18,9 @@ function NavBar() {
     { name: "Home", to: "/" },
     { name: "About Us ", to: "/about" },
     { name: "Services", to: "/services" },
-    { name: "Request Service", to: "/consultation" },
+    // { name: "Request Service", to: "/consultation" },
     // { name: "Consultation", to: "/consultation" },
-    // { name: "Pricing", to: "/pricing" },
+    { name: "Pricing", to: "/pricing" },
   ];
   
 

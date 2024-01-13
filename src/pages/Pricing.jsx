@@ -2,8 +2,7 @@
 // import { loadStripe } from "react-stripe-js";
 // import { Elements, PaymentElement } from "@stripe/react-stripe-js";
 // import PricingSteps from "../components/PricingSteps";
-// import OurPrices from "../components/OurPrices";
-
+// import PricingCards from "../components/PricingCards";
 
 // const stripePromise = loadStripe(
 //   "pk_test_51OPoXWJIuFCCTBU9VQf2BF9HTo5JDFvWKqMKNE39j1C9y2z9qJJrmiZerGczPVczSAritphjUhL0rtjcHaMuf2Rn00ntnHt49a"
@@ -19,7 +18,7 @@
 //   };
 
 //   useEffect(() => {
-//     const handleClientSecret = async () => 
+//     const handleClientSecret = async () =>
 //     {
 //         const response = await fetch(
 //           "http://localhost:3001/api/payment/create-payment-intent",
@@ -32,7 +31,7 @@
 //           }
 //         );
 //         // console.log(clientSecret);
-    
+
 //         const { clientSecret } = await response.json();
 //         setClientSecret(clientSecret);
 //     }
@@ -143,7 +142,7 @@
 //         </div>
 //       </div>
 //         <PricingSteps onNext={handleNext} />
-//         <OurPrices monthlyPrice={monthlyPrice} />
+//         <PricingCards monthlyPrice={monthlyPrice} />
 //     </div>
 //   );
 // };

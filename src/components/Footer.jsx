@@ -51,8 +51,8 @@ function Footer() {
                   </Link>
                 </li>
                 <li className="mb-4">
-                  <Link to="/requests" className="hover:underline">
-                    Requests
+                  <Link to="/pricing" className="hover:underline">
+                   Pricing
                   </Link>
                 </li>
               </ul>
