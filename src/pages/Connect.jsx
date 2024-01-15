@@ -5,6 +5,7 @@ import emailjs from "emailjs-com";
 import Loader from "../components/Loader";
 import { Link } from "react-router-dom";
 import Modals from "../components/Modals";
+import ConnectIntro from "../components/ConnectIntro";
 import BookConsultation from "../components/BookConsultation";
 
 const AiFillCheckCircle = lazy(() =>
@@ -23,7 +24,6 @@ const SERVICE_OPTIONS = [
 
 function Consultation() {
   const [showBookingComponent, setShowBookingComponent] = useState(false);
-
   const database = collection(db, "formSubmit");
   const [showSuccessMessage, setShowSuccessMessage] = useState(false);
   const [name, setName] = useState("");
@@ -247,41 +247,9 @@ function Consultation() {
   }, [selectedService]);
 
   return (
-    <div
-      id="consultation"
-      className="bg-[#FBFCFD] isolate px-6 pt-12 pb-28  lg:px-8 "
+    <div className="bg-[#FBFCFD] isolate px-6 pt-12 pb-28  lg:px-8 "
     >
-      <div
-        className="absolute inset-x-0 top-[-10rem] -z-10 transform-gpu overflow-hidden blur-3xl sm:top-[-20rem]"
-        aria-hidden="true"
-      >
-        <div
-          className="relative left-1/2 -z-10 aspect-[1155/678] w-[36.125rem] max-w-none -translate-x-1/2 rotate-[30deg] bg-gradient-to-tr from-[#36ce82] to-[#3AB6FF] opacity-30 sm:left-[calc(50%-40rem)] sm:w-[72.1875rem]"
-          style={{
-            clipPath:
-              "polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)",
-          }}
-        />
-      </div>
-      <div className="text-center pt-12">
-        <div className="mx-auto max-w-4xl py-20 sm:py-28 lg:py-20">
-          <h2 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900">
-            Service Request and Pricing
-          </h2>
-
-          <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
-            Welcome to our versatile inquiry and pricing form page! Whether
-            you're ready to select one of our three plans, request a free
-            consultation, or simply have a general question, you're in the right
-            place. Complete the form below with your basic information and
-            choose the relevant option from the select options drop-down menu.
-            After submitting the form, our team will review your request
-            promptly and get back to you. We're here to assist you in every
-            aspect of your journey. Your success matters to us, and we can't
-            wait to collaborate with you!
-          </p>
-        </div>
-      </div>
+      <ConnectIntro/>
       {!showBookingComponent && (
         <form onSubmit={handleSubmit}>
           <div className="overflow-hidden mx-auto mt-16 max-w-5xl max-sm:px-2">
