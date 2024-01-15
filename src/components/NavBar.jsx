@@ -18,16 +18,14 @@ function NavBar() {
     { name: "Home", to: "/" },
     { name: "About Us ", to: "/about" },
     { name: "Services", to: "/services" },
-    // { name: "Request Service", to: "/consultation" },
-    // { name: "Consultation", to: "/consultation" },
+    // { name: "Request Service", to: "/connect" },
+    // { name: "Consultation", to: "/connect" },
     { name: "Pricing", to: "/pricing" },
   ];
-  
 
   return (
     <div>
       <header className="absolute inset-x-0 top-0 z-50">
-       
         {/* <div
           className={`relative isolate flex items-center ${
             bannerVisible ? "flex" : "hidden"
@@ -62,7 +60,7 @@ function NavBar() {
               Book your free web consultation
             </p>
             <Link
-              to="/consultation"
+              to="/connect"
               className="flex-none rounded-full bg-gray-900 px-3.5 py-1 text-sm font-semibold text-white shadow-sm hover:bg-gray-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
             >
               Schedule now <span aria-hidden="true">&rarr;</span>

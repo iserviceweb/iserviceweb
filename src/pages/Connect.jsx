@@ -5,7 +5,7 @@ import emailjs from "emailjs-com";
 import Loader from "../components/Loader";
 import { Link } from "react-router-dom";
 import Modals from "../components/Modals";
-import PricingSteps from "../components/PricingSteps";
+import BookConsultation from "../components/BookConsultation";
 
 const AiFillCheckCircle = lazy(() =>
   import("react-icons/ai").then((module) => ({
@@ -46,7 +46,7 @@ function Consultation() {
     message: "",
   });
   const [isLoading, setIsLoading] = useState(false);
-const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890"
+  const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890"
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -237,14 +237,14 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
     }
   }
 
-   useEffect(() => {
-     // Check if the selected service is "Free Consultation"
-     if (selectedService === "Free Consultation") {
-       setShowBookingComponent(true);
-     } else {
-       setShowBookingComponent(false);
-     }
-   }, [selectedService]);
+  useEffect(() => {
+    // Check if the selected service is "Free Consultation"
+    if (selectedService === "Free Consultation") {
+      setShowBookingComponent(true);
+    } else {
+      setShowBookingComponent(false);
+    }
+  }, [selectedService]);
 
   return (
     <div
@@ -669,9 +669,9 @@ const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890
         </form>
       )}
       <div className="overflow-hidden mx-auto mt-16 max-w-5xl max-sm:px-2 ">
-        {showBookingComponent && <PricingSteps />}
+        {showBookingComponent && <BookConsultation />}
       </div>
-      {isLoading && <Loader message="Submitting your form..."/>}
+      {isLoading && <Loader message="Submitting your form..." />}
       {!isLoading && showSuccessMessage && (
         <>
           <Modals />

@@ -4,7 +4,7 @@ import {
   MapPinIcon,
   CurrencyDollarIcon,
 } from "@heroicons/react/20/solid";
-import Loader from "../components/Loader";
+import Loader from "./Loader";
 
 const BookConsultation = () => {
   const [showLoader, setShowLoader] = useState(true);
@@ -17,7 +17,7 @@ const BookConsultation = () => {
     return () => {
       clearTimeout(loaderTimeout);
     };
-  }, []); 
+  }, []);
 
   return (
     <>
@@ -29,7 +29,7 @@ const BookConsultation = () => {
           <div className="mt-1 flex flex-col sm:mt-0 sm:flex-row sm:flex-wrap sm:space-x-6 items-center justify-center">
             <div className="mt-2 flex items-center text-sm text-gray-500">
               <a
-                href="/consultation"
+                href="/connect"
                 className="flex items-center text-sm  hover:text-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600  hover:underline"
               >
                 <ArrowLeftIcon
@@ -77,7 +77,7 @@ const BookConsultation = () => {
       </p>
 
       <div className="overflow-auto md:overflow-hidden ">
-        {showLoader && (<Loader message="Loading... Calendly"/>)}
+        {showLoader && <Loader message="Loading... Calendly" />}
         <iframe
           title="Calendly Booking"
           width="100%"
