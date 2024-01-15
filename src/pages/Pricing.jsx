@@ -1,7 +1,7 @@
 // import React, { useState, useEffect } from "react";
 // import { loadStripe } from "react-stripe-js";
 // import { Elements, PaymentElement } from "@stripe/react-stripe-js";
-// import PricingSteps from "../components/PricingSteps";
+// import BookConsultation from "../components/BookConsultation";
 // import PricingCards from "../components/PricingCards";
 
 // const stripePromise = loadStripe(
@@ -141,7 +141,7 @@
 //           </div>
 //         </div>
 //       </div>
-//         <PricingSteps onNext={handleNext} />
+//         <BookConsultation onNext={handleNext} />
 //         <PricingCards monthlyPrice={monthlyPrice} />
 //     </div>
 //   );
