@@ -1,4 +1,5 @@
 // import { CardElement, useStripe, useElements } from "@stripe/react-stripe-js";
+import { Link } from "react-router-dom";
 
 function PricingCards({ monthlyPrice }) {
   // const interval = monthlyPrice ? "month" : "year";
@@ -49,12 +50,12 @@ function PricingCards({ monthlyPrice }) {
                     </div>
 
                     <div>
-                      <a
-                        href="/consultation"
+                      <Link
+                        to="/consultation"
                         className="zen-dots-font mt-6 flex w-full px-4 py-3 bg-[#FFF5FA] text-[#b41dff] group-hover:text-white group-hover:bg-[#8a1dff] font-semibold text-xl justify-center rounded-md max-sm:text-[1rem] shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 "
                       >
                         Choose
-                      </a>
+                      </Link>
                     </div>
                   </div>
                 </div>
