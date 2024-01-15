@@ -20,6 +20,11 @@ const BookConsultation = () => {
     };
   }, []);
 
+
+  const handleReload = () => {
+    window.location.reload();
+  };
+
   return (
     <>
       <div className="lg:flex lg:items-center lg:justify-between">
@@ -29,8 +34,8 @@ const BookConsultation = () => {
           </h2>
           <div className="mt-1 flex flex-col sm:mt-0 sm:flex-row sm:flex-wrap sm:space-x-6 items-center justify-center">
             <div className="mt-2 flex items-center text-sm text-gray-500">
-              <a
-                href="/connect"
+              <button
+                onClick={handleReload}
                 className="flex items-center text-sm  hover:text-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600  hover:underline"
               >
                 <ArrowLeftIcon
@@ -38,7 +43,7 @@ const BookConsultation = () => {
                   aria-hidden="true"
                 />
                 Back to Form
-              </a>
+              </button>
             </div>
 
             {/* <div className="mt-2 flex items-center text-sm text-gray-500">
