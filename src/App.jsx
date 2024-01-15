@@ -5,7 +5,7 @@ import FAQPage from "./components/FAQPage";
 const Home = lazy(() => import("./pages/Home"));
 const About = lazy(() => import("./pages/About"));
 const Services = lazy(() => import("./pages/Services"));
-const Consultation = lazy(() => import("./pages/Connect"));
+const Connect = lazy(() => import("./pages/Connect"));
 const FeaturePricing = lazy(() => import("./pages/FeaturePricing"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsAndService = lazy(() => import("./pages/TermsAndService"));
@@ -22,7 +22,7 @@ function App() {
           <Route exact path="/" element={<Home />} />
           <Route path="/services" element={<Services />} />
           <Route path="/about" element={<About />} />
-          <Route path="/connect" element={<Consultation />} />
+          <Route path="/connect" element={<Connect />} />
           <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="/terms" element={<TermsAndService />} />
           <Route path="/faq" element={<FAQPage />} />

@@ -1,4 +1,4 @@
-import React, { useState, lazy, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { db } from "../FirebaseConfig";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import emailjs from "emailjs-com";
@@ -8,11 +8,6 @@ import Modals from "../components/Modals";
 import ConnectIntro from "../components/ConnectIntro";
 import BookConsultation from "../components/BookConsultation";
 
-const AiFillCheckCircle = lazy(() =>
-  import("react-icons/ai").then((module) => ({
-    default: module.AiFillCheckCircle,
-  }))
-);
 
 const SERVICE_OPTIONS = [
   "Starter($50/Mo or $500/yr)",
@@ -22,7 +17,7 @@ const SERVICE_OPTIONS = [
   "General Question?",
 ];
 
-function Consultation() {
+function Connect() {
   const [showBookingComponent, setShowBookingComponent] = useState(false);
   const database = collection(db, "formSubmit");
   const [showSuccessMessage, setShowSuccessMessage] = useState(false);
@@ -649,4 +644,4 @@ function Consultation() {
   );
 }
 
-export default Consultation;
+export default Connect;
