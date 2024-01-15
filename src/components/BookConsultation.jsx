@@ -4,7 +4,8 @@ import {
   MapPinIcon,
   CurrencyDollarIcon,
 } from "@heroicons/react/20/solid";
-import Loader from "./Loader";
+import Loader from "../components/Loader";
+//import { Link } from "react-router-dom";
 
 const BookConsultation = () => {
   const [showLoader, setShowLoader] = useState(true);
