@@ -75,7 +75,7 @@ function classNames(...classes) {
 
 function ServiceSection() {
   return (
-    <div className="bg-white">
+    <div className="bg-[#FBFCFD]">
       <div className="pt-6">
         <nav aria-label="Breadcrumb">
           <ol
@@ -192,7 +192,7 @@ function ServiceSection() {
 
             <form className="mt-10">
               <a
-                href="/#pricing"
+                href="/pricing"
                 className="mt-10 flex w-full items-center justify-center rounded-md border border-transparent bg-indigo-600 px-8 py-3 text-base font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
               >
                 view our prices

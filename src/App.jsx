@@ -2,6 +2,7 @@ import React, { lazy, Suspense } from "react";
 import { Route, Routes } from "react-router-dom";
 import FAQPage from "./components/FAQPage";
 
+
 const Home = lazy(() => import("./pages/Home"));
 const About = lazy(() => import("./pages/About"));
 const Services = lazy(() => import("./pages/Services"));
@@ -11,7 +12,7 @@ const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsAndService = lazy(() => import("./pages/TermsAndService"));
 const NavBar = lazy(() => import("./components/NavBar"));
 const Footer = lazy(() => import("./components/Footer"));
-const CookieConsentBanner = lazy(() => import("./components/CookieConsent"));
+// const CookieConsentBanner = lazy(() => import("./components/CookieConsent"));
 
 function App() {
   return (
@@ -29,7 +30,7 @@ function App() {
           <Route path="/pricing" element={<FeaturePricing />} />
         </Routes>
       </Suspense>
-      <CookieConsentBanner />
+      {/* <CookieConsentBanner /> */}
       <Footer />
     </>
   );
