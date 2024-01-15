@@ -61,14 +61,14 @@ const FeaturePricing = () => {
                 id="small-toggle"
                 className="sr-only peer"
               />
-              <div className="w-9 h-5 flex-1 align-middle bg-gray-200 peer-focus:outline-none dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-0.5 after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-[#00b2f9f0] "></div>
+              <div className="w-9 h-5 flex-1 align-middle bg-gray-200 peer-focus:outline-none dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-0.5 after:bg-[#FBFCFD] after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-[#00b2f9f0] "></div>
             </label>
           </div>
           <span>Pay yearly</span>
           <div className=" flex items-center pt-2 md:pt-10">
             <Arrow strokColor={`#6366f1`} />
             <span className="mt-5 text-sm md:text-lg text-indigo-500 pt-2 max-sm:text-xs">
-              Save 25%
+              Save $100
             </span>
           </div>
         </div>

@@ -1,5 +1,5 @@
-import React, { useState, useEffect} from "react";
-import { Link } from "react-router-dom"
+import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { XMarkIcon } from "@heroicons/react/20/solid";
 const CookieConsentBanner = () => {
   const [bannerVisible, setBannerVisible] = useState(true);
@@ -44,7 +44,7 @@ const CookieConsentBanner = () => {
   return (
     <>
       {bannerVisible && (
-        <section className="fixed max-w-md p-4 mx-auto bg-white border border-gray-200 dark:bg-gray-800 max-sm:m-3 sm:left-12 bottom-16 dark:border-gray-700 rounded-2xl drop-shadow-2xl ">
+        <section className="fixed max-w-md p-4 mx-auto bg-[#FBFCFD] border border-gray-200 dark:bg-gray-800 max-sm:m-3 sm:left-12 bottom-16 dark:border-gray-700 rounded-2xl drop-shadow-2xl ">
           <h2 className="font-semibold text-gray-800 dark:text-white">
             🍪 Cookie Notice
           </h2>
@@ -87,7 +87,5 @@ const CookieConsentBanner = () => {
     </>
   );
 };
-
-
 
 export default CookieConsentBanner;

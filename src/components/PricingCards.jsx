@@ -1,7 +1,6 @@
 // import { CardElement, useStripe, useElements } from "@stripe/react-stripe-js";
 
 function PricingCards({ monthlyPrice }) {
-
   // const interval = monthlyPrice ? "month" : "year";
 
   return (
@@ -14,57 +13,56 @@ function PricingCards({ monthlyPrice }) {
         />
 
         {/* start of card */}
-        
-            <div className="m-10 mx-auto montserrat-font lg:bg-transparent flex  justify-center max-2xl:flex-col xl:flex-row lg:flex-row px-5 xl:px-0 py-8 lg:py-0 w-full gap-6 items-center lg:items-stretch z-10">
-              {PRICING_DATA.map((data, index) => (
-                <div key={index} className="relative">
-                  <div className="max-w-sm xl:w-full p-6 bg-white group h-full rounded-2xl lg:hover:-translate-y-6 ease-in duration-300 hover:bg-[#061741] hover:text-white border xl:border-none border-[#0B0641]">
-                    <div className="flex flex-row gap-5 items-center">
-                      <div>{data.iconComponent}</div>
-                      <span className="text-3xl font-bold">{data.name}</span>
-                    </div>
-                    <span className="flex mt-4 text-[#A9A9AA] text-2xl">
-                      What You&apos;ll Get
-                    </span>
-                    {data.benefits.map((data, index) => (
-                      <div
-                        key={index}
-                        className="flex flex-row gap-2.5 items-start mt-6 text-left text-base"
-                      >
-                        <div className="pt-1 shrink-0">
-                          <RightIcon />
-                        </div>
-                        <span>{data}</span>
-                      </div>
-                    ))}
-                    <div className="border border-dashed border-[#A9A9AA] tracking-widest my-4" />
-                    <div className="h-36">
-                      <div className="bottom-6 left-6 right-6 absolute">
-                        <div className="flex justify-start items-baseline">
-                          <span className="text-[32px] font-bold">
-                            {/* Use monthlyPrice state to conditionally display monthly or yearly price */}
-                            $
-                            {monthlyPrice
-                              ? data.monthlyPrice
-                              : data.yearlyPrice}
-                          </span>
-                        </div>
 
-                        <div>
-                          <a
-                            href="/#consultation"
-                            className=" mt-6 flex w-full px-4 py-3 bg-[#FFF5FA] text-[#b41dff] group-hover:text-white group-hover:bg-[#8a1dff] rounded-xl font-semibold text-xl justify-center"
-                          >
-                            Choose
-                          </a>
-                        </div>
-                      </div>
+        <div className="m-10 mx-auto montserrat-font lg:bg-transparent flex  justify-center max-2xl:flex-col xl:flex-row lg:flex-row px-5 xl:px-0 py-8 lg:py-0 w-full gap-6 items-center lg:items-stretch z-10">
+          {PRICING_DATA.map((data, index) => (
+            <div key={index} className="relative">
+              <div className="max-w-sm xl:w-full p-6 bg-[#FBFCFD] group h-full rounded-2xl lg:hover:-translate-y-6 ease-in duration-300 hover:bg-[#061741] hover:text-white border xl:border-none border-[#0B0641]">
+                <div className="flex flex-row gap-5 items-center">
+                  <div>{data.iconComponent}</div>
+                  <p className="zen-dots-font font-normal max-sm:text-[1.72rem] tracking-wide sm:text-3xl">
+                    <span className=" ">{data.name}</span>
+                  </p>
+                </div>
+                <h2 className="flex mt-4 text-[#A9A9AA] text-2xl font-semibold tracking-tight ">
+                  What You&apos;ll Get
+                </h2>
+                {data.benefits.map((data, index) => (
+                  <div
+                    key={index}
+                    className="flex flex-row gap-2.5 items-start mt-6 text-left text-lg max-sm:text-[1rem] leading-8 "
+                  >
+                    <div className="pt-1 shrink-0 ">
+                      <RightIcon className="h-5 w-5" />
+                    </div>
+                    <span>{data}</span>
+                  </div>
+                ))}
+                <div className="border border-dashed border-[#A9A9AA] tracking-widest my-4" />
+                <div className="h-36">
+                  <div className="bottom-6 left-6 right-6 absolute">
+                    <div className="flex justify-start items-baseline">
+                      <span className="text-[32px] font-bold">
+                        {/* Use monthlyPrice state to conditionally display monthly or yearly price */}
+                        ${monthlyPrice ? data.monthlyPrice : data.yearlyPrice}
+                      </span>
+                    </div>
+
+                    <div>
+                      <a
+                        href="/consultation"
+                        className="zen-dots-font mt-6 flex w-full px-4 py-3 bg-[#FFF5FA] text-[#b41dff] group-hover:text-white group-hover:bg-[#8a1dff] font-semibold text-xl justify-center rounded-md max-sm:text-[1rem] shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 "
+                      >
+                        Choose
+                      </a>
                     </div>
                   </div>
                 </div>
-              ))}
+              </div>
             </div>
-            {/* end of card */}
+          ))}
+        </div>
+        {/* end of card */}
       </div>
     </>
   );
@@ -74,8 +72,8 @@ const Guardian = () => {
   return (
     <svg
       className="fill-current"
-      width="34"
-      height="34"
+      width={32}
+      height={32}
       viewBox="0 0 34 34"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -88,8 +86,8 @@ const Mage = () => {
   return (
     <svg
       className="fill-current"
-      width="34"
-      height="36"
+      width={32}
+      height={32}
       viewBox="0 0 34 36"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -102,8 +100,8 @@ const Phantom = () => {
   return (
     <svg
       className="fill-current"
-      width="30"
-      height="35"
+      width={32}
+      height={32}
       viewBox="0 0 30 35"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -116,8 +114,8 @@ const RightIcon = () => {
   return (
     <svg
       className="fill-current"
-      width="20"
-      height="20"
+      width={18}
+      height={18}
       viewBox="0 0 20 20"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

@@ -2,23 +2,23 @@ import React from "react";
 import { Rings } from "react-loader-spinner";
 
 
-function Loader() {
-    return (
-      <div className="flex flex-col justify-center items-center font-normal tracking-wider p-2">
-        <p>Submitting your form...</p>
+function Loader({ message }) {
+  return (
+    <div className="flex flex-col justify-center items-center font-normal tracking-wider p-2">
+      {message && <p>{message}</p>}
       
-        <Rings
-          height="50"
-          width="50"
-          radius="9"
-          color="#7df50d"
-          wrapperStyle={{ padding: ".2em" }}
-          visible={true}
-          ariaLabel="rings-loading"
-        />
-      </div>
-    );
-  }
+      <Rings
+        height="50"
+        width="50"
+        radius="9"
+        color="#7df50d"
+        wrapperStyle={{ padding: ".2em" }}
+        visible={true}
+        ariaLabel="rings-loading"
+      />
+    </div>
+  );
+}
 
 
 export default Loader;
