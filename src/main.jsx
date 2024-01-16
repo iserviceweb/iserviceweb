@@ -1,4 +1,4 @@
-import { BrowserRouter } from "react-router-dom";
+import { HashRouter } from "react-router-dom";
 // import { Elements, PaymentElement } from "@stripe/react-stripe-js";
 // import { loadStripe } from "@stripe/stripe-js";
 import React from "react";
@@ -8,7 +8,7 @@ import "./index.css";
 
 
 ReactDOM.createRoot(document.getElementById("root")).render(
-  <BrowserRouter>
+  <HashRouter>
       <App />
-  </BrowserRouter>
+  </HashRouter>
 );
