@@ -18,6 +18,7 @@ const SERVICE_OPTIONS = [
 ];
 
 function Connect() {
+  const [isSmallScreen, setIsSmallScreen] = useState(window.innerWidth < 640);
   const [showBookingComponent, setShowBookingComponent] = useState(false);
   const database = collection(db, "formSubmit");
   const [showSuccessMessage, setShowSuccessMessage] = useState(false);
@@ -241,19 +242,33 @@ function Connect() {
     }
   }, [selectedService]);
 
+    useEffect(() => {
+      const handleResize = () => {
+        setIsSmallScreen(window.innerWidth < 640);
+      };
+
+      // Add event listener for window resize
+      window.addEventListener("resize", handleResize);
+
+      // Clean up the event listener when the component unmounts
+      return () => {
+        window.removeEventListener("resize", handleResize);
+      };
+    }, []);
+
   return (
     <div className="bg-[#FBFCFD] isolate px-6 pt-12 pb-28  lg:px-8 ">
       <ConnectIntro />
       {!showBookingComponent && (
         <form onSubmit={handleSubmit}>
           <div className="overflow-hidden mx-auto mt-16 max-w-5xl max-sm:px-2">
-            <div className="py-5 sm:p-6">
+            <div className=" sm:p-6">
               <div className="grid gap-6">
                 <div className="col-span-6 sm:col-span-3 ">
                   <div className="col-span-6">
                     <label
                       htmlFor="selected-service"
-                      className="truncate block text-sm max-sm:text-xs font-normal leading-6 text-gray-900 mt-3"
+                      className="truncate block text-sm max-sm:text-xs font-normal leading-6 text-gray-900 "
                     >
                       Service Option{" "}
                       <span className="required-field text-red-500">*</span>
@@ -461,9 +476,7 @@ function Connect() {
                         htmlFor="project-timeline"
                         className="truncate block text-sm max-sm:text-xs font-normal leading-6 text-gray-900 mt-3"
                       >
-                        {window.innerWidth <= 640
-                          ? "Timeline"
-                          : "Project Timeline"}{" "}
+                        {isSmallScreen ? "Timeline" : "Project Timeline"}{" "}
                         <span className="required-field text-red-500">*</span>
                       </label>
                       <input
@@ -487,9 +500,7 @@ function Connect() {
                         htmlFor="preferred-contact"
                         className="truncate max-sm:text-xs block text-sm font-normal leading-6 text-gray-900 mt-3"
                       >
-                        {window.innerWidth <= 640
-                          ? "Contact"
-                          : " Preferred Contact"}
+                        {isSmallScreen ? "Contact" : "Preferred Contact"}
                       </label>
                       <input
                         value={preferredContact}
