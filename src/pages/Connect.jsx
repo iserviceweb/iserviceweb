@@ -242,9 +242,8 @@ function Connect() {
   }, [selectedService]);
 
   return (
-    <div className="bg-[#FBFCFD] isolate px-6 pt-12 pb-28  lg:px-8 "
-    >
-      <ConnectIntro/>
+    <div className="bg-[#FBFCFD] isolate px-6 pt-12 pb-28  lg:px-8 ">
+      <ConnectIntro />
       {!showBookingComponent && (
         <form onSubmit={handleSubmit}>
           <div className="overflow-hidden mx-auto mt-16 max-w-5xl max-sm:px-2">
@@ -462,7 +461,9 @@ function Connect() {
                         htmlFor="project-timeline"
                         className="truncate block text-sm max-sm:text-xs font-normal leading-6 text-gray-900 mt-3"
                       >
-                        Project Timeline{" "}
+                        {window.innerWidth <= 640
+                          ? "Timeline"
+                          : "Project Timeline"}{" "}
                         <span className="required-field text-red-500">*</span>
                       </label>
                       <input
@@ -486,7 +487,9 @@ function Connect() {
                         htmlFor="preferred-contact"
                         className="truncate max-sm:text-xs block text-sm font-normal leading-6 text-gray-900 mt-3"
                       >
-                        Preferred Contact
+                        {window.innerWidth <= 640
+                          ? "Contact"
+                          : " Preferred Contact"}
                       </label>
                       <input
                         value={preferredContact}

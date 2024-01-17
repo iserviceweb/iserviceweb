@@ -3,12 +3,13 @@ import PricingCards from "../components/PricingCards";
 
 const FeaturePricing = () => {
   const [monthlyPrice, setMonthlyPrice] = useState(true);
+  
 
   const Arrow = ({ strokColor }) => {
     return (
       <svg
-        width="107"
-        height="88"
+        width="100"
+        height="80"
         viewBox="0 0 107 88"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
@@ -47,8 +48,8 @@ const FeaturePricing = () => {
             Choose a plan that's right for you!
           </h2>
         </div>
-        <div className="mx-auto max-w-2xl py-10 sm:pt-10 lg:pt-20 text-base gap-4 flex items-center 2xl:justify-center lg:justify-center md:justify-center sm:justify-center max-sm:justify-center max-sm:flex-row max-sm:gap-2 max-sm:px-3 max-sm:text-sm">
-          <span>Pay monthly </span>
+        <div className="mx-auto max-w-2xl py-10 sm:pt-10 lg:pt-20 text-base gap-4 flex items-center 2xl:justify-center lg:justify-center md:justify-center sm:justify-center max-sm:justify-center max-sm:flex-row max-sm:gap-2  max-sm:text-sm max-sm:ml-3">
+          <p>Pay monthly </p>
           <div className="items-center flex">
             <label
               htmlFor="small-toggle"
@@ -64,12 +65,12 @@ const FeaturePricing = () => {
               <div className="w-9 h-5 flex-1 align-middle bg-gray-200 peer-focus:outline-none dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-0.5 after:bg-[#FBFCFD] after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-[#00b2f9f0] "></div>
             </label>
           </div>
-          <span>Pay yearly</span>
+          <p>Pay yearly</p>
           <div className=" flex items-center pt-2 md:pt-10">
-            <Arrow strokColor={`#6366f1`} />
-            <span className="mt-5 text-sm md:text-lg text-indigo-500 pt-2 max-sm:text-xs">
+            <Arrow strokColor={`#8a1dff`} />
+            <p className=" text-sm md:text-lg text-[#8a1dff] pt-2 max-sm:text-xs">
               Save $100
-            </span>
+            </p>
           </div>
         </div>
       </div>
