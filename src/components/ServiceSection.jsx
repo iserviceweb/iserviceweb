@@ -2,12 +2,11 @@ import ph_ui from "../assets/brand_ui.png";
 import ux_signIn from "../assets/ux_signIn.png";
 import graphic_design from "../assets/graphic_design.png";
 import ph_video_img from "../assets/brand_hero.png";
-import { StarIcon } from "@heroicons/react/20/solid";
 import { Link } from "react-router-dom";
 
 const product = {
-  name: "Website Creation",
-  price: "Request Quote",
+  name: "Project information",
+  title: "Website Creation",
   breadcrumbs: [
     { id: 1, name: "Business" },
     { id: 2, name: "Services" },
@@ -32,10 +31,10 @@ const product = {
   ],
 
   description:
-    "At a branding-focused marketing startup, a strong emphasis was placed on innovative app development. Cloud-based functions were utilized for backend optimization, alongside the incorporation of a user-friendly React Native interface. This strategy resulted in streamlined operations, allowing for simplified user interactions by seamlessly integrating third-party services. This enhancement improved customer service and boosted daily operational efficiency",
+    "At a branding-focused marketing startup, we prioritized innovative app development to enhance operations. Our approach involved user-friendly interfaces and streamlined processes, improving customer service and daily efficiency. Explore the impact of our strategies!",
   services: [
     "User-Friendly Interface",
-    "Efficient Backend Optimization",
+    "Efficient CMS Optimization",
     "Enhanced Operations Streamlining",
     "Branding-Centric Approach",
     "Website Updates",
@@ -65,13 +64,11 @@ const product = {
     "1-0n-1 Web Development Tutoring",
   ],
   details:
-    "Are you interested in our app's development, which includes efficient backend optimization, user-friendly front-end integration, and streamlined operational enhancements? The price for our services can vary based on your specific needs, the complexity of your project, and the timeline. Please note: that the price mentioned here is for reference purposes only and serves as a sample. For a more accurate estimate tailored to your project, feel free to reach out to our sales team. We're here to assist you and look forward to your response.",
+    "Interested in our web development services? We specialize in creating user-friendly front-end experiences, ensuring efficiency and streamlined operations. Explore our pricing page to choose the right plan for your project. Please note that the mentioned price is for reference only. For a personalized estimate, reach out to our sales team. We're here to assist you and look forward to your response.",
 };
-const reviews = { average: 4, totalCount: 117 };
 
-function classNames(...classes) {
-  return classes.filter(Boolean).join(" ");
-}
+
+
 
 function ServiceSection() {
   return (
@@ -102,8 +99,8 @@ function ServiceSection() {
               </li>
             ))}
             <li className="text-sm ">
-              <p className="font-medium text-gray-500 hover:text-gray-600 ">
-                {product.name}
+              <p className="font-medium text-gray-500">
+                {product.title}
               </p>
             </li>
           </ol>
@@ -151,42 +148,18 @@ function ServiceSection() {
             </h1>
           </div>
 
-          {/* Options */}
+          {/* project title */}
           <div className="mt-4 lg:row-span-3 lg:mt-0">
-            <h2 className="sr-only">Product information</h2>
             <p className="text-3xl tracking-tight text-gray-900">
-              {product.price}
+              {product.title}
             </p>
 
             {/* Reviews */}
             <div className="mt-6">
-              <h3 className="sr-only">Reviews</h3>
-              <div className="flex items-center">
-                <div className="flex items-center">
-                  {[0, 1, 2, 3, 4].map((rating) => (
-                    <StarIcon
-                      key={rating}
-                      className={classNames(
-                        reviews.average > rating
-                          ? "text-gray-900"
-                          : "text-gray-200",
-                        "h-5 w-5 flex-shrink-0"
-                      )}
-                      aria-hidden="true"
-                    />
-                  ))}
-                </div>
-                <p className="sr-only">{reviews.average} out of 5 stars</p>
-                <p className="ml-3 text-sm font-medium text-indigo-600 hover:text-indigo-500 montserrat-font">
-                  {reviews.totalCount} reviews
-                </p>
-              </div>
-              <div className="mt-10">
-                <h2 className="text-sm font-medium text-gray-900">Details</h2>
-              </div>
               <div className="mt-4 space-y-6 montserrat-font">
                 <p className="text-sm text-gray-600">{product.details}</p>
-                <p>Estimated Price: $500 - 3000 (Actual costs may vary)</p>
+                <p>Estimated Price: $500 - $3000 <br/>
+                  (Actual costs may vary)</p>
               </div>
             </div>
 
@@ -201,19 +174,18 @@ function ServiceSection() {
           </div>
 
           <div className="py-10 lg:col-span-2 lg:col-start-1 lg:border-r lg:border-gray-200 lg:pb-16 lg:pr-8 lg:pt-6 ">
-            {/* Description and details */}
-            <div>
-              <h3 className="sr-only">Description</h3>
+            {/* Description  */}
+       
 
               <div className="space-y-6">
                 <p className="text-base text-gray-900 montserrat-font">
                   {product.description}
                 </p>
               </div>
-            </div>
+         
 
             <div className="mt-10">
-              <h3 className="text-sm font-medium text-gray-900">Services</h3>
+              <h3 className="text-sm font-medium text-gray-900"> Our Services</h3>
 
               <div className="mt-4 montserrat-font">
                 <ul role="list" className="list-disc space-y-2 pl-4 text-sm">

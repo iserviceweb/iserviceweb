@@ -41,7 +41,7 @@ function FeatureService() {
                 <span className=" text-[#0089f9]">Top Rated</span> Services
               </p>
               <p className="mt-6 text-lg leading-8 max-sm:text-[1rem] text-gray-600 montserrat-font">
-                Are your websites up to date? Our experts ensure design
+                Is your websites up to date? Our experts ensure design
                 integrity, responsiveness, and flawless functionality. Keep your
                 online presence fresh and engaging.{" "}
                 <Link

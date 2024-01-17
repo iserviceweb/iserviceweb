@@ -6,7 +6,7 @@ function PricingCards({ monthlyPrice }) {
 
   return (
     <>
-      <div className="relative isolate overflow-hidden  bg-blend-hue ">
+      <div className="relative isolate overflow-hidden bg-blend-hue">
         <img
           src="https://www.tailwindtap.com/assets/components/pricing/flexible-pricing/office.jpg"
           alt="high demand pricing plan background"
@@ -15,7 +15,7 @@ function PricingCards({ monthlyPrice }) {
 
         {/* start of card */}
 
-        <div className="m-10 mx-auto montserrat-font lg:bg-transparent flex  justify-center max-2xl:flex-col xl:flex-row lg:flex-row px-5 xl:px-0 py-8 lg:py-0 w-full gap-6 items-center lg:items-stretch z-10">
+        <div className="m-10 mx-auto montserrat-font lg:bg-transparent flex  justify-center max-2xl:flex-col xl:flex-row lg:flex-row px-4 xl:px-0 py-8 lg:py-0 w-full gap-6 items-center lg:items-stretch z-10">
           {PRICING_DATA.map((data, index) => (
             <div key={index} className="relative">
               <div className="max-w-sm xl:w-full p-6 bg-[#FBFCFD] group h-full rounded-2xl lg:hover:-translate-y-6 ease-in duration-300 hover:bg-[#061741] hover:text-white border xl:border-none border-[#0B0641]">
@@ -25,7 +25,7 @@ function PricingCards({ monthlyPrice }) {
                     <span className=" ">{data.name}</span>
                   </p>
                 </div>
-                <h2 className="flex mt-4 text-[#A9A9AA] text-2xl font-semibold tracking-tight ">
+                <h2 className="flex mt-4 text-[#A9A9AA] text-xl font-semibold tracking-tight ">
                   What You&apos;ll Get
                 </h2>
                 {data.benefits.map((data, index) => (

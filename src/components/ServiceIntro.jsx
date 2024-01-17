@@ -14,8 +14,8 @@ const blurbs = [
 
 const stats = [
   { name: "Global Reach", icon: <WifiIcon className="w-8 h-8" /> },
-  { name: "Experienced Team", icon: <UsersIcon className="w-8 h-8" /> },
-  { name: "Remote Collaboration", icon: <GlobeAltIcon className="w-8 h-8" /> },
+  { name: "Expert Developers", icon: <UsersIcon className="w-8 h-8" /> },
+  { name: "Remote Consultation", icon: <GlobeAltIcon className="w-8 h-8" /> },
   {
     name: "Client Satisfaction",
     icon: <CheckCircleIcon className="w-8 h-8" />,
