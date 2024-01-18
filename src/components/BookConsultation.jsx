@@ -36,7 +36,7 @@ const BookConsultation = () => {
             <div className="mt-2 flex items-center text-sm text-gray-500">
               <button
                 onClick={handleReload}
-                className="flex items-center text-sm  hover:text-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600  hover:underline"
+                className="flex items-center text-sm  hover:text-[#b41dff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600  hover:underline"
               >
                 <ArrowLeftIcon
                   className="mr-1.5 h-5 w-5 flex-shrink-0 text-gray-400"

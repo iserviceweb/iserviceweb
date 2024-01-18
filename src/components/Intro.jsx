@@ -18,9 +18,12 @@ function Intro() {
         </div>
         <div className="mx-auto max-w-2xl py-20 sm:py-20 lg:py-44">
           <div className="hidden sm:mb-8 sm:flex sm:justify-center">
-            <div className="relative rounded-full px-3 py-1 text-sm leading-6 text-white bg-indigo-500 dark:bg-gray-800 transform hover:scale-105 transition-transform ring-1 hover:bg-indigo-600 dark:hover:bg-black ring-gray-900/10 hover:ring-gray-900/20">
+            <div className="relative rounded-full px-3 py-1 text-sm leading-6 text-white bg-indigo-500 dark:bg-gray-800 transform hover:scale-105 transition-transform ring-1 hover:bg-[#b41dff] dark:hover:bg-black ring-gray-900/10 hover:ring-gray-900/20">
               View our new Pricing Plans!{" "}
-              <Link to="/pricing" className="font-semibold text-yellow-300 dark:text-indigo-500">
+              <Link
+                to="/pricing"
+                className="font-semibold text-[#1f1f1f] dark:text-[#b41dff]"
+              >
                 <span className="absolute inset-0" aria-hidden="true" />
                 Subscribe now <span aria-hidden="true">&rarr;</span>
               </Link>
@@ -39,7 +42,7 @@ function Intro() {
             <div className="mt-10 flex items-center justify-center gap-x-6">
               <Link
                 to="/services"
-                className="rounded-md bg-[#0089f9] hover:bg-indigo-500 px-3.5 py-2.5 text-sm max-sm:text-[1rem] font-normal text-white shadow-sm hover:bg-[#00b2f9f0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00b2f9f0]"
+                className="rounded-md bg-[#0089f9] hover:bg-[#b41dff] px-3.5 py-2.5 text-sm max-sm:text-[1rem] font-normal text-white shadow-sm hover:bg-[#00b2f9f0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00b2f9f0]"
               >
                 Get started
               </Link>
