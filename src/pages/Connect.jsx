@@ -624,7 +624,7 @@ function Connect() {
                   <span className="ml-2  max-sm:text-xs text-sm text-gray-900">
                     By selecting this, you agree to our{" "}
                     <Link
-                      className="text-indigo-600 max-sm:text-xs"
+                      className="text-[#b41dff] max-sm:text-xs"
                       to="/privacy"
                     >
                       privacy policy.

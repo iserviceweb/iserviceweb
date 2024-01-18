@@ -43,7 +43,7 @@ function AboutInfo() {
         <div className="lg:col-span-2 lg:col-start-1 lg:row-start-1 lg:mx-auto lg:grid lg:w-full lg:max-w-7xl lg:grid-cols-2 lg:gap-x-8 lg:px-8">
           <div className="lg:pr-4">
             <div className="lg:max-w-lg relative isolate  pt-12 lg:px-2">
-              <p className="text-base font-semibold leading-7 text-indigo-600">
+              <p className="text-base font-semibold leading-7 text-[#8a1dff]">
                 About iserviceweb
               </p>
               <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] leading-normal tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900 ">
@@ -92,12 +92,12 @@ function AboutInfo() {
                 solutions that set you apart from the competition.
               </p>
               <ul role="list" className="mt-8 space-y-8 text-gray-600">
-                <p className="text-base font-semibold leading-7 text-indigo-600">
+                <p className="text-base font-semibold leading-7 text-[#8a1dff]">
                   Why iserviceWeb ?
                 </p>
                 <li className="flex gap-x-3">
                   <LightBulbIcon
-                    className="mt-1 h-5 w-5 flex-none text-indigo-600"
+                    className="mt-1 h-5 w-5 flex-none text-[#8a1dff]"
                     aria-hidden="true"
                   />
                   <span className="montserrat-font">
@@ -111,7 +111,7 @@ function AboutInfo() {
                 </li>
                 <li className="flex gap-x-3">
                   <ArrowsPointingInIcon
-                    className="mt-1 h-5 w-5 flex-none text-indigo-600"
+                    className="mt-1 h-5 w-5 flex-none text-[#8a1dff]"
                     aria-hidden="true"
                   />
                   <span className="montserrat-font">
@@ -125,7 +125,7 @@ function AboutInfo() {
                 </li>
                 <li className="flex gap-x-3">
                   <BoltIcon
-                    className="mt-1 h-5 w-5 flex-none text-indigo-600"
+                    className="mt-1 h-5 w-5 flex-none text-[#8a1dff]"
                     aria-hidden="true"
                   />
                   <span className="montserrat-font">

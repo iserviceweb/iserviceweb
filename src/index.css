@@ -5,6 +5,7 @@
 @layer base {
   html {
     font-family: 'Zen Dots', cursive;
+    background-color: #FBFCFD;
   }
   .zen-dots-font {
     font-family: 'Zen Dots', cursive;
@@ -19,4 +20,5 @@
   .blue_theme {
     color:#0089f9;
   }
+  
 }

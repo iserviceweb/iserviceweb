@@ -5,11 +5,10 @@ import ph_video_img from "../assets/brand_hero.png";
 import { Link } from "react-router-dom";
 
 const product = {
-  name: "Project information",
-  title: "Website Creation",
+  name: "Website Creation",
+  title: "Custom Website Creation",
   breadcrumbs: [
-    { id: 1, name: "Business" },
-    { id: 2, name: "Services" },
+    { name: "Starter Plan" },
   ],
   images: [
     {
@@ -80,7 +79,7 @@ function ServiceSection() {
             className="mx-auto flex max-w-2xl items-center space-x-2 px-4 sm:px-6 lg:max-w-7xl lg:px-8"
           >
             {product.breadcrumbs.map((breadcrumb) => (
-              <li key={breadcrumb.id}>
+              <li key={breadcrumb.name}>
                 <div className="flex items-center montserrat-font">
                   <p className="mr-2 text-sm font-medium text-gray-900">
                     {breadcrumb.name}
@@ -99,9 +98,7 @@ function ServiceSection() {
               </li>
             ))}
             <li className="text-sm ">
-              <p className="font-medium text-gray-500">
-                {product.title}
-              </p>
+              <p className="font-medium text-gray-500">{product.title}</p>
             </li>
           </ol>
         </nav>
@@ -150,23 +147,23 @@ function ServiceSection() {
 
           {/* project title */}
           <div className="mt-4 lg:row-span-3 lg:mt-0">
-            <p className="text-3xl tracking-tight text-gray-900">
-              {product.title}
-            </p>
+           
 
             {/* Reviews */}
             <div className="mt-6">
               <div className="mt-4 space-y-6 montserrat-font">
                 <p className="text-sm text-gray-600">{product.details}</p>
-                <p>Estimated Price: $500 - $3000 <br/>
-                  (Actual costs may vary)</p>
+                <p>
+                  Estimated Price: $500 - $3000 <br />
+                  (Actual costs may vary)
+                </p>
               </div>
             </div>
 
             <form className="mt-10">
               <Link
                 to="/pricing"
-                className="mt-10 flex w-full items-center justify-center rounded-md border border-transparent bg-indigo-600 px-8 py-3 text-base font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                className="mt-10 flex w-full items-center justify-center rounded-md border border-transparent bg-[#b41dff] px-8 py-3 text-base font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
               >
                 view our prices
               </Link>
@@ -175,17 +172,19 @@ function ServiceSection() {
 
           <div className="py-10 lg:col-span-2 lg:col-start-1 lg:border-r lg:border-gray-200 lg:pb-16 lg:pr-8 lg:pt-6 ">
             {/* Description  */}
-       
 
-              <div className="space-y-6">
-                <p className="text-base text-gray-900 montserrat-font">
-                  {product.description}
-                </p>
-              </div>
-         
+            <div className="space-y-6">
+              
+              <p className="text-base text-gray-900 montserrat-font">
+                {product.description}
+              </p>
+            </div>
 
             <div className="mt-10">
-              <h3 className="text-sm font-medium text-gray-900"> Our Services</h3>
+              <h3 className="text-sm font-medium text-gray-900">
+                {" "}
+                Our Services
+              </h3>
 
               <div className="mt-4 montserrat-font">
                 <ul role="list" className="list-disc space-y-2 pl-4 text-sm">
