@@ -42,9 +42,9 @@ const FeaturePricing = () => {
       id="pricing"
       className="relative isolate overflow-hidden sm:pt-32 bg-blend-overlay"
     >
-      <div className=" pt-32 lg:py-20 sm:py-28 lg:px-44 relative isolate px-6 ">
+      <div className=" pt-32 lg:pt-20 sm:pt-28 lg:px-44 relative isolate px-6 ">
         <div className="mx-auto max-w-4xl ">
-          <h2 className="text-center lg:text-6xl md:text-[3rem] sm:text-[2rem] tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900 ">
+          <h2 className="text-center lg:text-6xl md:text-5xl sm:text-[2rem] tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900 ">
             Choose a plan that's right for you!
           </h2>
         </div>
