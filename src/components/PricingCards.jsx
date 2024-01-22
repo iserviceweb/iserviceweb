@@ -15,13 +15,13 @@ function PricingCards({ monthlyPrice }) {
 
         {/* start of card */}
 
-        <div className="max-2xl:m-10 max-sm:m-2 mx-auto montserrat-font lg:bg-transparent flex  justify-center max-2xl:flex-col xl:flex-row lg:flex-row px-4 xl:px-0 py-8 lg:py-0  gap-6 items-center lg:items-stretch z-10">
+        <div className="max-2xl:m-10 max-sm:m-auto mx-auto montserrat-font lg:bg-transparent flex  justify-center max-2xl:flex-col xl:flex-row lg:flex-row px-4 xl:px-0 py-8 lg:py-0  gap-6 items-center lg:items-stretch z-10">
           {PRICING_DATA.map((data, index) => (
             <div key={index} className="relative w-full lg:w-1/3 max-w-full  ">
-              <div className="max-w-full p-6 bg-[#FBFCFD] group h-full rounded-2xl lg:hover:-translate-y-6 ease-in duration-300 hover:bg-[#061741] hover:text-[#FBFCFD] border xl:border-none border-[#0B0641]">
+              <div className="max-w-full p-6 max-sm:p-4 bg-[#FBFCFD] group h-full rounded-2xl lg:hover:-translate-y-6 ease-in duration-300 hover:bg-[#061741] hover:text-[#FBFCFD] border xl:border-none border-[#0B0641]">
                 <div className="flex flex-row gap-5 items-center">
                   <div>{data.iconComponent}</div>
-                  <p className="zen-dots-font font-normal max-sm:text-[1.72rem] tracking-wide sm:text-3xl">
+                  <p className="zen-dots-font font-normal max-sm:text-[1.5rem] tracking-wide sm:text-3xl">
                     <span>{data.name}</span>
                   </p>
                 </div>
@@ -31,7 +31,7 @@ function PricingCards({ monthlyPrice }) {
                 {data.benefits.map((benefit, index) => (
                   <div
                     key={index}
-                    className="flex flex-row gap-2.5 items-start mt-6 text-left text-lg max-sm:text-[1rem] leading-8 "
+                    className="flex flex-row gap-2 items-start mt-6 text-left text-lg max-sm:text-[1rem] leading-8 "
                   >
                     <div className="pt-1 shrink-0 ">
                       <RightIcon />
@@ -39,7 +39,6 @@ function PricingCards({ monthlyPrice }) {
                     <span className="text-sm">
                       {benefit}
                       <span className="ml-2 cursor-pointer relative">
-                       
                         <div className="absolute hidden bg-gray-200 text-gray-800 p-2 rounded-md w-40 -left-1/2 -top-full">
                           {/* Add your more information text here */}
                           lkdfldkfjdlkfjadlfkjadlfkjaklad
@@ -82,8 +81,8 @@ const Guardian = () => {
   return (
     <svg
       className="fill-current"
-      width={32}
-      height={32}
+      width={28}
+      height={28}
       viewBox="0 0 34 34"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -96,8 +95,8 @@ const Mage = () => {
   return (
     <svg
       className="fill-current"
-      width={32}
-      height={32}
+      width={28}
+      height={28}
       viewBox="0 0 34 36"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -110,8 +109,8 @@ const Phantom = () => {
   return (
     <svg
       className="fill-current"
-      width={32}
-      height={32}
+      width={28}
+      height={28}
       viewBox="0 0 30 35"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
