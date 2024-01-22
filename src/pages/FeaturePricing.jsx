@@ -48,7 +48,7 @@ const FeaturePricing = () => {
             Choose a plan that's right for you!
           </h2>
         </div>
-        <div className="mx-auto max-w-2xl py-10 sm:pt-10 lg:pt-20 text-base gap-4 flex items-center 2xl:justify-center lg:justify-center md:justify-center sm:justify-center max-sm:justify-center max-sm:flex-row max-sm:gap-2  max-sm:text-sm max-sm:ml-3">
+        <div className="mx-auto max-w-2xl py-10 sm:pt-10 lg:pt-20 text-base gap-4 flex items-center 2xl:justify-center lg:justify-center md:justify-center sm:justify-center max-sm:justify-center max-sm:flex-row max-sm:gap-2  max-sm:text-sm max-sm:ml-4">
           <p>Pay monthly </p>
           <div className="items-center flex">
             <label

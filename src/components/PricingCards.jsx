@@ -1,5 +1,6 @@
 // import { CardElement, useStripe, useElements } from "@stripe/react-stripe-js";
 import { Link } from "react-router-dom";
+import { InformationCircleIcon } from "@heroicons/react/20/solid";
 
 function PricingCards({ monthlyPrice }) {
   // const interval = monthlyPrice ? "month" : "year";
@@ -15,35 +16,44 @@ function PricingCards({ monthlyPrice }) {
 
         {/* start of card */}
 
-        <div className="m-10 mx-auto montserrat-font lg:bg-transparent flex  justify-center max-2xl:flex-col xl:flex-row lg:flex-row px-4 xl:px-0 py-8 lg:py-0 w-full gap-6 items-center lg:items-stretch z-10">
+        <div className="max-2xl:m-10 mx-auto montserrat-font lg:bg-transparent flex  justify-center max-2xl:flex-col xl:flex-row lg:flex-row px-4 xl:px-0 py-8 lg:py-0  gap-6 items-center lg:items-stretch z-10">
           {PRICING_DATA.map((data, index) => (
-            <div key={index} className="relative">
-              <div className="max-w-sm xl:w-full p-6 bg-[#FBFCFD] group h-full rounded-2xl lg:hover:-translate-y-6 ease-in duration-300 hover:bg-[#061741] hover:text-white border xl:border-none border-[#0B0641]">
+            <div key={index} className="relative w-full lg:w-1/3 max-w-full  ">
+              <div className="max-w-full p-6 bg-[#FBFCFD] group h-full rounded-2xl lg:hover:-translate-y-6 ease-in duration-300 hover:bg-[#061741] hover:text-[#FBFCFD] border xl:border-none border-[#0B0641]">
                 <div className="flex flex-row gap-5 items-center">
                   <div>{data.iconComponent}</div>
                   <p className="zen-dots-font font-normal max-sm:text-[1.72rem] tracking-wide sm:text-3xl">
-                    <span className=" ">{data.name}</span>
+                    <span>{data.name}</span>
                   </p>
                 </div>
                 <h2 className="flex mt-4 text-[#A9A9AA] text-xl font-semibold tracking-tight ">
                   What You&apos;ll Get
                 </h2>
-                {data.benefits.map((data, index) => (
+                {data.benefits.map((benefit, index) => (
                   <div
                     key={index}
                     className="flex flex-row gap-2.5 items-start mt-6 text-left text-lg max-sm:text-[1rem] leading-8 "
                   >
                     <div className="pt-1 shrink-0 ">
-                      <RightIcon className="h-5 w-5" />
+                      <RightIcon />
                     </div>
-                    <span>{data}</span>
+                    <span className="text-sm">
+                      {benefit}
+                      <span className="ml-2 cursor-pointer relative">
+                       
+                        <div className="absolute hidden bg-gray-200 text-gray-800 p-2 rounded-md w-40 -left-1/2 -top-full">
+                          {/* Add your more information text here */}
+                          lkdfldkfjdlkfjadlfkjadlfkjaklad
+                        </div>
+                      </span>
+                    </span>
                   </div>
                 ))}
                 <div className="border border-dashed border-[#A9A9AA] tracking-widest my-4" />
                 <div className="h-36">
                   <div className="bottom-6 left-6 right-6 absolute">
                     <div className="flex justify-start items-baseline">
-                      <span className="text-[32px] font-bold">
+                      <span className="text-[2.5rem] font-bold">
                         {/* Use monthlyPrice state to conditionally display monthly or yearly price */}
                         ${monthlyPrice ? data.monthlyPrice : data.yearlyPrice}
                       </span>
@@ -115,8 +125,8 @@ const RightIcon = () => {
   return (
     <svg
       className="fill-current"
-      width={18}
-      height={18}
+      width={14}
+      height={14}
       viewBox="0 0 20 20"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -125,16 +135,17 @@ const RightIcon = () => {
     </svg>
   );
 };
+
 const PRICING_DATA = [
   {
     name: "Starter",
     iconComponent: <Guardian />,
     benefits: [
-      "Setup: Custom landing page website, mobile-friendly",
-      "Optimization: Content updates.",
-      "Pages: two - five website pages.",
-      "Hosting: Your website online.",
-      "Flexibility: Website development or maintenance for existing sites.",
+      "Custom landing page, mobile-friendly",
+      "Content updates.",
+      "Up to five website pages.",
+      "Your website online.",
+      "Website development or maintenance for existing sites.",
     ],
     monthlyPrice: 50,
     yearlyPrice: 500,
