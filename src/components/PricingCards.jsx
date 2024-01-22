@@ -1,6 +1,5 @@
 // import { CardElement, useStripe, useElements } from "@stripe/react-stripe-js";
 import { Link } from "react-router-dom";
-import { InformationCircleIcon } from "@heroicons/react/20/solid";
 
 function PricingCards({ monthlyPrice }) {
   // const interval = monthlyPrice ? "month" : "year";
@@ -16,7 +15,7 @@ function PricingCards({ monthlyPrice }) {
 
         {/* start of card */}
 
-        <div className="max-2xl:m-10 mx-auto montserrat-font lg:bg-transparent flex  justify-center max-2xl:flex-col xl:flex-row lg:flex-row px-4 xl:px-0 py-8 lg:py-0  gap-6 items-center lg:items-stretch z-10">
+        <div className="max-2xl:m-10 max-sm:m-2 mx-auto montserrat-font lg:bg-transparent flex  justify-center max-2xl:flex-col xl:flex-row lg:flex-row px-4 xl:px-0 py-8 lg:py-0  gap-6 items-center lg:items-stretch z-10">
           {PRICING_DATA.map((data, index) => (
             <div key={index} className="relative w-full lg:w-1/3 max-w-full  ">
               <div className="max-w-full p-6 bg-[#FBFCFD] group h-full rounded-2xl lg:hover:-translate-y-6 ease-in duration-300 hover:bg-[#061741] hover:text-[#FBFCFD] border xl:border-none border-[#0B0641]">
