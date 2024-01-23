@@ -22,8 +22,9 @@ const CookieConsentBanner = () => {
     // Check if userDeclinedCookies cookie is present and not expired
     if (cookies.userDeclinedCookies) {
       const expirationTime = new Date(cookies.userDeclinedCookies);
-      if (expirationTime > new Date()) {
-        // User declined cookies and the expiration time is in the future, hide the banner
+      const currentTime = new Date();
+  
+      if (expirationTime > currentTime) {
         setBannerVisible(false);
       }
     }
