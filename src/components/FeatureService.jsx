@@ -8,16 +8,16 @@ import { Link } from "react-router-dom";
 
 const features = [
   {
-    name: "Website Updates.",
-    description:
-      " Keep your website fresh and functional. We ensure it's always up-to-date and responsive.",
-    icon: CloudArrowUpIcon,
-  },
-  {
     name: "Website Creation.",
     description:
       "Unlock your online potential. We create custom websites with user-friendly designs.",
     icon: GlobeAltIcon,
+  },
+  {
+    name: "Website maintenance.",
+    description:
+      " Keep your website fresh and functional. We ensure it's always up-to-date and responsive.",
+    icon: CloudArrowUpIcon,
   },
   {
     name: "Domain Transfer.",
