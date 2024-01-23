@@ -229,7 +229,8 @@ function ServiceSection() {
                       <span className="text-gray-600">{service}.</span>
                       <QuestionMarkCircleIcon
                         className="ml-2 h-4 w-4 max-sm:h-3 text-blue-500 cursor-pointer hover:text-[#777579]"
-                        onMouseEnter={() => setHoverService(index)}
+                        onClick={()=> setHoverService(index)}
+                        // onMouseEnter={() => setHoverService(index)}
                         onMouseLeave={() => setHoverService(null)}
                       />
                       {hoverService === index && (
