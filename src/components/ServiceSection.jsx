@@ -233,7 +233,7 @@ function ServiceSection() {
                         onMouseLeave={() => setHoverService(null)}
                       />
                       {hoverService === index && (
-                        <div className="absolute bg-transparent opacity-96 bg-red-400 p-2 text-sm rounded shadow-md max-w-xs text-black z-10">
+                        <div className="absolute opacity-96 bg-red-400 p-2 text-sm rounded shadow-md max-w-xs text-black z-10">
                           <p className="font-semibold">{service}:</p> {info[index]}
                         </div>
                       )}
