@@ -6,30 +6,22 @@ import {
   CheckCircleIcon,
 } from "@heroicons/react/20/solid";
 
-const blurbs = [
-  { name: "Customized brand matching design" },
-  { name: "Mobile-responsive, SEO-friendly websites" },
-  { name: "Improved user experience, higher conversions" },
-];
 
 const stats = [
-  { name: "Global Reach", icon: <WifiIcon className="w-8 h-8" /> },
-  { name: "Expert Developers", icon: <UsersIcon className="w-8 h-8" /> },
-  { name: "Remote Consultation", icon: <GlobeAltIcon className="w-8 h-8" /> },
-  {
-    name: "Client Satisfaction",
-    icon: <CheckCircleIcon className="w-8 h-8" />,
-  },
+  { name: "Expert Developers", icon: <UsersIcon className="w-7 h-7" /> },
+  { name: "Remote Consultation", icon: <GlobeAltIcon className="w-7 h-7" /> },
+  { name: "Client Satisfaction", icon: <CheckCircleIcon className="w-7 h-7" />,},
+  { name: "Global Reach", icon: <WifiIcon className="w-7 h-7" /> },
 ];
 
 function ServiceIntro() {
   return (
     <>
-      <div className="relative isolate overflow-hidden bg-blend-overlay  py-20 sm:py-20 lg:py-44">
+      <div className="relative isolate overflow-hidden bg-blend-overlay  max-sm:py-20 sm:pt-20 lg:pt-44">
         <img
           src={web_service_bg}
           alt="services background"
-          className="absolute inset-0 -z-10 h-full w-full object-cover object-right md:object-center"
+          className="absolute inset-0 -z-10 h-full  w-full object-cover object-right md:object-center"
         />
         <div
           className="hidden sm:absolute sm:-top-10 sm:right-1/2 sm:-z-10 sm:mr-10 sm:block sm:transform-gpu sm:blur-3xl"
@@ -63,24 +55,18 @@ function ServiceIntro() {
             </h2>
             <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-300 montserrat-font">
               Our web design and development services are tailored to create
-              stunning, user-friendly websites that engage your audience.
+              stunning, user-friendly websites that engage your audience. This
+              includes, but is not limited to, matching your brand's design,
+              ensuring mobile responsiveness, and optimizing for SEO.
             </p>
           </div>
-          <div className="mx-auto mt-10 max-w-2xl lg:mx-0 lg:max-w-none">
-            <div className="grid grid-cols-1 gap-x-8 gap-y-6 text-base font-semibold leading-7 text-white sm:grid-cols-2 md:flex lg:gap-x-10 montserrat-font">
-              {blurbs.map((blurb) => (
-                <p key={blurb.name}>{blurb.name}</p>
-              ))}
-            </div>
-
-            <div className="mt-16 flex flex-wrap gap-8 sm:mt-20">
+          <div className="mx-auto max-w-2xl lg:mx-0 lg:max-w-none">
+            <div className="mt-8 flex  max-sm:flex-col gap-8 sm:mt-20">
               {stats.map((stat) => (
-                <div key={stat.name} className="flex flex-col-reverse">
-                  <p className="text-base leading-7 text-gray-300 montserrat-font">
+                <div key={stat.name} className="flex  items-center">
+                  <p className="mr-2 text-gray-300 ">{stat.icon}</p>
+                  <p className="max-2xl:text-base max-sm:text-sm leading-5 text-gray-300 montserrat-font">
                     {stat.name}
-                  </p>
-                  <p className="text-2xl font-normal leading-9 tracking-tight text-white">
-                    {stat.icon}
                   </p>
                 </div>
               ))}
