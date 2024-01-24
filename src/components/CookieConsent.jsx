@@ -19,22 +19,17 @@ const CookieConsentBanner = () => {
     const cookies = getCookies();
     console.log("Cookies:", cookies);
 
-    // Check if userDeclinedCookies cookie is present and not expired
-    if (cookies.userDeclinedCookies) {
-      const expirationTime = new Date(cookies.userDeclinedCookies);
-      const currentTime = new Date();
-  
-      if (expirationTime > currentTime) {
+      if (cookies.userAcceptedCookies) {
         setBannerVisible(false);
       }
-    }
+  
   }, []); // The empty dependency array ensures that this effect runs only once when the component mounts.
 
   const handleAccept = () => {
     const expirationDate = new Date();
-    expirationDate.setHours(expirationDate.getHours() + 365);
-  document.cookie = `userDeclinedCookies=${expirationDate.toUTCString()}; expires=${expirationDate.toUTCString()}; path=/`;
-    console.log("Cookies accepted");
+    expirationDate.setHours(expirationDate.getHours() + 1);
+  document.cookie = `userAcceptedCookies=true; expires=${expirationDate.toUTCString()}; path=/`;
+    // console.log("Cookies accepted");
     setBannerVisible(false);
   };
   const handleClose = () => {
