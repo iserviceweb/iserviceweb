@@ -41,7 +41,7 @@ function Footer() {
             </div>
             <div>
               <h2 className="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">
-                Our Services
+                Services
               </h2>
               <ul className="text-gray-500 dark:text-gray-400 font-medium">
                 <li className="mb-4">
@@ -59,7 +59,7 @@ function Footer() {
 
             <div>
               <h2 className="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">
-                Help & Support
+                Support
               </h2>
               <ul className="text-gray-500 dark:text-gray-400 font-medium">
                 <li className="mb-4">
@@ -68,14 +68,10 @@ function Footer() {
                   </Link>
                 </li>
                 <li className="mb-4">
-                  <a
-                    href="mailto:contact@iservicewebsites.com"
-                    title="Contact via Email"
-                    alt="Contact via Email"
-                    className="hover:underline"
-                  >
+                  <Link to="/connect" className="hover:underline">
                     Contact Us
-                  </a>
+                  </Link>
+                  
                 </li>
               </ul>
             </div>

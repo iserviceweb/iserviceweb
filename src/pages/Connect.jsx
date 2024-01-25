@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { db } from "../FirebaseConfig";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
-import { ChevronDownIcon } from "@heroicons/react/20/solid";
 import emailjs from "emailjs-com";
 import Loader from "../components/Loader";
 import { Link } from "react-router-dom";
@@ -11,10 +10,10 @@ import BookConsultation from "../components/BookConsultation";
 
 
 const SERVICE_OPTIONS = [
-  "Starter($50/Mo or $500/yr)",
-  "Standard ($100/Mo or $1100/yr)",
-  "Premium ($200/Mo or $2300/yr)",
   "Free Consultation",
+  "Starter($20/Mo or $240/yr)",
+  "Standard ($40/Mo or $480/yr)",
+  "Premium ($60/Mo or $720/yr)",
   "General Question?",
 ];
 
@@ -256,6 +255,8 @@ function Connect() {
         window.removeEventListener("resize", handleResize);
       };
     }, []);
+  
+  
 
   return (
     <div className="bg-[#FBFCFD] isolate px-6 pt-12 pb-28  lg:px-8 ">
@@ -280,10 +281,11 @@ function Connect() {
                       id="selected-service"
                       autoComplete="off"
                       className="truncate mt-2 block w-full rounded-md border border-gray-300 border-1 pr-3.5 pl-3 py-2 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 montserrat-font bg-transparent bg-none max-sm:text-xs text-gray-900  montserrat-font"
-                      >
-                      
-                      <option value="service-options">Service Options</option>
-                
+                    >
+                      <option value="service-options">
+                        Service Options
+                      </option>
+
                       {SERVICE_OPTIONS.map((option, index) => (
                         <option key={index} value={option}>
                           {option}
