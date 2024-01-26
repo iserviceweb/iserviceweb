@@ -69,7 +69,7 @@ const FeaturePricing = () => {
           <div className=" flex items-center pt-2 md:pt-10">
             <Arrow strokColor={`#8a1dff`} />
             <p className=" text-sm md:text-lg text-[#8a1dff] pt-2 max-sm:text-xs">
-              Save $100
+              Save $50
             </p>
           </div>
         </div>

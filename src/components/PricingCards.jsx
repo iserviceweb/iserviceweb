@@ -44,7 +44,7 @@ function PricingCards({ monthlyPrice }) {
                   <div className="bottom-6 left-6 right-6 absolute">
                     {/* <div className="flex justify-start items-baseline">
                       <span className="text-[2.5rem] font-bold">
-                        ${data.monthlyPrice + data.initialPrice}
+                        ${data.monthlyPrice + data.signUpFee}
                         <p className="text-sm">initial fee</p>
                       </span>
                       <span className="text-[2.5rem] font-bold">
@@ -55,14 +55,17 @@ function PricingCards({ monthlyPrice }) {
                     </div> */}
                     <div className=" max-sm:flex-col leading-9 flex justify-between items-center">
                       <div className="flex items-center text-[2.2rem] font-bold mb-1 max-sm:text-[1.75rem]">
-                        ${data.initialPrice}
+                        ${data.signUpFee}
                         <p className="ml-2 text-xs font-normal mb-1">
-                          Initial Fee
+                          Sign Up
                         </p>
                       </div>
                       <div className="flex items-center justify-between text-[2.2rem] font-bold max-sm:text-[1.75rem]">
                         ${monthlyPrice ? data.monthlyPrice : data.yearlyPrice}
-                        <p className="ml-2 text-xs font-normal">/month</p>
+                        <p className="ml-2 text-xs font-normal">
+                          {" "}
+                          /{monthlyPrice ? "month" : "year"}
+                        </p>
                       </div>
                     </div>
 
@@ -162,9 +165,10 @@ const PRICING_DATA = [
       "Your website online.",
       "Website development or maintenance for existing sites.",
     ],
-    initialPrice: 100,
-    monthlyPrice: 20,
-    yearlyPrice: 240,
+    signUpFee: 100,
+    monthlyPrice: 25,
+    yearlyPrice: 250,
+    //300 
   },
   {
     name: "Standard",
@@ -177,9 +181,10 @@ const PRICING_DATA = [
       "Custom branded logo.",
       "10 revisions/ month",
     ],
-    initialPrice: 150,
+    signUpFee: 150,
     monthlyPrice: 40,
-    yearlyPrice: 480,
+    yearlyPrice: 430,
+    //480
   },
   {
     name: "Premium",
@@ -192,9 +197,10 @@ const PRICING_DATA = [
       "Regular security updates & performance optimization.",
       "Integration of advanced functionalities (e.g. animations, transitions, etc)",
     ],
-    initialPrice: 200,
+    signUpFee: 200,
     monthlyPrice: 60,
-    yearlyPrice: 720,
+    yearlyPrice: 670,
+    //720
   },
 ];
 
