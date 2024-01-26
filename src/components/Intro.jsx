@@ -1,6 +1,27 @@
 import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
 
 function Intro() {
+   const [pageTitle, setPageTitle] = useState("");
+
+   useEffect(() => {
+   
+     const titles = [
+       "Enhance Your Online Presence today.",
+       "Let us improve your website.",
+       "Website issues? look no further.",
+       "Your Trusted Web Services Partner.",
+       "Need a website, we got you covered."
+  
+     ];
+
+ 
+     const randomTitle = titles[Math.floor(Math.random() * titles.length)];
+
+     
+     document.title = randomTitle;
+      setPageTitle(randomTitle);
+   }, []); 
   return (
     <div className="bg-[#FBFCFD]">
       <div className="relative isolate px-6 pt-12 lg:px-8">
@@ -31,7 +52,7 @@ function Intro() {
           </div>
           <div className="text-center ">
             <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900 ">
-              Enhance Your Online Presence today
+              {pageTitle}
             </h1>
             <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
               Welcome to iserviceweb, your trusted partner in web services. We
