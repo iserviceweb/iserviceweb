@@ -648,7 +648,7 @@ function Connect() {
           </div>
         </form>
       )}
-      <div className="overflow-hidden mx-auto mt-16 max-w-5xl max-sm:px-2 ">
+      <div className="overflow-hidden mx-auto mt-16 max-w-5xl ">
         {showBookingComponent && <BookConsultation />}
       </div>
       {isLoading && <Loader message="Submitting your form..." />}
