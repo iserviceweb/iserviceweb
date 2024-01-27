@@ -56,7 +56,7 @@ function PricingCards({ monthlyPrice }) {
                     <div className=" max-sm:flex-col leading-9 flex justify-between items-center">
                       <div className="flex items-center text-[2.2rem] font-bold mb-1 max-sm:text-[1.75rem]">
                         ${data.signUpFee}
-                        <p className="ml-2 text-xs font-normal mb-1">
+                        <p className="ml-2 text-xs font-normal ">
                           Sign Up
                         </p>
                       </div>
