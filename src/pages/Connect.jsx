@@ -280,14 +280,13 @@ function Connect() {
                       onChange={(e) => setSelectedService(e.target.value)}
                       id="selected-service"
                       autoComplete="off"
-                      className="truncate mt-2 block w-full rounded-md border border-gray-300 border-1 pr-3.5 pl-3 py-2 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 montserrat-font bg-transparent bg-none max-sm:text-xs text-gray-900  montserrat-font"
+                      className="truncate mt-2 block w-full rounded-md border border-gray-300 border-1 pr-3.5 pl-3 py-2 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 montserrat-font bg-transparent bg-none max-sm:text-xs text-gray-900  montserrat-font "
+                      
                     >
-                      <option value="service-options">
-                        Service Options
-                      </option>
+                      <option value="service-options">Service Options</option>
 
                       {SERVICE_OPTIONS.map((option, index) => (
-                        <option key={index} value={option}>
+                        <option selected key={index} value={option}>
                           {option}
                         </option>
                       ))}
@@ -410,7 +409,7 @@ function Connect() {
                         id="phone-number"
                         placeholder="Enter phone"
                         autoComplete="tel"
-                        className="truncate montserrat-font block w-full rounded-md border border-1 border-gray-300 px-3.5 py-2 pl-20 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"
+                        className="truncate montserrat-font block w-full rounded-md border border-1 border-gray-300 px-3.5 py-2 pl-20 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 max-sm:text-xs montserrat-font"
                       />
                       {errors.phone && (
                         <span className=" text-sm  error-color tracking-wider font-normal">

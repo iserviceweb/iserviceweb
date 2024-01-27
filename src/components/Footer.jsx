@@ -1,8 +1,28 @@
 import icon from "../assets/isw_icon.png";
 import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
 
 function Footer() {
+   const [isMobile, setIsMobile] = useState(false);
   const dynamicDate = new Date().getFullYear();
+
+   useEffect(() => {
+     const checkWindowSize = () => {
+       setIsMobile(window.innerWidth <= 640); // Adjust the breakpoint as needed
+     };
+
+     // Initial check
+     checkWindowSize();
+
+     // Listen for window resize
+     window.addEventListener("resize", checkWindowSize);
+
+     // Cleanup the event listener on component unmount
+     return () => {
+       window.removeEventListener("resize", checkWindowSize);
+     };
+   }, []);
+
   return (
     <footer className="bg-[#FBFCFD] dark:bg-gray-900">
       <div className="mx-auto w-full max-w-screen-xl max-sm:p-6 p-8 lg:py-8">
@@ -29,12 +49,12 @@ function Footer() {
 
                 <li className="mb-4">
                   <Link to="/privacy" className="hover:underline">
-                    Privacy Policy
+                    {isMobile ? <p>Privacy</p> : <p> Privacy Policy</p>}
                   </Link>
                 </li>
                 <li className="mb-4">
                   <Link to="/terms" className="hover:underline">
-                    Terms & Services
+                    {isMobile ? <p>Terms</p> : <p>Term & Services</p>}
                   </Link>
                 </li>
               </ul>
@@ -71,7 +91,6 @@ function Footer() {
                   <Link to="/connect" className="hover:underline">
                     Contact Us
                   </Link>
-                  
                 </li>
               </ul>
             </div>
@@ -82,10 +101,21 @@ function Footer() {
               </h2>
               <ul className="text-gray-600 dark:text-gray-500 font-medium">
                 <li className="mb-4">
-                  <p>Monday - Friday </p>
+                  {isMobile ? <p>Weekdays</p> : <p>Monday - Friday</p>}
                 </li>
                 <li>
-                  <p> 8AM - 5PM EST</p>
+                  <p>
+                    {" "}
+                    8am - 5pm{" "}
+                    <span>
+                      <abbr
+                        className="no-underline"
+                        title="New York, Eastern Standard time"
+                      >
+                        EST
+                      </abbr>
+                    </span>
+                  </p>
                 </li>
               </ul>
             </div>
