@@ -5,7 +5,7 @@
 // import PricingCards from "../components/PricingCards";
 
 // const stripePromise = loadStripe(
-//   "pk_test_51OPoXWJIuFCCTBU9VQf2BF9HTo5JDFvWKqMKNE39j1C9y2z9qJJrmiZerGczPVczSAritphjUhL0rtjcHaMuf2Rn00ntnHt49a"
+//  STRIPE_SECRECT_KEY
 // );
 
 // const Pricing = () => {

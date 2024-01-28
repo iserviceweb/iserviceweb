@@ -1,5 +1,13 @@
 import React, { useState } from "react";
+import { loadStripe } from "@stripe/stripe-js";
+import { Elements } from "@stripe/react-stripe-js";
+
 import PricingCards from "../components/PricingCards";
+
+
+const stripePromise = loadStripe(
+  "pk_test_51OPoXWJIuFCCTBU9VQf2BF9HTo5JDFvWKqMKNE39j1C9y2z9qJJrmiZerGczPVczSAritphjUhL0rtjcHaMuf2Rn00ntnHt49a"
+);
 
 const FeaturePricing = () => {
   const [monthlyPrice, setMonthlyPrice] = useState(true);
