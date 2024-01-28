@@ -1,7 +1,8 @@
 import React, { lazy, Suspense } from "react";
 import { Route, Routes } from "react-router-dom";
 import FAQPage from "./components/FAQPage";
-
+import { Elements } from "@stripe/react-stripe-js";
+import { loadStripe } from "@stripe/stripe-js";
 const Home = lazy(() => import("./pages/Home"));
 const About = lazy(() => import("./pages/About"));
 const Services = lazy(() => import("./pages/Services"));
@@ -13,21 +14,27 @@ const NavBar = lazy(() => import("./components/NavBar"));
 const Footer = lazy(() => import("./components/Footer"));
 const CookieConsentBanner = lazy(() => import("./components/CookieConsent"));
 
+const stripePromise = loadStripe(
+  "pk_test_51OPoXWJIuFCCTBU9VQf2BF9HTo5JDFvWKqMKNE39j1C9y2z9qJJrmiZerGczPVczSAritphjUhL0rtjcHaMuf2Rn00ntnHt49a"
+);
+
 function App() {
   return (
     <>
       <NavBar />
       <Suspense fallback={<div>Loading...</div>}>
-        <Routes>
-          <Route exact path="/" element={<Home />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/connect" element={<Connect />} />
-          <Route path="/privacy" element={<PrivacyPolicy />} />
-          <Route path="/terms" element={<TermsAndService />} />
-          <Route path="/faq" element={<FAQPage />} />
-          <Route path="/pricing" element={<FeaturePricing />} />
-        </Routes>
+        <Elements stripe={stripePromise}>
+          <Routes>
+            <Route exact path="/" element={<Home />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/connect" element={<Connect />} />
+            <Route path="/privacy" element={<PrivacyPolicy />} />
+            <Route path="/terms" element={<TermsAndService />} />
+            <Route path="/faq" element={<FAQPage />} />
+            <Route path="/pricing" element={<FeaturePricing />} />
+          </Routes>
+        </Elements>
       </Suspense>
       <CookieConsentBanner />
       <Footer />

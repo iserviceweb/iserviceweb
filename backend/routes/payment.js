@@ -3,12 +3,9 @@ import express from "express";
 const router = express.Router();
 import Stripe from "stripe";
 
-const stripe = new Stripe(
-  "sk_test_51OPoXWJIuFCCTBU94p7zU2ZihQLDas24gRAigHdYDrS2G574gPOlv1BVIMYJHac3UGxqCQnWv8AFgGwqRIIKGd7y00uHuw5wx4",
-  {
-    apiVersion: "2020-08-27", // Specify the API version
-  }
-);
+const stripe = new Stripe("sk_test_51OPoXWJIuFCCTBU94p7zU2ZihQLDas24gRAigHdYDrS2G574gPOlv1BVIMYJHac3UGxqCQnWv8AFgGwqRIIKGd7y00uHuw5wx4", {
+  apiVersion: "2020-08-27", // Specify the API version
+});
 
 router.post("/create-payment-intent", async (req, res) => {
   res.set(
@@ -78,6 +75,47 @@ router.post("/subscription", async (req, res) => {
   } catch (error) {
     return res.status(400).send({ error: { message: error.message } });
   }
+});
+
+async function createSubscription(createSubscriptionRequest) {
+  // create a stripe customer
+  const customer = await stripe.customers.create({
+    name: createSubscriptionRequest.body.name,
+    email: createSubscriptionRequest.body.email,
+    payment_method: createSubscriptionRequest.body.paymentMethod,
+    invoice_settings: {
+      default_payment_method: createSubscriptionRequest.body.paymentMethod,
+    },
+  });
+
+  // get the price id from the front-end
+  const priceId = createSubscriptionRequest.body.priceId;
+
+  // create a stripe subscription
+  const subscription = await stripe.subscriptions.create({
+    customer: customer.id,
+    items: [{ price: priceId }],
+    payment_settings: {
+      payment_method_options: {
+        card: {
+          request_three_d_secure: "any",
+        },
+      },
+      payment_method_types: ["card"],
+      save_default_payment_method: "on_subscription",
+    },
+    expand: ["latest_invoice.payment_intent"],
+  });
+
+  // return the client secret and subscription id
+  return {
+    clientSecret: subscription.latest_invoice.payment_intent.client_secret,
+    subscriptionId: subscription.id,
+  };
+}
+
+router.post("/create-subscription", (req, res) => {
+  createSubscription(req);
 });
 
 export default router;

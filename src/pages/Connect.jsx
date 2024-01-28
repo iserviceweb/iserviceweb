@@ -1,4 +1,8 @@
 import React, { useState, useEffect } from "react";
+
+// stripe
+import { useElements, useStripe } from "@stripe/react-stripe-js";
+
 import { db } from "../FirebaseConfig";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import emailjs from "emailjs-com";
@@ -7,7 +11,6 @@ import { Link } from "react-router-dom";
 import Modals from "../components/Modals";
 import ConnectIntro from "../components/ConnectIntro";
 import BookConsultation from "../components/BookConsultation";
-
 
 const SERVICE_OPTIONS = [
   "Free Consultation",
@@ -41,13 +44,16 @@ function Connect() {
     email: "",
     message: "",
   });
+  const stripe = useStripe();
+  const elements = useElements();
+
   const [isLoading, setIsLoading] = useState(false);
   const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890"
 
   async function handleSubmit(e) {
     e.preventDefault();
-    setIsLoading(true); // set loading to true
-
+    setIsLoading(true);
+    // await createSubscription();
     const timestamp = serverTimestamp();
     let inputErrors = {
       name: "",
@@ -194,6 +200,51 @@ function Connect() {
     setErrors({ name: "", last: "", email: "", message: "" });
   }
 
+  const createSubscription = async () => {
+    try {
+      // create a payment method
+      const paymentMethod = await stripe?.createPaymentMethod({
+        type: "card",
+        card: elements?.getElement(CardElement),
+        billing_details: {
+          name,
+          email,
+        },
+      });
+
+      // call the backend to create subscription
+      const response = await fetch(
+        "http://localhost:3001/api/payment/create-subscription",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            paymentMethod: paymentMethod?.paymentMethod?.id,
+            name,
+            email,
+            priceId: "price_1OddMeJIuFCCTBU951KB0vmc",
+          }),
+        }
+      ).then((res) => {
+        res.json();
+      });
+
+      const confirmPayment = await stripe?.confirmCardPayment(
+        response.clientSecret
+      );
+      Console.log("Creste subscription");
+      if (confirmPayment?.error) {
+        alert(confirmPayment.error.message);
+      } else {
+        alert("code run successuly");
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   async function sendConfirmationEmail(
     name,
     last,
@@ -242,21 +293,19 @@ function Connect() {
     }
   }, [selectedService]);
 
-    useEffect(() => {
-      const handleResize = () => {
-        setIsSmallScreen(window.innerWidth < 640);
-      };
+  useEffect(() => {
+    const handleResize = () => {
+      setIsSmallScreen(window.innerWidth < 640);
+    };
 
-      // Add event listener for window resize
-      window.addEventListener("resize", handleResize);
+    // Add event listener for window resize
+    window.addEventListener("resize", handleResize);
 
-      // Clean up the event listener when the component unmounts
-      return () => {
-        window.removeEventListener("resize", handleResize);
-      };
-    }, []);
-  
-  
+    // Clean up the event listener when the component unmounts
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
 
   return (
     <div className="bg-[#FBFCFD] isolate px-6 pt-12 pb-28  lg:px-8 ">
@@ -281,12 +330,11 @@ function Connect() {
                       id="selected-service"
                       autoComplete="off"
                       className="truncate mt-2 block w-full rounded-md border border-gray-300 border-1 pr-3.5 pl-3 py-2 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 montserrat-font bg-transparent bg-none max-sm:text-xs text-gray-900  montserrat-font "
-                      
                     >
                       <option value="service-options">Service Options</option>
 
                       {SERVICE_OPTIONS.map((option, index) => (
-                        <option selected key={index} value={option}>
+                        <option key={index} value={option}>
                           {option}
                         </option>
                       ))}
@@ -634,6 +682,7 @@ function Connect() {
                   </span>
                 </label>
               </div>
+              {/* <CardElement /> */}
               <div className="mt-10">
                 <button
                   type="submit"
