@@ -2,10 +2,9 @@ import { useState, useEffect } from "react";
 import {
   ArrowLeftIcon,
   MapPinIcon,
-  CurrencyDollarIcon,
 } from "@heroicons/react/20/solid";
 import Loader from "../components/Loader";
-//import { Link } from "react-router-dom";
+
 
 const BookConsultation = () => {
   const [showLoader, setShowLoader] = useState(true);
@@ -45,15 +44,6 @@ const BookConsultation = () => {
                 Back to Form
               </button>
             </div>
-
-            {/* <div className="mt-2 flex items-center text-sm text-gray-500">
-              <BriefcaseIcon
-                className="mr-1.5 h-5 w-5 flex-shrink-0 text-gray-400"
-                aria-hidden="true"
-              />
-              Full-time
-            </div> */}
-
             <div className="mt-2 flex items-center text-sm text-gray-500">
               <MapPinIcon
                 className="mr-1.5 h-5 w-5 flex-shrink-0 text-gray-400"
@@ -61,14 +51,6 @@ const BookConsultation = () => {
               />
               Remote Consultation
             </div>
-
-            {/* <div className="mt-2 flex items-center text-sm text-gray-500">
-              <CurrencyDollarIcon
-                className="mr-1.5 h-5 w-5 flex-shrink-0 text-gray-400"
-                aria-hidden="true"
-              />
-              $500 – $3000k USD
-            </div> */}
           </div>
         </div>
       </div>
