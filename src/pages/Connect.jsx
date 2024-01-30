@@ -38,6 +38,7 @@ function Connect() {
   const [preferredContact, setPreferedContact] = useState("");
   const [selectedService, setSelectedService] = useState("");
   const [privacyPolicyChecked, setPrivacyPolicyChecked] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [errors, setErrors] = useState({
     name: "",
     last: "",
@@ -47,13 +48,36 @@ function Connect() {
   const stripe = useStripe();
   const elements = useElements();
 
-  const [isLoading, setIsLoading] = useState(false);
-  const phoneNumberWithCountry = `${country}-${phone}`; // Example: "US-1234567890"
+  const phoneNumberWithCountry = `${country}-${phone}`;
+
+    useEffect(() => {
+      // Check if the selected service is "Free Consultation"
+      if (selectedService === "Free Consultation") {
+        setShowBookingComponent(true);
+      } else {
+        setShowBookingComponent(false);
+      }
+    }, [selectedService]);
+
+    useEffect(() => {
+      const handleResize = () => {
+        setIsSmallScreen(window.innerWidth < 640);
+      };
+
+      // Add event listener for window resize
+      window.addEventListener("resize", handleResize);
+
+      // Clean up the event listener when the component unmounts
+      return () => {
+        window.removeEventListener("resize", handleResize);
+      };
+    }, []);
 
   async function handleSubmit(e) {
+    console.log("Form submitted!");
     e.preventDefault();
     setIsLoading(true);
-    // await createSubscription();
+    await createSubscription();
     const timestamp = serverTimestamp();
     let inputErrors = {
       name: "",
@@ -103,7 +127,18 @@ function Connect() {
         "Please agree to our privacy policy before submitting.";
       alert("Please agree to our privacy policy before submitting.");
     }
-
+    console.log( inputErrors.name ,
+      inputErrors.last ,
+      inputErrors.email ,
+      inputErrors.phone ,
+      inputErrors.company ,
+      inputErrors.privacyPolicyChecked ,
+      inputErrors.budget ,
+      inputErrors.timeline ,
+      inputErrors.preferredContact ,
+      inputErrors.examples ,
+      inputErrors.selectedService ,
+      inputErrors["service-details"]);
     // Displays input errors
     if (
       inputErrors.name ||
@@ -112,13 +147,14 @@ function Connect() {
       inputErrors.phone ||
       inputErrors.company ||
       inputErrors.privacyPolicyChecked ||
-      inputErrors.budget ||
+      // inputErrors.budget ||
       inputErrors.timeline ||
       inputErrors.preferredContact ||
       inputErrors.examples ||
       inputErrors.selectedService ||
       inputErrors["service-details"]
     ) {
+      console.log('Error??');
       setErrors(inputErrors);
       setIsLoading(false); // set loading to false
       setTimeout(() => {
@@ -155,7 +191,7 @@ function Connect() {
         "service-details": message,
         time: timestamp,
       });
-      sendConfirmationEmail(
+      await sendConfirmationEmail(
         name,
         last,
         email,
@@ -169,7 +205,7 @@ function Connect() {
         message
       );
       clearForm();
-      // alert("Your form has been submitted successfully!");
+    
       setTimeout(() => {
         setIsLoading(false); // set loading to false after a delay
         setShowSuccessMessage(true);
@@ -178,9 +214,7 @@ function Connect() {
       }, 2000);
     } catch (error) {
       console.error("Error adding document: ", error);
-      alert(
-        "An error occurred while submitting the form. Please try again later."
-      );
+      alert("An error occurred while submitting the form. Please try again later.");
       setIsLoading(false); // set loading to false
     }
   }
@@ -200,50 +234,50 @@ function Connect() {
     setErrors({ name: "", last: "", email: "", message: "" });
   }
 
-  const createSubscription = async () => {
-    try {
-      // create a payment method
-      const paymentMethod = await stripe?.createPaymentMethod({
-        type: "card",
-        card: elements?.getElement(CardElement),
-        billing_details: {
-          name,
-          email,
-        },
-      });
+  // const createSubscription = async () => {
+  //   try {
+  //     // create a payment method
+  //     const paymentMethod = await stripe?.createPaymentMethod({
+  //       type: "card",
+  //       card: elements?.getElement(CardElement),
+  //       billing_details: {
+  //         name,
+  //         email,
+  //       },
+  //     });
 
-      // call the backend to create subscription
-      const response = await fetch(
-        "http://localhost:3001/api/payment/create-subscription",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            paymentMethod: paymentMethod?.paymentMethod?.id,
-            name,
-            email,
-            priceId: "price_1OddMeJIuFCCTBU951KB0vmc",
-          }),
-        }
-      ).then((res) => {
-        res.json();
-      });
+  //     // call the backend to create subscription
+  //     const response = await fetch(
+  //       "http://localhost:3001/api/payment/create-subscription",
+  //       {
+  //         method: "POST",
+  //         headers: {
+  //           "Content-Type": "application/json",
+  //         },
+  //         body: JSON.stringify({
+  //           paymentMethod: paymentMethod?.paymentMethod?.id,
+  //           name,
+  //           email,
+  //           priceId: "price_1OddMeJIuFCCTBU951KB0vmc",
+  //         }),
+  //       }
+  //     ).then((res) => {
+  //       res.json();
+  //     });
 
-      const confirmPayment = await stripe?.confirmCardPayment(
-        response.clientSecret
-      );
-      Console.log("Creste subscription");
-      if (confirmPayment?.error) {
-        alert(confirmPayment.error.message);
-      } else {
-        alert("code run successuly");
-      }
-    } catch (error) {
-      console.log(error);
-    }
-  };
+  //     const confirmPayment = await stripe?.confirmCardPayment(
+  //       response.clientSecret
+  //     );
+  //     console.log("Create subscription");
+  //     if (confirmPayment?.error) {
+  //       alert(confirmPayment.error.message);
+  //     } else {
+  //       alert("code run successuly");
+  //     }
+  //   } catch (error) {
+  //     console.log(error);
+  //   }
+  // };
 
   async function sendConfirmationEmail(
     name,
@@ -284,28 +318,7 @@ function Connect() {
     }
   }
 
-  useEffect(() => {
-    // Check if the selected service is "Free Consultation"
-    if (selectedService === "Free Consultation") {
-      setShowBookingComponent(true);
-    } else {
-      setShowBookingComponent(false);
-    }
-  }, [selectedService]);
 
-  useEffect(() => {
-    const handleResize = () => {
-      setIsSmallScreen(window.innerWidth < 640);
-    };
-
-    // Add event listener for window resize
-    window.addEventListener("resize", handleResize);
-
-    // Clean up the event listener when the component unmounts
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
 
   return (
     <div className="bg-[#FBFCFD] isolate px-6 pt-12 pb-28  lg:px-8 ">
@@ -572,62 +585,6 @@ function Connect() {
 
                   {/* Project Timeline & Prefered contact end*/}
 
-                  <div className="col-span-6 sm:col-span-3 grid grid-cols-2 gap-3">
-                    {/* <div>
-                    <label
-                      htmlFor="budget"
-                      className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-3"
-                    >
-                      Budget Range{" "}
-                      <span className="required-field text-red-500">*</span>
-                    </label>
-                    <input
-                      value={budget}
-                      onChange={(e) => setBudget(e.target.value)}
-                      type="text"
-                      name="budget"
-                      id="budget"
-                      autoComplete="off"
-                      placeholder="Enter budget range (e.g. $500 - $3000)"
-                      className="truncate mt-2 block w-full rounded-md border-1 border border-gray-300 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
-                    />
-                    {errors.budget && (
-                      <span className="text-sm  error-color tracking-wider font-normal">
-                        {errors.budget}
-                      </span>
-                    )}
-                  </div> */}
-                    {/* <div>
-                    <label
-                      htmlFor="selected-service"
-                      className="truncate max-sm:text-xs block text-sm font-normal leading-6 text-gray-900 mt-3"
-                    >
-                      Selected Service{" "}
-                      <span className="required-field text-red-500">*</span>
-                    </label>
-                    <select
-                      value={selectedService}
-                      onChange={(e) => setSelectedService(e.target.value)}
-                      id="selected-service"
-                      autoComplete="off"
-                      className="truncate mt-2 block w-full rounded-md  px-3.5 py-2  shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 montserrat-font
-                      bg-transparent bg-none max-sm:text-xs text-gray-900  montserrat-font"
-                    >
-                      <option value="">Select a service</option>
-                      {SERVICE_OPTIONS.map((option, index) => (
-                        <option key={index} value={option}>
-                          {option}
-                        </option>
-                      ))}
-                    </select>
-                    {errors.selectedService && (
-                      <span className="text-sm  error-color tracking-wider font-normal">
-                        {errors.selectedService}
-                      </span>
-                    )}
-                  </div> */}
-                  </div>
-
                   <label
                     htmlFor="service-details"
                     className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-3"
@@ -686,7 +643,7 @@ function Connect() {
               <div className="mt-10">
                 <button
                   type="submit"
-                  onClick={handleSubmit}
+                  // onClick={handleSubmit}
                   className="block w-4/6 mx-auto rounded-md px-3.5 py-2.5 text-center text-sm font-normal text-white shadow-sm bg-[#0089f9] hover:bg-indigo-500"
                 >
                   Submit
