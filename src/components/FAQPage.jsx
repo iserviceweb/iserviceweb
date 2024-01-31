@@ -83,7 +83,7 @@ const FAQ_Answers = [
       {
         question: "How can I get a price estimate for the services I need?",
         answer:
-          "The price mentioned here serves as a sample and is for reference purposes only. For a more accurate estimate tailored to your specific project, please reach out to our sales team. We're here to assist you and provide detailed pricing information based on your requirements.",
+          "We offer subscription-based plans that are affordable to everyone. Choose from our Starter, Standard, and Premium plans. After the initial signup fee, we charge a reasonable monthly maintenance fee. Our team will work with you to create a custom website or update your current website, starting from the concept phase and turning your ideas into reality. Our designs are responsive and user-friendly, and we implement interactive features to engage your audience effectively.",
       },
     ],
   },
@@ -155,6 +155,31 @@ const FAQ_Answers = [
             page.
           </>
         ),
+      },
+    ],
+  },
+  {
+    title: "Contact",
+    questions: [
+      {
+        question: "How does the versatile form work?",
+        answer:
+          "Our versatile form serves multiple purposes, providing a seamless experience for different requests. Simply choose your options through our service options drop-down and fill out the necessary information. One of our team members will get back to you as soon as possible.",
+      },
+      {
+        question: "How to choose our plan",
+        answer:
+          "Fill out the form to initiate your project plan. Choose from our affordable subscription-based plans, including Starter, Standard, and Premium. After the initial signup fee, we charge a reasonable monthly maintenance fee.",
+      },
+      {
+        question: "How to ask a General Question",
+        answer:
+          "Have a specific inquiry or need general information? Use the form to ask your question, and our team will provide you with the necessary details.",
+      },
+      {
+        question: "How to book a Free Consultation",
+        answer:
+          "Interested in discussing your project with one of our developers? Schedule a free consultation through the form service option, and our experts will guide you in getting started.",
       },
     ],
   },
