@@ -3,6 +3,7 @@ import { loadStripe } from "@stripe/stripe-js";
 import { Elements } from "@stripe/react-stripe-js";
 
 import PricingCards from "../components/PricingCards";
+import FAQPricing from "../components/FAQPricing";
 
 
 const stripePromise = loadStripe(
@@ -12,38 +13,6 @@ const stripePromise = loadStripe(
 const FeaturePricing = () => {
   const [monthlyPrice, setMonthlyPrice] = useState(true);
   
-
-  const Arrow = ({ strokColor }) => {
-    return (
-      <svg
-        width="100"
-        height="80"
-        viewBox="0 0 107 88"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="w-12 md:w-20 h-20 -mt-0"
-      >
-        <path
-          d="M95.4463 61.5975C83.1573 64.6611 68.4838 65.2433 57.6839 57.506C50.782 52.5613 47.1171 42.5628 49.6964 34.4471C52.1324 26.7825 57.8212 20.0482 66.3457 20.2534C70.789 20.3604 74.6201 22.4047 75.429 27.084C76.6648 34.2329 69.5331 41.6308 63.8629 44.7405C46.1672 54.4452 21.1341 53.9052 4.27686 42.6407"
-          stroke={strokColor}
-          strokeWidth="3"
-          strokeLinecap="round"
-        />
-        <path
-          d="M11.7068 55.8447C9.64482 52.9634 5.14208 46.2418 3.62681 42.4054"
-          stroke={strokColor}
-          strokeWidth="3"
-          strokeLinecap="round"
-        />
-        <path
-          d="M3.62695 42.4055C7.1396 41.942 15.124 40.6363 18.9603 39.121"
-          stroke={strokColor}
-          strokeWidth="3"
-          strokeLinecap="round"
-        />
-      </svg>
-    );
-  };
 
   return (
     <div
@@ -56,7 +25,7 @@ const FeaturePricing = () => {
             Choose a plan that's right for you!
           </h2>
         </div>
-        <div className="mx-auto max-w-2xl py-10 sm:pt-10 lg:pt-20 text-base gap-4 flex items-center 2xl:justify-center lg:justify-center md:justify-center sm:justify-center max-sm:justify-center max-sm:flex-row max-sm:gap-2  max-sm:text-sm max-sm:ml-4">
+        <div className="mx-auto max-w-2xl py-10 sm:pt-10 lg:pt-20 text-base gap-4 flex items-center justify-center max-sm:text-sm flex-wrap">
           <p>Pay monthly </p>
           <div className="items-center flex">
             <label
@@ -74,15 +43,15 @@ const FeaturePricing = () => {
             </label>
           </div>
           <p>Pay yearly</p>
-          <div className=" flex items-center pt-2 md:pt-10">
-            <Arrow strokColor={`#8a1dff`} />
-            <p className=" text-sm md:text-lg text-[#8a1dff] pt-2 max-sm:text-xs">
-              Save $50
+          <div className=" flex items-center ">
+            <p className=" text-sm md:text-lg text-[#8a1dff] pt-2 text-center">
+              Save $50 with an annual subscription
             </p>
           </div>
         </div>
       </div>
       <PricingCards monthlyPrice={monthlyPrice} />
+      <FAQPricing />
     </div>
   );
 };

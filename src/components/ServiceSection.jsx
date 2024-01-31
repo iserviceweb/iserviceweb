@@ -34,7 +34,6 @@ const info = [
   "Maintain open communication channels, providing responsive support to address client queries and concerns.",
   "Foster transparent communication channels, ensuring a strong and supportive client relationship.",
   "Respond promptly to client inquiries and concerns, offering reliable support for a positive client experience.",
-  "Build lasting relationships centered around client needs, ensuring satisfaction and trust.",
   "Receive personalized tutoring sessions for web development, accelerating your learning and skills growth.",
 ];
 
@@ -93,7 +92,6 @@ const product = {
     "Client Support",
     "Maintain open communication channels",
     "Address client queries and concerns",
-    "Foster client-centric relationships",
     "1-0n-1 Web Development Tutoring",
   ],
   details:
@@ -201,6 +199,9 @@ function ServiceSection() {
               >
                 view our prices
               </Link>
+
+              
+
             </form>
           </div>
 
@@ -220,7 +221,7 @@ function ServiceSection() {
               </h3>
 
               <div className="mt-4 montserrat-font">
-                <ul  className="space-y-2 px-8 max-sm:px-2 text-sm">
+                <ul className="space-y-2 px-8 max-sm:px-2 text-sm">
                   {product.services.map((service, index) => (
                     <li
                       key={service}
@@ -229,13 +230,14 @@ function ServiceSection() {
                       <span className="text-gray-600">{service}.</span>
                       <QuestionMarkCircleIcon
                         className="ml-2 h-4 w-4 max-sm:h-3 text-blue-500 cursor-pointer hover:text-[#777579]"
-                        onClick={()=> setHoverService(index)}
+                        onClick={() => setHoverService(index)}
                         // onMouseEnter={() => setHoverService(index)}
                         onMouseLeave={() => setHoverService(null)}
                       />
                       {hoverService === index && (
                         <div className="absolute opacity-96 bg-red-400 p-2 text-sm rounded shadow-md max-w-xs text-black z-10">
-                          <p className="font-semibold">{service}:</p> {info[index]}
+                          <p className="font-semibold">{service}:</p>{" "}
+                          {info[index]}
                         </div>
                       )}
                     </li>

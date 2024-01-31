@@ -161,7 +161,7 @@ const PRICING_DATA = [
     benefits: [
       "Custom landing page, mobile-friendly",
       "Content updates.",
-      "Up to five website pages.",
+      "Single webpage.",
       "Your website online.",
       "Website development or maintenance for existing sites.",
     ],
