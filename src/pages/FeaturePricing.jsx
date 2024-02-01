@@ -25,9 +25,9 @@ const FeaturePricing = () => {
             Choose a plan that's right for you!
           </h2>
         </div>
-        <div className="mx-auto max-w-2xl py-10 sm:pt-10 lg:pt-20 text-base gap-4 flex items-center justify-center max-sm:text-sm flex-wrap">
-          <p>Pay monthly </p>
-          <div className="items-center flex">
+        <div className="mx-auto max-w-2xl py-10 max-sm:pb-0 sm:pt-10 lg:pt-20 text-base gap-2 flex items-center justify-center max-sm:text-sm ">
+          <p>monthly </p>
+          <div className="items-center">
             <label
               htmlFor="small-toggle"
               className="inline-flex relative cursor-pointer "
@@ -42,12 +42,12 @@ const FeaturePricing = () => {
               <div className="w-9 h-5 flex-1 align-middle bg-gray-200 peer-focus:outline-none dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-0.5 after:bg-[#FBFCFD] after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-[#00b2f9f0] "></div>
             </label>
           </div>
-          <p>Pay yearly</p>
-          <div className=" flex items-center ">
-            <p className=" text-sm md:text-lg text-[#8a1dff] pt-2 text-center">
-              Save $50 with an annual subscription
-            </p>
-          </div>
+          <p>yearly</p>
+        </div>
+        <div className="text-center pb-10  max-sm:py-4 mx-auto">
+          <p className=" text-sm md:text-lg text-[#8a1dff] text-center">
+            Save $50 with an annual subscription
+          </p>
         </div>
       </div>
       <PricingCards monthlyPrice={monthlyPrice} />

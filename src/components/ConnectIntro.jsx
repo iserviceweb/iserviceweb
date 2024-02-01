@@ -32,7 +32,7 @@ function ConnectIntro() {
         />
       </div>
       
-      <div className="text-center isolate px-6 pt-12  lg:px-8 ">
+      <div className="text-center ">
         <div className="mx-auto max-w-4xl py-20 sm:py-28 lg:py-20 ">
           <h2 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900">
             Service Request and Pricing
