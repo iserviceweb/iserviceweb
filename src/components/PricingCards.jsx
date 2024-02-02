@@ -1,9 +1,12 @@
 // import { CardElement, useStripe, useElements } from "@stripe/react-stripe-js";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { GiOverkill } from "react-icons/gi";
 import { GiSamusHelmet } from "react-icons/gi";
 import { GiAstronautHelmet } from "react-icons/gi";
+import { FaRegQuestionCircle } from "react-icons/fa";
 function PricingCards({ monthlyPrice }) {
+    const [hoverService, setHoverService] = useState(null);
   // const interval = monthlyPrice ? "month" : "year";
 
   return (
@@ -14,9 +17,7 @@ function PricingCards({ monthlyPrice }) {
           alt="high demand pricing plan background"
           className="absolute inset-0 -z-10 h-full w-full object-cover md:object-center opacity-90"
         />
-
         {/* start of card */}
-
         <div className="max-2xl:m-10 max-sm:m-auto mx-auto montserrat-font lg:bg-transparent flex justify-center max-2xl:flex-col xl:flex-row lg:flex-row px-6  py-12 2xl:px-72  gap-6 items-center lg:items-stretch z-10">
           {PRICING_DATA.map((data, index) => (
             <div key={index} className="relative w-full lg:w-1/3 max-w-full  ">
@@ -38,19 +39,41 @@ function PricingCards({ monthlyPrice }) {
                     <div className="pt-1 shrink-0 ">
                       <RightIcon />
                     </div>
-                    <span className="text-sm">{benefit}</span>
+
+                    <span className="text-sm">
+                      {typeof benefit === "string" ? benefit : benefit.text}
+                    </span>
+                    {benefit.info && (
+                      <FaRegQuestionCircle
+                        className="ml-2 h-auto w-4 max-sm:w-6 text-blue-500 cursor-pointer hover:text-[#777579]"
+                        onClick={() =>
+                          setHoverService({
+                            name: data.name,
+                            info: benefit.info,
+                          })
+                        }
+                        onMouseLeave={() => setHoverService(null)}
+                      />
+                    )}
+                    {hoverService &&
+                      hoverService.name === data.name &&
+                      index === data.benefits.length - 1 && (
+                        <div className="absolute opacity-96 bg-red-400 p-2 text-sm rounded shadow-md max-w-xs text-black z-10">
+                          <p className="font-semibold">{hoverService.name}</p>{" "}
+                          {hoverService.info && <div>{hoverService.info}</div>}
+                        </div>
+                      )}
                   </div>
                 ))}
+
                 <div className="border border-dashed border-[#A9A9AA] tracking-widest my-4" />
+
                 <div className="h-36">
                   <div className="bottom-6 left-6 right-6 absolute">
-                   
                     <div className=" max-sm:flex-col leading-9 flex justify-between items-center">
                       <div className="flex items-center text-[2.2rem] font-bold mb-1 max-sm:text-[1.75rem]">
                         ${data.signUpFee}
-                        <p className="ml-2 text-xs font-normal ">
-                          Sign Up
-                        </p>
+                        <p className="ml-2 text-xs font-normal ">Sign Up</p>
                       </div>
                       <div className="flex items-center justify-between text-[2.2rem] font-bold max-sm:text-[1.75rem]">
                         ${monthlyPrice ? data.monthlyPrice : data.yearlyPrice}
@@ -75,6 +98,7 @@ function PricingCards({ monthlyPrice }) {
             </div>
           ))}
         </div>
+
         <div>
           <p className="text-center mx-6 py-4 text-sm text-[#A9A9AA] montserrat-font">
             Note: Hosting and domain services are not included in the pricing.
@@ -114,7 +138,10 @@ const PRICING_DATA = [
       "Content updates.",
       "Single webpage.",
       "Your website online.",
-      "Website development or maintenance for existing sites.",
+      {
+        text: "Website development or maintenance for existing sites.",
+        info: "Already have a website? Choosing this plan will provide benefits for maintaining and updating your existing site. If you need a new website, these benefits will be applied as followed.",
+      },
     ],
     signUpFee: 100,
     monthlyPrice: 25,
