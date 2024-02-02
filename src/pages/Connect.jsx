@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-
+import { useNavigate } from "react-router-dom";
 // stripe
 import { useElements, useStripe } from "@stripe/react-stripe-js";
 
@@ -16,8 +16,9 @@ import FAQConnect from "../components/FAQConnect";
 const SERVICE_OPTIONS = [
   "Free Consultation",
   "Starter($20/Mo or $240/yr)",
-  "Standard ($40/Mo or $480/yr)",
-  "Premium ($60/Mo or $720/yr)",
+   "Standard ($40/Mo or $480/yr)",
+ "Premium ($60/Mo or $720/yr)",
+  // "Subscribe Now",
   "General Question?",
 ];
 
@@ -48,31 +49,34 @@ function Connect() {
   });
   const stripe = useStripe();
   const elements = useElements();
-
+  const navigation = useNavigate();
   const phoneNumberWithCountry = `${country}-${phone}`;
 
-    useEffect(() => {
-      // Check if the selected service is "Free Consultation"
-      if (selectedService === "Free Consultation") {
-        setShowBookingComponent(true);
-      } else {
-        setShowBookingComponent(false);
-      }
-    }, [selectedService]);
+  useEffect(() => {
+    // Check if the selected service is "Free Consultation"
+    if (selectedService === "Free Consultation") {
+      setShowBookingComponent(true);
+    } else {
+      setShowBookingComponent(false);
+    }
+    if (selectedService === "Subscribe Now") {
+      navigation("/pricing");
+    }
+  }, [selectedService]);
 
-    useEffect(() => {
-      const handleResize = () => {
-        setIsSmallScreen(window.innerWidth < 640);
-      };
+  useEffect(() => {
+    const handleResize = () => {
+      setIsSmallScreen(window.innerWidth < 640);
+    };
 
-      // Add event listener for window resize
-      window.addEventListener("resize", handleResize);
+    // Add event listener for window resize
+    window.addEventListener("resize", handleResize);
 
-      // Clean up the event listener when the component unmounts
-      return () => {
-        window.removeEventListener("resize", handleResize);
-      };
-    }, []);
+    // Clean up the event listener when the component unmounts
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
 
   async function handleSubmit(e) {
     console.log("Form submitted!");
@@ -128,18 +132,20 @@ function Connect() {
         "Please agree to our privacy policy before submitting.";
       alert("Please agree to our privacy policy before submitting.");
     }
-    console.log( inputErrors.name ,
-      inputErrors.last ,
-      inputErrors.email ,
-      inputErrors.phone ,
-      inputErrors.company ,
-      inputErrors.privacyPolicyChecked ,
-      inputErrors.budget ,
-      inputErrors.timeline ,
-      inputErrors.preferredContact ,
-      inputErrors.examples ,
-      inputErrors.selectedService ,
-      inputErrors["service-details"]);
+    console.log(
+      inputErrors.name,
+      inputErrors.last,
+      inputErrors.email,
+      inputErrors.phone,
+      inputErrors.company,
+      inputErrors.privacyPolicyChecked,
+      inputErrors.budget,
+      inputErrors.timeline,
+      inputErrors.preferredContact,
+      inputErrors.examples,
+      inputErrors.selectedService,
+      inputErrors["service-details"]
+    );
     // Displays input errors
     if (
       inputErrors.name ||
@@ -155,7 +161,7 @@ function Connect() {
       inputErrors.selectedService ||
       inputErrors["service-details"]
     ) {
-      console.log('Error??');
+      console.log("Error??");
       setErrors(inputErrors);
       setIsLoading(false); // set loading to false
       setTimeout(() => {
@@ -206,7 +212,7 @@ function Connect() {
         message
       );
       clearForm();
-    
+
       setTimeout(() => {
         setIsLoading(false); // set loading to false after a delay
         setShowSuccessMessage(true);
@@ -215,7 +221,9 @@ function Connect() {
       }, 2000);
     } catch (error) {
       console.error("Error adding document: ", error);
-      alert("An error occurred while submitting the form. Please try again later.");
+      alert(
+        "An error occurred while submitting the form. Please try again later."
+      );
       setIsLoading(false); // set loading to false
     }
   }
@@ -319,14 +327,12 @@ function Connect() {
     }
   }
 
-
-
   return (
     <>
       <div className=" text-center isolate px-6 pt-12  lg:px-8 relative  sm:pt-32  ">
         <ConnectIntro />
       </div>
-      <div className="bg-[#FBFCFD]  ">
+      <div className="bg-[#FBFCFD] isolate  ">
         {!showBookingComponent && (
           <form onSubmit={handleSubmit} className="isolate px-6   lg:px-8">
             <div className="overflow-hidden mx-auto mt-16 max-w-5xl max-sm:px-2">
@@ -657,7 +663,7 @@ function Connect() {
             </div>
           </form>
         )}
-        <div className="overflow-hidden mx-auto  max-w-5xl ">
+        <div className="overflow-hidden mx-auto  max-w-5xl px-6 ">
           {showBookingComponent && <BookConsultation />}
         </div>
         {isLoading && <Loader message="Submitting your form..." />}

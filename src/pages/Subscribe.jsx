@@ -1,161 +1,11 @@
-// import React, { useState, useEffect } from "react";
-// import { loadStripe } from "react-stripe-js";
-// import { Elements, PaymentElement } from "@stripe/react-stripe-js";
-// import BookConsultation from "../components/BookConsultation";
-// import PricingCards from "../components/PricingCards";
 
-// const stripePromise = loadStripe(
-//  STRIPE_SECRECT_KEY
-// );
 
-// const Pricing = () => {
-//   const [monthlyPrice, setMonthlyPrice] = useState(true);
-//   const [clientSecretState, setClientSecret] = useState(null);
-
-//   const handleNext = (field, value) => {
-//     console.log(`Field: ${field}, Value: ${value}`);
-//     // Add logic to handle the data as needed
-//   };
-
-//   useEffect(() => {
-//     const handleClientSecret = async () =>
-//     {
-//         const response = await fetch(
-//           "http://localhost:3001/api/payment/create-payment-intent",
-//           {
-//             method: "POST",
-//             headers: {
-//               "Content-Type": "application/json",
-//             },
-//             body: JSON.stringify({ amount: 1000 }), // Replace with your desired amount
-//           }
-//         );
-//         // console.log(clientSecret);
-
-//         const { clientSecret } = await response.json();
-//         setClientSecret(clientSecret);
-//     }
-//     handleClientSecret();
-//   }, []);
-
-//   const handleSubmit = async (event) => {
-//     // We don't want to let default form submission happen here,
-//     // which would refresh the page.
-//     event.preventDefault();
-
-//     if (!stripe || !elements) {
-//       // Stripe.js hasn't yet loaded.
-//       // Make sure to disable form submission until Stripe.js has loaded.
-//       return;
-//     }
-
-//     const result = await stripe.confirmPayment({
-//       //`Elements` instance that was used to create the Payment Element
-//       elements,
-//       confirmParams: {
-//         return_url: "https://example.com/order/123/complete",
-//       },
-//     });
-
-//     if (result.error) {
-//       // Show error to your customer (for example, payment details incomplete)
-//       console.log(result.error.message);
-//     } else {
-//       // Your customer will be redirected to your `return_url`. For some payment
-//       // methods like iDEAL, your customer will be redirected to an intermediate
-//       // site first to authorize the payment, then redirected to the `return_url`.
-//     }
-//   };
-//   const options = {
-//     clientSecret: clientSecretState,
-//   };
-
-//   const Arrow = ({ strokColor }) => {
-//     return (
-//       <svg
-//         width="107"
-//         height="88"
-//         viewBox="0 0 107 88"
-//         fill="none"
-//         xmlns="http://www.w3.org/2000/svg"
-//         className="w-12 md:w-20 h-20 -mt-0"
-//       >
-//         <path
-//           d="M95.4463 61.5975C83.1573 64.6611 68.4838 65.2433 57.6839 57.506C50.782 52.5613 47.1171 42.5628 49.6964 34.4471C52.1324 26.7825 57.8212 20.0482 66.3457 20.2534C70.789 20.3604 74.6201 22.4047 75.429 27.084C76.6648 34.2329 69.5331 41.6308 63.8629 44.7405C46.1672 54.4452 21.1341 53.9052 4.27686 42.6407"
-//           stroke={strokColor}
-//           strokeWidth="3"
-//           strokeLinecap="round"
-//         />
-//         <path
-//           d="M11.7068 55.8447C9.64482 52.9634 5.14208 46.2418 3.62681 42.4054"
-//           stroke={strokColor}
-//           strokeWidth="3"
-//           strokeLinecap="round"
-//         />
-//         <path
-//           d="M3.62695 42.4055C7.1396 41.942 15.124 40.6363 18.9603 39.121"
-//           stroke={strokColor}
-//           strokeWidth="3"
-//           strokeLinecap="round"
-//         />
-//       </svg>
-//     );
-//   };
-
-//   if (!clientSecretState)
-//     return null;
-//   // console.log(clientSecretState);
-//   return (
-//     <div>
-//       <div className="relative isolate px-6 pt-12 lg:px-8">
-//         <div className="mx-auto max-w-2xl py-20 sm:py-20 lg:pt-44">
-//           <div className="text-center ">
-//             <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900 ">
-//               Choose a plan that's right for you!
-//             </h1>
-//             <div className="mx-auto max-w-2xl pt-10 sm:pt-10 lg:pt-20 text-base gap-4 flex items-center justify-center ">
-//               <span>Pay monthly </span>
-//               <div className="items-center flex">
-//                 <label
-//                   htmlFor="small-toggle"
-//                   className="inline-flex relative cursor-pointer"
-//                 >
-//                   <input
-//                     type="checkbox"
-//                     value=""
-//                     onClick={() => setMonthlyPrice(!monthlyPrice)}
-//                     id="small-toggle"
-//                     className="sr-only peer"
-//                   />
-//                   <div className="w-9 h-5 flex-1 align-middle bg-gray-200 peer-focus:outline-none dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-0.5 after:bg-[#FBFCFD] after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-[#00b2f9f0] "></div>
-//                 </label>
-//               </div>
-//               <span>Pay yearly</span>
-//               <div className=" flex items-center pt-2 md:pt-10">
-//                 <Arrow strokColor={`#6366f1`} />
-//                 <span className="mt-5 text-sm md:text-lg text-indigo-500 font-medium pr-2 pt-2">
-//                   Save 25%
-//                 </span>
-//               </div>
-//             </div>
-//           </div>
-//         </div>
-//       </div>
-//         <BookConsultation onNext={handleNext} />
-//         <PricingCards monthlyPrice={monthlyPrice} />
-//     </div>
-//   );
-// };
-
-// export default Pricing;
-
-// ! START OF FORM TRANSFER BELOW HERE !
-
+// // ! START OF FORM TRANSFER BELOW HERE !
 
 // import React, { useState, useEffect } from "react";
-
+// import { useLocation } from "react-router-dom";
 // // stripe
-// import { useElements, useStripe } from "@stripe/react-stripe-js";
+// import { useElements, useStripe, CardElement } from "@stripe/react-stripe-js";
 
 // import { db } from "../FirebaseConfig";
 // import { collection, addDoc, serverTimestamp } from "firebase/firestore";
@@ -173,13 +23,25 @@
 // ];
 
 // const PRICING_VALUES = {
-//     "Starter($20/Mo or $240/yr)": ["price_1OddMeJIuFCCTBU951KB0vmc", "price_1OddMeJIuFCCTBU951KB0vmc"] 
+//   "Starter($20/Mo or $240/yr)": [
+//     "price_1OSQa5JIuFCCTBU9Ss0BnzNy",
+//     "price_1OfTQrJIuFCCTBU9K8hk2vEb",
+//   ],
+//   "Standard ($40/Mo or $480/yr)": [
+//     "price_1OfTMbJIuFCCTBU914D48xbg",
+//     "price_1OfTQrJIuFCCTBU9K8hk2vEb",
+//   ],
+//   "Premium ($60/Mo or $720/yr)": [
+//     "price_1OfTnKJIuFCCTBU9fP6Ib2bH",
+//     "price_1OfTnqJIuFCCTBU9JRsfpgtl",
+//   ],
 // };
 
 // function Pricing() {
 //   const [isSmallScreen, setIsSmallScreen] = useState(window.innerWidth < 640);
 //   const database = collection(db, "formSubmit");
 //   const [showSuccessMessage, setShowSuccessMessage] = useState(false);
+//   const [showBookingComponent, setShowBookingComponent] = useState(false);
 //   const [name, setName] = useState("");
 //   const [last, setLastName] = useState("");
 //   const [email, setEmail] = useState("");
@@ -202,23 +64,22 @@
 //   });
 //   const stripe = useStripe();
 //   const elements = useElements();
-
+//   const location = useLocation();
 //   const phoneNumberWithCountry = `${country}-${phone}`;
 
+//   useEffect(() => {
+//     const handleResize = () => {
+//       setIsSmallScreen(window.innerWidth < 640);
+//     };
 
-//     useEffect(() => {
-//       const handleResize = () => {
-//         setIsSmallScreen(window.innerWidth < 640);
-//       };
+//     // Add event listener for window resize
+//     window.addEventListener("resize", handleResize);
 
-//       // Add event listener for window resize
-//       window.addEventListener("resize", handleResize);
-
-//       // Clean up the event listener when the component unmounts
-//       return () => {
-//         window.removeEventListener("resize", handleResize);
-//       };
-//     }, []);
+//     // Clean up the event listener when the component unmounts
+//     return () => {
+//       window.removeEventListener("resize", handleResize);
+//     };
+//   }, []);
 
 //   async function handleSubmit(e) {
 //     console.log("Form submitted!");
@@ -274,18 +135,20 @@
 //         "Please agree to our privacy policy before submitting.";
 //       alert("Please agree to our privacy policy before submitting.");
 //     }
-//     console.log( inputErrors.name ,
-//       inputErrors.last ,
-//       inputErrors.email ,
-//       inputErrors.phone ,
-//       inputErrors.company ,
-//       inputErrors.privacyPolicyChecked ,
-//       inputErrors.budget ,
-//       inputErrors.timeline ,
-//       inputErrors.preferredContact ,
-//       inputErrors.examples ,
-//       inputErrors.selectedService ,
-//       inputErrors["service-details"]);
+//     console.log(
+//       inputErrors.name,
+//       inputErrors.last,
+//       inputErrors.email,
+//       inputErrors.phone,
+//       inputErrors.company,
+//       inputErrors.privacyPolicyChecked,
+//       inputErrors.budget,
+//       inputErrors.timeline,
+//       inputErrors.preferredContact,
+//       inputErrors.examples,
+//       inputErrors.selectedService,
+//       inputErrors["service-details"]
+//     );
 //     // Displays input errors
 //     if (
 //       inputErrors.name ||
@@ -351,7 +214,7 @@
 //         message
 //       );
 //       clearForm();
-    
+
 //       setTimeout(() => {
 //         setIsLoading(false); // set loading to false after a delay
 //         setShowSuccessMessage(true);
@@ -360,7 +223,9 @@
 //       }, 2000);
 //     } catch (error) {
 //       console.error("Error adding document: ", error);
-//       alert("An error occurred while submitting the form. Please try again later.");
+//       alert(
+//         "An error occurred while submitting the form. Please try again later."
+//       );
 //       setIsLoading(false); // set loading to false
 //     }
 //   }
@@ -404,7 +269,8 @@
 //             paymentMethod: paymentMethod?.paymentMethod?.id,
 //             name,
 //             email,
-//             priceId: PRICING_VALUES[selectedService][0],
+//             priceId:
+//               PRICING_VALUES[selectedService][location.state.isMonthly ? 0 : 1],
 //           }),
 //         }
 //       ).then((res) => {
@@ -463,8 +329,6 @@
 //       console.error("Error sending confirmation email: ", error);
 //     }
 //   }
-
-
 
 //   return (
 //     <div className="bg-[#FBFCFD] isolate px-6 pt-12 pb-28  lg:px-8 ">
@@ -785,7 +649,7 @@
 //                   </span>
 //                 </label>
 //               </div>
-//               {/* <CardElement /> */}
+//               <CardElement />
 //               <div className="mt-10">
 //                 <button
 //                   type="submit"

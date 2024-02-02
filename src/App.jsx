@@ -12,6 +12,7 @@ const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsAndService = lazy(() => import("./pages/TermsAndService"));
 const NavBar = lazy(() => import("./components/NavBar"));
 const Footer = lazy(() => import("./components/Footer"));
+// const Subscribe = lazy(() => import("./pages/Subscribe"));
 const CookieConsentBanner = lazy(() => import("./components/CookieConsent"));
 
 const stripePromise = loadStripe(
@@ -33,6 +34,7 @@ function App() {
             <Route path="/terms" element={<TermsAndService />} />
             <Route path="/faq" element={<FAQPage />} />
             <Route path="/pricing" element={<FeaturePricing />} />
+            {/* <Route path="/subscribe" element={<Subscribe />} /> */}
           </Routes>
         </Elements>
       </Suspense>
