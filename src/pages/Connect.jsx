@@ -328,7 +328,7 @@ function Connect() {
       </div>
       <div className="bg-[#FBFCFD]  ">
         {!showBookingComponent && (
-          <form onSubmit={handleSubmit} className="isolate px-6 pt-12  lg:px-8">
+          <form onSubmit={handleSubmit} className="isolate px-6   lg:px-8">
             <div className="overflow-hidden mx-auto mt-16 max-w-5xl max-sm:px-2">
               <div className=" sm:p-6">
                 <div className="grid gap-6">
