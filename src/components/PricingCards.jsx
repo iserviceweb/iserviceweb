@@ -87,12 +87,12 @@ function PricingCards({ monthlyPrice }) {
                     <div>
                       <Link
                         to="/connect"
-                        // to={{
-                        //   pathname : "/subscribe",
-                        //   state : {
+                        // to="/Subscribe"
+                        // state= {
+                        //   {
                         //     isMonthly: monthlyPrice
                         //   }
-                        // }}
+                        // }
                         className="zen-dots-font max-sm:mt-4  mt-6 flex w-full px-4 py-3 bg-[#FFF5FA] text-[#b41dff] group-hover:text-white group-hover:bg-[#8a1dff] font-semibold text-xl justify-center rounded-md max-xs:text-[1rem] shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 "
                       >
                         Choose

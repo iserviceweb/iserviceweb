@@ -65,6 +65,7 @@
 //   const stripe = useStripe();
 //   const elements = useElements();
 //   const location = useLocation();
+//   console.log(location);
 //   const phoneNumberWithCountry = `${country}-${phone}`;
 
 //   useEffect(() => {
@@ -258,7 +259,7 @@
 //       });
 
 //       // call the backend to create subscription
-//       const response = await fetch(
+//       const response = await (await fetch(
 //         "http://localhost:3001/api/payment/create-subscription",
 //         {
 //           method: "POST",
@@ -273,14 +274,10 @@
 //               PRICING_VALUES[selectedService][location.state.isMonthly ? 0 : 1],
 //           }),
 //         }
-//       ).then((res) => {
-//         res.json();
-//       });
-
+//       )).json();
 //       const confirmPayment = await stripe?.confirmCardPayment(
 //         response.clientSecret
 //       );
-//       console.log("Create subscription");
 //       if (confirmPayment?.error) {
 //         alert(confirmPayment.error.message);
 //       } else {

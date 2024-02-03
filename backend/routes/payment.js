@@ -94,7 +94,7 @@ async function createSubscription(createSubscriptionRequest) {
   // create a stripe subscription
   const subscription = await stripe.subscriptions.create({
     customer: customer.id,
-    items: [{ price: priceId }],
+    items: [{ price: priceId}],
     payment_settings: {
       payment_method_options: {
         card: {
@@ -104,18 +104,28 @@ async function createSubscription(createSubscriptionRequest) {
       payment_method_types: ["card"],
       save_default_payment_method: "on_subscription",
     },
-    expand: ["latest_invoice.payment_intent"],
+    expand: ["latest_invoice.payment_intent"]
   });
 
+
+  // const invoiceItem = await stripe.invoiceItems.create({
+  //   customer: customer.id,
+  //   price: 'price_1OfTWoJIuFCCTBU9mgU99wG4',
+  // });
+  // console.log(invoiceItem);
   // return the client secret and subscription id
   return {
     clientSecret: subscription.latest_invoice.payment_intent.client_secret,
     subscriptionId: subscription.id,
+    //invoiceItem: invoiceItem.id
   };
 }
 
-router.post("/create-subscription", (req, res) => {
-  createSubscription(req);
+router.post("/create-subscription", async (req, res) => {
+  const subscription = await createSubscription(req);
+  res.status(200).json(
+    subscription
+  );
 });
 
 export default router;
