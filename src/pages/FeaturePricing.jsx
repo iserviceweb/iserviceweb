@@ -1,10 +1,8 @@
 import React, { useState } from "react";
 import { loadStripe } from "@stripe/stripe-js";
-import { Elements } from "@stripe/react-stripe-js";
-
+//import { Elements } from "@stripe/react-stripe-js";
 import PricingCards from "../components/PricingCards";
 import FAQPricing from "../components/FAQPricing";
-
 
 const stripePromise = loadStripe(
   "pk_test_51OPoXWJIuFCCTBU9VQf2BF9HTo5JDFvWKqMKNE39j1C9y2z9qJJrmiZerGczPVczSAritphjUhL0rtjcHaMuf2Rn00ntnHt49a"
@@ -12,7 +10,7 @@ const stripePromise = loadStripe(
 
 const FeaturePricing = () => {
   const [monthlyPrice, setMonthlyPrice] = useState(true);
-  
+ 
 
   return (
     <div
@@ -44,13 +42,13 @@ const FeaturePricing = () => {
           </div>
           <p>yearly</p>
         </div>
-        <div className="text-center pb-10  max-sm:py-4 mx-auto">
+        <div className="text-center pb-10  max-sm:py-4 mx-auto relative z-20">
           <p className=" text-sm md:text-lg text-[#8a1dff] text-center">
             Save $50 with an annual subscription
           </p>
         </div>
       </div>
-      <PricingCards monthlyPrice={monthlyPrice} />
+      <PricingCards monthlyPrice={monthlyPrice}  />
       <FAQPricing />
     </div>
   );

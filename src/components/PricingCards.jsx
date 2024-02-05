@@ -45,7 +45,7 @@ function PricingCards({ monthlyPrice }) {
                     </span>
                     {benefit.info && (
                       <FaRegQuestionCircle
-                        className="ml-2 h-auto w-4 max-sm:w-6 text-blue-500 cursor-pointer hover:text-[#777579]"
+                        className="ml-auto h-auto w-4 max-sm:w-4 text-blue-500 cursor-pointer hover:text-[#777579]"
                         onClick={() =>
                           setHoverService({
                             name: data.name,
@@ -58,7 +58,7 @@ function PricingCards({ monthlyPrice }) {
                     {hoverService &&
                       hoverService.name === data.name &&
                       index === data.benefits.length - 1 && (
-                        <div className="absolute opacity-96 bg-red-400 p-2 text-sm rounded shadow-md max-w-xs text-black z-10">
+                        <div className="absolute opacity-96 bg-red-400 p-2 text-sm rounded shadow-md max-w-xs text-black z-10 mt-8">
                           <p className="font-semibold">{hoverService.name}</p>{" "}
                           {hoverService.info && <div>{hoverService.info}</div>}
                         </div>
@@ -135,17 +135,18 @@ const RightIcon = () => {
 };
 
 
-const PRICING_DATA = [
+export const PRICING_DATA = [
   {
     name: "Starter",
     iconComponent: <GiOverkill className="h-8 w-8" />,
     benefits: [
-      "Custom landing page, mobile-friendly",
+      "Custom landing page",
+      "mobile-friendly",
       "Content updates.",
       "Single webpage.",
-      "Your website online.",
+      "Contact form",
       {
-        text: "Website development or maintenance for existing sites.",
+        text: "Deploy your website online.",
         info: "Already have a website? Choosing this plan will provide benefits for maintaining and updating your existing site. If you need a new website, these benefits will be applied as followed.",
       },
     ],
@@ -159,11 +160,14 @@ const PRICING_DATA = [
     iconComponent: <GiSamusHelmet className="h-8 w-8" />,
     benefits: [
       "Starter Plan",
-      "SEO optimization to improve online visibility.",
-      "Basic security updates and performance check.",
-      "Up to ten website pages.",
       "Custom branded logo.",
+      "Up to eight website pages.",
       "10 revisions/ month",
+      "Basic SEO optimization",
+      {
+        text: "Security & performance check.",
+        info: "Already have a website? Choosing this plan will provide benefits for maintaining and updating your existing site. If you need a new website, these benefits will be applied as followed.",
+      },
     ],
     signUpFee: 150,
     monthlyPrice: 40,
@@ -176,10 +180,13 @@ const PRICING_DATA = [
     benefits: [
       "Standard Plan",
       "Custom business card design.",
-      "Up to fifteen website pages.",
+      "Up to twelve website pages.",
       "20 revisions/ month",
-      "Regular security updates & performance optimization.",
-      "Integration of advanced functionalities (e.g. animations, transitions, etc)",
+      "Advanced SEO optimization",
+      {
+        text: "Integrate advanced unctionalities ",
+        info: "Already have a website? Choosing this plan will provide benefits for maintaining and updating your existing site. If you need a new website, these benefits will be applied as followed.",
+      },
     ],
     signUpFee: 200,
     monthlyPrice: 60,
