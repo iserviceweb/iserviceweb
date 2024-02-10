@@ -3,9 +3,12 @@ import express from "express";
 const router = express.Router();
 import Stripe from "stripe";
 
-const stripe = new Stripe("sk_test_51OPoXWJIuFCCTBU94p7zU2ZihQLDas24gRAigHdYDrS2G574gPOlv1BVIMYJHac3UGxqCQnWv8AFgGwqRIIKGd7y00uHuw5wx4", {
-  apiVersion: "2020-08-27", // Specify the API version
-});
+const stripe = new Stripe(
+  "sk_test_51OPoXWJIuFCCTBU94p7zU2ZihQLDas24gRAigHdYDrS2G574gPOlv1BVIMYJHac3UGxqCQnWv8AFgGwqRIIKGd7y00uHuw5wx4",
+  {
+    apiVersion: "2020-08-27", // Specify the API version
+  }
+);
 
 router.post("/create-payment-intent", async (req, res) => {
   res.set(
@@ -79,6 +82,11 @@ router.post("/subscription", async (req, res) => {
 
 async function createSubscription(createSubscriptionRequest) {
   // create a stripe customer
+  const prices = {
+    price_1OSQa5JIuFCCTBU9Ss0BnzNy: "price_1OiN0oJIuFCCTBU9bszUTert",
+    price_1OfTMbJIuFCCTBU914D48xbg: "price_1OiN1eJIuFCCTBU9k4ubK6Kz",
+    price_1OfTnKJIuFCCTBU9fP6Ib2bH: "price_1OiN1xJIuFCCTBU9uEevyraY",
+  };
   const customer = await stripe.customers.create({
     name: createSubscriptionRequest.body.name,
     email: createSubscriptionRequest.body.email,
@@ -94,7 +102,12 @@ async function createSubscription(createSubscriptionRequest) {
   // create a stripe subscription
   const subscription = await stripe.subscriptions.create({
     customer: customer.id,
-    items: [{ price: priceId}],
+    items: [{ price: priceId }],
+    add_invoice_items: [
+      {
+        price: prices[priceId],
+      },
+    ],
     payment_settings: {
       payment_method_options: {
         card: {
@@ -104,9 +117,8 @@ async function createSubscription(createSubscriptionRequest) {
       payment_method_types: ["card"],
       save_default_payment_method: "on_subscription",
     },
-    expand: ["latest_invoice.payment_intent"]
+    expand: ["latest_invoice.payment_intent"],
   });
-
 
   // const invoiceItem = await stripe.invoiceItems.create({
   //   customer: customer.id,
@@ -123,9 +135,7 @@ async function createSubscription(createSubscriptionRequest) {
 
 router.post("/create-subscription", async (req, res) => {
   const subscription = await createSubscription(req);
-  res.status(200).json(
-    subscription
-  );
+  res.status(200).json(subscription);
 });
 
 export default router;
