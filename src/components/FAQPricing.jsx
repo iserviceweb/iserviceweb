@@ -62,7 +62,7 @@ const FAQPricing = () => {
     <div className="relative isolate overflow-hidden bg-[#FBFCFD] px-6c lg:overflow-visible mx-auto max-w-4xl py-20 px-8 max-sm:py-6">
       <div>
         <h1 className="text-center py-10  tracking-tighter max-sm:text-[1.5rem] font-normal text-gray-900 lg:text-4xl md:text-3xl sm:text-[2rem] ">
-          Frequently Asked Questions about Pricing
+          Frequently Asked Questions
           <hr className="mt-4" />
         </h1>
         {PricingFAQs.map((faq, faqIndex) => (
