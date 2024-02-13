@@ -59,7 +59,7 @@ const FAQConnect = () => {
       <hr className="mt-4" />
       <div className="max-w-4xl mx-auto py-10 ">
         <h1 className="text-center pb-10 tracking-tighter max-sm:text-[1.5rem] font-normal text-gray-900 lg:text-4xl md:text-3xl sm:text-[2rem] ">
-          Frequently Asked Questions about Requesting a Service
+          Frequently Asked Questions
         </h1>
         {ConnectFAQs.map((faq, faqIndex) => (
           <div key={faqIndex} className="mb-8 ">
