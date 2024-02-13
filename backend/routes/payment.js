@@ -86,6 +86,9 @@ async function createSubscription(createSubscriptionRequest) {
     price_1OSQa5JIuFCCTBU9Ss0BnzNy: "price_1OiN0oJIuFCCTBU9bszUTert",
     price_1OfTMbJIuFCCTBU914D48xbg: "price_1OiN1eJIuFCCTBU9k4ubK6Kz",
     price_1OfTnKJIuFCCTBU9fP6Ib2bH: "price_1OiN1xJIuFCCTBU9uEevyraY",
+    price_1OfTOXJIuFCCTBU9RL3Kc7m1: "price_1OjRf6JIuFCCTBU9Rkbl7S6J",
+    price_1OfTQrJIuFCCTBU9K8hk2vEb: "price_1OjRfWJIuFCCTBU955FNorzE",
+    price_1OfTnqJIuFCCTBU9JRsfpgtl: "price_1OjRftJIuFCCTBU9WMnjHGPX",
   };
   const customer = await stripe.customers.create({
     name: createSubscriptionRequest.body.name,
