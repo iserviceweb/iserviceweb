@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { GiOverkill } from "react-icons/gi";
 import { GiSamusHelmet } from "react-icons/gi";
 import { GiAstronautHelmet } from "react-icons/gi";
-import { FaRegQuestionCircle } from "react-icons/fa";
+import { BsInfoCircleFill  } from "react-icons/bs";
 function PricingCards({ monthlyPrice }) {
     const [hoverService, setHoverService] = useState(null);
   // const interval = monthlyPrice ? "month" : "year";
@@ -44,7 +44,7 @@ function PricingCards({ monthlyPrice }) {
                       {typeof benefit === "string" ? benefit : benefit.text}
                     </span>
                     {benefit.info && (
-                      <FaRegQuestionCircle
+                      <BsInfoCircleFill 
                         className="ml-auto h-auto w-4 max-sm:w-4 text-blue-500 cursor-pointer hover:text-[#777579]"
                         onClick={() =>
                           setHoverService({
