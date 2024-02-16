@@ -3,8 +3,9 @@ import ux_signIn from "../assets/ux_signIn.png";
 import graphic_design from "../assets/graphic_design.png";
 import ph_video_img from "../assets/brand_hero.png";
 import { Link } from "react-router-dom";
-import { QuestionMarkCircleIcon } from "@heroicons/react/20/solid";
+import { InformationCircleIcon} from "@heroicons/react/20/solid";
 import { useState } from "react";
+
 
 const info = [
   "Enhance user engagement with intuitive and accessible interfaces, ensuring a seamless experience for your audience.",
@@ -228,7 +229,8 @@ function ServiceSection() {
                       className="text-gray-400 flex justify-between align-baseline relative"
                     >
                       <span className="text-gray-600">{service}.</span>
-                      <QuestionMarkCircleIcon
+                 
+                      <InformationCircleIcon
                         className="ml-2 h-4 w-4 max-sm:h-3 text-blue-500 cursor-pointer hover:text-[#777579]"
                         onClick={() => setHoverService(index)}
                         // onMouseEnter={() => setHoverService(index)}
