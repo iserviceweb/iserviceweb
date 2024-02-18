@@ -1,0 +1,3 @@
+/static/*    Content-Encoding: gzip
+/js/*.js     Content-Encoding: gzip
+/css/*.css   Content-Encoding: gzip
