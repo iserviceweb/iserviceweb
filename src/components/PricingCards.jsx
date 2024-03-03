@@ -21,10 +21,10 @@ function PricingCards({ monthlyPrice }) {
         <div className="max-2xl:m-10 max-sm:m-auto mx-auto montserrat-font lg:bg-transparent flex justify-center max-2xl:flex-col xl:flex-row lg:flex-row px-6  py-12 2xl:px-72  gap-6 items-center lg:items-stretch z-10">
           {PRICING_DATA.map((data, index) => (
             <div key={index} className="relative w-full lg:w-1/3 max-w-full  ">
-              <div className="max-w-full p-6 bg-[#FBFCFD] group h-full rounded-2xl lg:hover:-translate-y-6 ease-in duration-300 hover:bg-[#061741] hover:text-[#FBFCFD] border xl:border-none border-[#0B0641]">
-                <div className="flex flex-row gap-5 items-center">
+              <div className="max-w-full p-6 max-sm:p-4 bg-[#FBFCFD] group h-full rounded-2xl lg:hover:-translate-y-6 ease-in duration-300 hover:bg-[#061741] hover:text-[#FBFCFD] border xl:border-none border-[#0B0641]">
+                <div className="flex flex-row gap-5 max-sm:gap-3 items-center">
                   <div>{data.iconComponent}</div>
-                  <p className="zen-dots-font font-normal max-sm:text-[1.5rem] tracking-wide sm:text-3xl">
+                  <p className="zen-dots-font font-normal max-sm:text-[1.2rem] tracking-wide sm:text-3xl">
                     <span>{data.name}</span>
                   </p>
                 </div>
@@ -140,7 +140,7 @@ const RightIcon = () => {
 export const PRICING_DATA = [
   {
     name: "Starter",
-    iconComponent: <GiOverkill className="h-8 w-8" />,
+    iconComponent: <GiOverkill className="h-8 w-8 max-sm:h-6 " />,
     benefits: [
       "Custom landing page",
       "mobile-friendly",
@@ -159,7 +159,7 @@ export const PRICING_DATA = [
   },
   {
     name: "Standard",
-    iconComponent: <GiSamusHelmet className="h-8 w-8" />,
+    iconComponent: <GiSamusHelmet className="h-8 w-8 max-sm:h-6 " />,
     benefits: [
       "Starter Plan",
       "Custom branded logo.",
@@ -178,7 +178,7 @@ export const PRICING_DATA = [
   },
   {
     name: "Premium",
-    iconComponent: <GiAstronautHelmet className=" h-8 w-8 " />,
+    iconComponent: <GiAstronautHelmet className=" h-8 w-8 max-sm:h-6 " />,
     benefits: [
       "Standard Plan",
       "Custom business card design.",
