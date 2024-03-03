@@ -3,7 +3,7 @@ import ux_signIn from "../assets/ux_signIn.png";
 import graphic_design from "../assets/graphic_design.png";
 import ph_video_img from "../assets/brand_hero.png";
 import { Link } from "react-router-dom";
-import { InformationCircleIcon} from "@heroicons/react/20/solid";
+import { InformationCircleIcon,} from "@heroicons/react/20/solid";
 import { useState } from "react";
 
 
