@@ -39,14 +39,14 @@ function Intro() {
         </div>
         <div className="mx-auto max-w-2xl py-20 sm:py-20 lg:py-44">
           <div className="hidden sm:mb-8 sm:flex sm:justify-center">
-            <div className="relative rounded-full px-3 py-1 text-sm leading-6 text-white bg-indigo-500 dark:bg-gray-800 transform hover:scale-105 transition-transform ring-1 hover:bg-[#b41dff] dark:hover:bg-black ring-gray-900/10 hover:ring-gray-900/20">
+            <div className="relative rounded-full px-3 py-1 text-sm leading-6 text-white bg-[#0089f9] dark:bg-gray-800 transform hover:scale-105 transition-transform ring-1 hover:bg-[#b41dff] dark:hover:bg-black ring-gray-900/10 hover:ring-gray-900/20">
               Book a free consultation now! {" "}
               <Link
                 to="/connect"
                 className="font-semibold text-[#1f1f1f] dark:text-[#b41dff]"
               >
                 <span className="absolute inset-0" aria-hidden="true" />
-                Book now <span aria-hidden="true">&rarr;</span>
+                 Book now <span aria-hidden="true">&rarr;</span>
               </Link>
             </div>
           </div>
