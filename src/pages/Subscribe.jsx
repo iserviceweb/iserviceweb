@@ -5,7 +5,7 @@
 import React, { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 // stripe
-import { useElements, useStripe, CardElement } from "@stripe/react-stripe-js";
+import { useElements, useStripe, CardElement, PaymentElement } from "@stripe/react-stripe-js";
 
 import { db } from "../FirebaseConfig";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
@@ -15,7 +15,7 @@ import { Link } from "react-router-dom";
 import Modals from "../components/Modals";
 import ConnectIntro from "../components/ConnectIntro";
 import BookConsultation from "../components/BookConsultation";
-
+import checkoutBackground from '../assets/checkoutBackground.jpg';
 const PRICING_OPTIONS = [
   "Starter($20/Mo or $240/yr)",
   "Standard ($40/Mo or $480/yr)",
@@ -27,6 +27,7 @@ const MAP_PRICING  = {
     "Standard": "Standard ($40/Mo or $480/yr)",
     "Premium": "Premium ($60/Mo or $720/yr)"
 }
+
 const PRICING_VALUES = {
   "Starter($20/Mo or $240/yr)": [
     "price_1OSQa5JIuFCCTBU9Ss0BnzNy",
@@ -90,48 +91,19 @@ function Pricing() {
   async function handleSubmit(e) {
     console.log("Form submitted!");
     e.preventDefault();
-    setIsLoading(true);
-    await createSubscription();
-    const timestamp = serverTimestamp();
     let inputErrors = {
       name: "",
-      last: "",
       email: "",
-      message: "",
     };
 
     // Check for input errors
     if (name === "") {
       inputErrors.name = "Please enter your first name.";
     }
-    // if (last === "") {
-    //   inputErrors.last = "Please enter your last name.";
-    // }
-    // if (phone === "") {
-    //   inputErrors.phone = "enter a phone number.";
-    // }
     if (email === "") {
       inputErrors.email = "Please enter your email.";
     } else if (!/\S+@\S+\.\S+/.test(email)) {
       inputErrors.email = "Please enter a valid email address.";
-    }
-    if (budget === "") {
-      inputErrors.budget = "Please add a budget range.";
-    }
-    // if (company === "") {
-    //   inputErrors.company = "Please add Company name.";
-    // }
-    if (timeline === "") {
-      inputErrors.timeline = "Please add a project timeline.";
-    }
-    // if (preferredContact === "") {
-    //   inputErrors.preferredContact = "Please add a preferred form of contact.";
-    // }
-    // if (examples === "") {
-    //   inputErrors.examples = "Please add any website examples.";
-    // }
-    if (selectedService === "") {
-      inputErrors.selectedService = "Please select a service.";
     }
     // if (message === "") {
     //   inputErrors.message = "Please enter a your service details.";
@@ -141,34 +113,10 @@ function Pricing() {
         "Please agree to our privacy policy before submitting.";
       alert("Please agree to our privacy policy before submitting.");
     }
-    console.log(
-      inputErrors.name,
-      inputErrors.last,
-      inputErrors.email,
-      inputErrors.phone,
-      inputErrors.company,
-      inputErrors.privacyPolicyChecked,
-      inputErrors.budget,
-      inputErrors.timeline,
-      inputErrors.preferredContact,
-      inputErrors.examples,
-      inputErrors.selectedService,
-      inputErrors["service-details"]
-    );
     // Displays input errors
     if (
       inputErrors.name ||
-      inputErrors.last ||
-      inputErrors.email ||
-      inputErrors.phone ||
-      inputErrors.company ||
-      inputErrors.privacyPolicyChecked ||
-      // inputErrors.budget ||
-      inputErrors.timeline ||
-      inputErrors.preferredContact ||
-      inputErrors.examples ||
-      inputErrors.selectedService ||
-      inputErrors["service-details"]
+      inputErrors.email
     ) {
       setErrors(inputErrors);
       setIsLoading(false); // set loading to false
@@ -191,49 +139,8 @@ function Pricing() {
       return;
     }
 
-    try {
-      await addDoc(database, {
-        "first-name": name,
-        "last-name": last,
-        email: email,
-        "phone-number": phoneNumberWithCountry,
-        company: company,
-        "budget-range": budget,
-        "project-timeline": timeline,
-        "preferred-contact": preferredContact,
-        examples: examples,
-        "selected-service": selectedService,
-        "service-details": message,
-        time: timestamp,
-      });
-      await sendConfirmationEmail(
-        name,
-        last,
-        email,
-        phoneNumberWithCountry,
-        budget,
-        company,
-        timeline,
-        preferredContact,
-        examples,
-        selectedService,
-        message
-      );
-      clearForm();
-
-      setTimeout(() => {
-        setIsLoading(false); // set loading to false after a delay
-        setShowSuccessMessage(true);
-        setPrivacyPolicyChecked(false);
-        setCountry("US");
-      }, 2000);
-    } catch (error) {
-      console.error("Error adding document: ", error);
-      alert(
-        "An error occurred while submitting the form. Please try again later."
-      );
-      setIsLoading(false); // set loading to false
-    }
+    setIsLoading(true);
+    await createSubscription();
   }
 
   function clearForm() {
@@ -293,397 +200,98 @@ function Pricing() {
     }
   };
 
-  async function sendConfirmationEmail(
-    name,
-    last,
-    email,
-    phoneNumberWithCountry,
-    budget,
-    company,
-    timeline,
-    preferredContact,
-    examples,
-    selectedService,
-    message
-  ) {
-    try {
-      await emailjs.send(
-        "service_dqb8hgp", // Replace with your EmailJS service ID
-        "template_9gwbth9", // Replace with your EmailJS template ID
-        {
-          to_email: email, // The email address of the user
-          subject: `Service Request Confirmation - ${name} ${last}`, // Subject line of the email
-          first_name: name, // User's first name
-          last_name: last, // User's last name
-          email: email, // User's email
-          phone: phoneNumberWithCountry, // User's phone number
-          company: company, // User's Company
-          budget: budget, // User's budget range
-          timeline: timeline, // User's project timeline
-          preferredContact: preferredContact, // User's preferred contact method
-          examples: examples, // User's project examples
-          selectedService: selectedService, // Selected service from the user
-          message: message, // User's service details message
-        },
-        "fhKiTQ4MUA5DjN9GO" // Replace with your EmailJS user ID
-      );
-    } catch (error) {
-      console.error("Error sending confirmation email: ", error);
-    }
-  }
 
+  const options = {
+    style: {
+      base: {
+        fontSize: '14px',
+        fontWeight: 400,
+        color: '#424770',
+        fontFamily: "'Montserrat', sans-serif",
+        padding: "10px",
+        '::placeholder': {
+          color: '#aab7c4',
+        },
+      },
+      invalid: {
+        color: '#9e2146',
+      },
+    },
+  }
   return (
     <div className="bg-[#FBFCFD] isolate px-6 pt-12 pb-28  lg:px-8 ">
-      <ConnectIntro />
-      <div className="mx-auto max-w-2xl py-10 max-sm:pb-0 sm:pt-10 lg:pt-20 text-base gap-2 flex items-center justify-center max-sm:text-sm ">
-          <p>monthly </p>
-          <div className="items-center">
-            <label
-              htmlFor="small-toggle"
-              className="inline-flex relative cursor-pointer "
-            >
-              <input
-                type="checkbox"
-                value=""
-                onClick={() => setIsMonthly(!isMonthly)}
-                id="small-toggle"
-                className="sr-only peer"
-              />
-              <div className="w-9 h-5 flex-1 align-middle bg-gray-200 peer-focus:outline-none dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-0.5 after:bg-[#FBFCFD] after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-[#00b2f9f0] "></div>
-            </label>
+        <div className="relative mx-auto w-full bg-white">
+  <div className="grid min-h-screen grid-cols-10">
+    <div className="col-span-full py-6 px-4 sm:py-12 lg:col-span-6 lg:py-24">
+      <div className="mx-auto w-full max-w-lg">
+        <h1 className="relative text-2xl font-medium text-gray-700 sm:text-3xl">Secure Checkout<span className="mt-2 block h-1 w-10 bg-teal-600 sm:w-20"></span></h1>
+        <form onSubmit={handleSubmit} className="mt-10 flex flex-col space-y-4 montserrat-font">
+          <div>
+            <label for="email" className="text-xs font-semibold text-gray-500">Email</label>
+          <input type="email" id="email" 
+          name="email" 
+          className="mt-1 block w-full rounded border-gray-300 bg-gray-50 py-3 px-4 text-sm placeholder-gray-300 shadow-sm outline-none"
+          onChange={(e) => setEmail(e.target.value)}
+          value={email} />
           </div>
-          <p>yearly</p>
-        </div>
-      {!showBookingComponent && (
-        <form onSubmit={handleSubmit}>
-          <div className="overflow-hidden mx-auto mt-16 max-w-5xl max-sm:px-2">
-            <div className=" sm:p-6">
-              <div className="grid gap-6">
-                <div className="col-span-6 sm:col-span-3 ">
-                  <div className="col-span-6">
-                    <label
-                      htmlFor="selected-service"
-                      className="truncate block text-sm max-sm:text-xs font-normal leading-6 text-gray-900 "
-                    >
-                      Service Options{" "}
-                      <span className="required-field text-red-500">*</span>
-                    </label>
-                    <select
-                      value={selectedService}
-                      onChange={(e) => setSelectedService(e.target.value)}
-                      id="selected-service"
-                      autoComplete="off"
-                      className="truncate mt-2 block w-full rounded-md border border-gray-300 border-1 pr-3.5 pl-3 py-2 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 montserrat-font bg-transparent bg-none max-sm:text-xs text-gray-900  montserrat-font "
-                    >
-                      <option value="service-options">Service Options</option>
-
-                      {PRICING_OPTIONS.map((option, index) => (
-                        <option key={index} value={option}>
-                          {option}
-                        </option>
-                      ))}
-                    </select>
-                    {errors.selectedService && (
-                      <span className="text-sm  error-color tracking-wider font-normal">
-                        {errors.selectedService}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-6">
-                    <div>
-                      <label
-                        htmlFor="first-name"
-                        className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-2"
-                      >
-                        First name{" "}
-                        <span className="required-field text-red-500">*</span>
-                      </label>
-
-                      <input
-                        onChange={(e) => setName(e.target.value)}
-                        required
-                        value={name}
-                        type="text"
-                        name="first-name"
-                        id="first-name"
-                        placeholder="Enter first name"
-                        autoComplete="given-name"
-                        className="truncate mt-2 block w-full rounded-md border border-gray-300 border-1 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
-                      />
-                      {errors.name && (
-                        <span className="text-sm  error-color font-normal tracking-wider">
-                          {errors.name}
-                        </span>
-                      )}
-                    </div>
-                    <div className="col-span-1">
-                      <label
-                        htmlFor="last-name"
-                        className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-2"
-                      >
-                        Last name
-                      </label>
-                      <input
-                        value={last}
-                        onChange={(e) => setLastName(e.target.value)}
-                        required
-                        type="text"
-                        name="last-name"
-                        id="last-name"
-                        placeholder="Enter last name"
-                        autoComplete="family-name"
-                        className="truncate mt-2 block w-full rounded-md border-1 border border-gray-300 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
-                      />
-                      {errors.last && (
-                        <span className="text-sm  error-color font-normal tracking-wider">
-                          {errors.last}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Phone number & Email Start */}
-
-                  <div>
-                    <label
-                      htmlFor="email-address"
-                      className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-3 "
-                    >
-                      Email address{" "}
-                      <span className="required-field text-red-500">*</span>
-                    </label>
-                    <input
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      required
-                      type="text"
-                      name="email-address"
-                      id="email-address"
-                      placeholder="Enter email"
-                      autoComplete="email"
-                      className="truncate mt-2 block w-full rounded-md border-1 border border-gray-300 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
-                    />
-                    {errors.email && (
-                      <span className=" text-sm  error-color tracking-wider font-normal">
-                        {errors.email}
-                      </span>
-                    )}
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="phone-number"
-                      className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-3"
-                    >
-                      Phone Number
-                    </label>
-                    <div className="relative mt-2.5">
-                      <div className="absolute inset-y-0 flex items-center">
-                        <select
-                          onChange={(e) => setCountry(e.target.value)}
-                          id="country"
-                          name="country"
-                          value={country}
-                          autoComplete="off"
-                          className=" h-full rounded-md border-0 bg-transparent bg-none py-0 pl-3.5 pr-2 text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm max-sm:text-xs montserrat-font"
-                        >
-                          <option value="US">US</option>
-                          <option value="CA">CA</option>
-                          <option value="EU">EU</option>
-                        </select>
-                      </div>
-                      <input
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        type="tel"
-                        name="phone-number"
-                        id="phone-number"
-                        placeholder="Enter phone"
-                        autoComplete="tel"
-                        className="truncate montserrat-font block w-full rounded-md border border-1 border-gray-300 px-3.5 py-2 pl-20 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 max-sm:text-xs montserrat-font"
-                      />
-                      {errors.phone && (
-                        <span className=" text-sm  error-color tracking-wider font-normal">
-                          {errors.phone}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Business Name */}
-
-                  <label
-                    htmlFor="company"
-                    className="block text-sm max-sm:text-xs font-normal leading-6 text-gray-900 mt-3 "
-                  >
-                    Business Name
-                  </label>
-                  <input
-                    value={company}
-                    onChange={(e) => setCompany(e.target.value)}
-                    required
-                    type="text"
-                    name="company"
-                    id="company"
-                    autoComplete="off"
-                    placeholder="Enter company"
-                    className="truncate mt-2 block w-full rounded-md border border-gray-300 border-1 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
-                  />
-                  {errors.company && (
-                    <span className=" text-sm  error-color tracking-wider font-normal">
-                      {errors.company}
-                    </span>
-                  )}
-
-                  {/* Project Examples */}
-
-                  <div className="col-span-6 sm:col-span-3">
-                    <label
-                      htmlFor="project-examples"
-                      className="block text-sm max-sm:text-xs font-normal leading-6 text-gray-900 mt-3"
-                    >
-                      Project Examples{" "}
-                    </label>
-                    <input
-                      value={examples}
-                      onChange={(e) => setExamples(e.target.value)}
-                      type="text"
-                      name="project-examples"
-                      id="project-examples"
-                      autoComplete="url"
-                      placeholder="Project Examples (e.g., www.example.com)"
-                      className="truncate mt-2 block w-full rounded-md border-1 border border-gray-300 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
-                    />
-                    {errors.examples && (
-                      <span className="text-sm  error-color tracking-wider font-normal ">
-                        {errors.examples}
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Project Timeline & Prefered contact start*/}
-
-                  <div className="col-span-6 sm:col-span-3 grid grid-cols-2 gap-3">
-                    <div>
-                      <label
-                        htmlFor="project-timeline"
-                        className="truncate block text-sm max-sm:text-xs font-normal leading-6 text-gray-900 mt-3"
-                      >
-                        {isSmallScreen ? "Timeline" : "Project Timeline"}{" "}
-                        <span className="required-field text-red-500">*</span>
-                      </label>
-                      <input
-                        value={timeline}
-                        onChange={(e) => setTimeline(e.target.value)}
-                        type="text"
-                        name="project-timeline"
-                        id="project-timeline"
-                        autoComplete="off"
-                        placeholder="Estimated Duration (e.g., 3 to 4 months)"
-                        className="truncate mt-2 block w-full rounded-md border-1 border border-gray-300 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
-                      />
-                      {errors.timeline && (
-                        <span className="text-sm  error-color tracking-wider font-normal">
-                          {errors.timeline}
-                        </span>
-                      )}
-                    </div>
-                    <div>
-                      <label
-                        htmlFor="preferred-contact"
-                        className="truncate max-sm:text-xs block text-sm font-normal leading-6 text-gray-900 mt-3"
-                      >
-                        {isSmallScreen ? "Contact" : "Preferred Contact"}
-                      </label>
-                      <input
-                        value={preferredContact}
-                        onChange={(e) => setPreferedContact(e.target.value)}
-                        type="text"
-                        name="preferred-contact"
-                        id="preferred-contact"
-                        autoComplete="off"
-                        placeholder="Preferred Contact (e.g., email, phone)"
-                        className="truncate mt-2 block w-full rounded-md border-1 border border-gray-300 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
-                      />
-                      {errors.preferredContact && (
-                        <span className="text-sm  error-color tracking-wider font-normal">
-                          {errors.preferredContact}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Project Timeline & Prefered contact end*/}
-
-                  <label
-                    htmlFor="service-details"
-                    className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-3"
-                  >
-                    Details
-                  </label>
-                  <div className="mt-2.5 shadow-md sm:col-span-2">
-                    <textarea
-                      value={message}
-                      onChange={(e) => setMessage(e.target.value)}
-                      required
-                      type="text"
-                      name="service-details"
-                      id="service-details"
-                      autoComplete="off"
-                      placeholder="Service Details (provide as much information as possible)"
-                      className="block w-full rounded-md border-1 border border-gray-300 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
-                      cols="0"
-                      rows="5"
-                      maxLength="280"
-                    />
-                  </div>
-                  {errors.message && (
-                    <span className="text-sm  error-color font-normal tracking-wider">
-                      {errors.message}
-                    </span>
-                  )}
-                </div>
-              </div>
-              {/* Step 3: Checkbox for privacy policy */}
-              <div className="col-span-6 mt-6">
-                <label className="flex items-center ">
-                  <input
-                    type="checkbox"
-                    id="privacyPolicyCheckbox"
-                    name="privacyPolicyCheckbox"
-                    autoComplete="off"
-                    checked={privacyPolicyChecked}
-                    onChange={() =>
-                      setPrivacyPolicyChecked(!privacyPolicyChecked)
-                    }
-                    className="truncate form-checkbox h-5 w-5 accent-emerald-400"
-                  />
-                  <span className="ml-2  max-sm:text-xs text-sm text-gray-900">
-                    By selecting this, you agree to our{" "}
-                    <Link
-                      className="text-[#b41dff] max-sm:text-xs"
-                      to="/privacy"
-                    >
-                      privacy policy.
-                    </Link>
-                  </span>
-                </label>
-              </div>
-              <CardElement />
-              <div className="mt-10">
-                <button
-                  type="submit"
-                  // onClick={handleSubmit}
-                  className="block w-4/6 mx-auto rounded-md px-3.5 py-2.5 text-center text-sm font-normal text-white shadow-sm bg-[#0089f9] hover:bg-indigo-500"
-                >
-                  Submit
-                </button>
-              </div>
+          <div>
+            <label for="name" className="text-xs font-semibold text-gray-500">Name</label>
+          <input type="text" 
+          id="name" 
+          name="nane" 
+          className="mt-1 block w-full rounded border-gray-300 bg-gray-50 py-3 px-4 text-sm placeholder-gray-300 shadow-sm outline-none"
+          onChange={(e) => setName(e.target.value)} />
+          </div>
+          <div className="relative">
+            <label for="card-number" className="text-xs font-semibold text-gray-500">Card</label>
+            <div className="mt-2">
+              <CardElement options={options} />
             </div>
           </div>
+        <button type="submit" className="mt-4 inline-flex w-full items-center justify-center rounded bg-teal-600 py-2.5 px-4 text-base font-semibold tracking-wide text-white  outline-none ring-offset-2 transition  sm:text-lg">Place Order</button>
+        <p className="mt-10 text-center text-sm font-semibold text-gray-500">By placing this order you agree to the <a href="#" className="whitespace-nowrap text-teal-400 underline hover:text-teal-600">Terms and Conditions</a></p>
         </form>
-      )}
+      </div>
+    </div>
+    <div className="relative col-span-full flex flex-col py-6 pl-8 pr-4 sm:py-12 lg:col-span-4 lg:py-24 montserrat-font">
+      <h2 className="sr-only">Order summary</h2>
+      <div>
+        <img src={checkoutBackground} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 h-full w-full bg-gradient-to-t from-teal-800 to-teal-400 opacity-95"></div>
+      </div>
+      <div className="relative">
+        <ul className="space-y-5">
+          <li className="flex justify-between">
+            <div className="inline-flex">
+              <div className="ml-3">
+                <p className="text-base font-semibold text-white">Nano Titanium Hair Dryer</p>
+                <p className="text-sm font-medium text-white text-opacity-80">Pdf, doc Kindle</p>
+              </div>
+            </div>
+            <p className="text-sm font-semibold text-white">$260.00</p>
+          </li>
+        </ul>
+        <div className="my-5 h-0.5 w-full bg-white bg-opacity-30"></div>
+        <div className="space-y-2">
+          <p className="flex justify-between text-lg font-bold text-white"><span>Total price:</span><span>$510.00</span></p>
+          <p className="flex justify-between text-sm font-medium text-white"><span>Vat: 10%</span><span>$55.00</span></p>
+        </div>
+      </div>
+      <div className="relative mt-10 text-white">
+        <h3 className="mb-5 text-lg font-bold">Support</h3>
+        <p className="text-sm font-semibold">+01 653 235 211 <span className="font-light">(International)</span></p>
+        <p className="mt-1 text-sm font-semibold">support@nanohair.com <span className="font-light">(Email)</span></p>
+        <p className="mt-2 text-xs font-medium">Call us now for payment related issues</p>
+      </div>
+      <div className="relative mt-10 flex">
+        <p className="flex flex-col"><span className="text-sm font-bold text-white">Money Back Guarantee</span><span className="text-xs font-medium text-white">within 30 days of purchase</span></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+          
+
       {isLoading && <Loader message="Submitting your form..." />}
       {!isLoading && showSuccessMessage && (
         <>

@@ -1,14 +1,67 @@
 // import { CardElement, useStripe, useElements } from "@stripe/react-stripe-js";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { GiOverkill } from "react-icons/gi";
 import { GiSamusHelmet } from "react-icons/gi";
 import { GiAstronautHelmet } from "react-icons/gi";
 import { BsInfoCircleFill  } from "react-icons/bs";
+import { useDispatch } from "react-redux";
+import {SetClientSecret} from '../features/Payment/PaymentSlice';
+
+
+const MAP_PRICING  = {
+  "Starter": "Starter($20/Mo or $240/yr)",
+  "Standard": "Standard ($40/Mo or $480/yr)",
+  "Premium": "Premium ($60/Mo or $720/yr)"
+}
+
+const PRICING_VALUES = {
+  "Starter($20/Mo or $240/yr)": [
+    "price_1OSQa5JIuFCCTBU9Ss0BnzNy",
+    "price_1OfTOXJIuFCCTBU9RL3Kc7m1",
+  ],
+  "Standard ($40/Mo or $480/yr)": [
+    "price_1OfTMbJIuFCCTBU914D48xbg",
+    "price_1OfTQrJIuFCCTBU9K8hk2vEb",
+  ],
+  "Premium ($60/Mo or $720/yr)": [
+    "price_1OfTnKJIuFCCTBU9fP6Ib2bH",
+    "price_1OfTnqJIuFCCTBU9JRsfpgtl",
+  ],
+};
+
 function PricingCards({ monthlyPrice }) {
     const [hoverService, setHoverService] = useState(null);
+    const dispatch = useDispatch();
+    const navigate = useNavigate();
   // const interval = monthlyPrice ? "month" : "year";
-
+  console.log(monthlyPrice);
+  const handleClick = async (selectedService) => {
+    selectedService = MAP_PRICING[selectedService];
+    console.log(selectedService);
+      const response = await (await fetch(
+        "http://localhost:3001/api/payment/create-subscription",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            //paymentMethod: paymentMethod?.paymentMethod?.id,
+            priceId:
+              PRICING_VALUES[selectedService][monthlyPrice ? 0 : 1],
+          }),
+        }
+      )).json();
+      console.log(response.clientSecret);
+      dispatch(SetClientSecret(response.clientSecret));
+      navigate('/', {
+        state: {
+          isMonthly: monthlyPrice,
+          SelectedServiceName: data.name
+        }
+      })
+  }
   return (
     <>
       <div className="relative isolate overflow-hidden bg-blend-hue">
@@ -87,14 +140,13 @@ function PricingCards({ monthlyPrice }) {
                     <div>
                       <Link
                         // to="/connect"
-                        to="/connect"
-                        // to="/Subscribe"
-                        // state= {
-                        //   {
-                        //     isMonthly: monthlyPrice,
-                        //     SelectedServiceName: data.name
-                        //   }
-                        // }
+                        to="/Subscribe"
+                        state= {
+                          {
+                            isMonthly: monthlyPrice,
+                            SelectedServiceName: data.name
+                          }
+                        }
                         className="zen-dots-font max-sm:mt-4  mt-6 flex w-full px-4 py-3 bg-[#FFF5FA] text-[#b41dff] group-hover:text-white group-hover:bg-[#8a1dff] font-semibold text-xl justify-center rounded-md max-xs:text-[1rem] shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 "
                       >
                         Choose
