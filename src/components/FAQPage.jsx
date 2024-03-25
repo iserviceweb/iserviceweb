@@ -134,10 +134,10 @@ const FAQ_Answers = [
             <br />
             Email:{" "}
             <a
-              href="mailto:contact@iservicewebsites.com"
+              href="mailto:contact@iserviceweb.io"
               className="text-[#0089f9] hover:underline decoration-sky-500"
             >
-              contact@iservicewebsites.com
+              contact@iserviceweb.io
             </a>
             <br />
             <br />
