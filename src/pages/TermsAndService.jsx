@@ -185,7 +185,7 @@ function TermsAndServices() {
                   related to our services, please get in touch with us at:
                 </p>
                 <ul className="list-disc ml-6">
-                  <li>Email: contact@iservicewebsites.com</li>
+                  <li>Email: contact@iserviceweb.io</li>
                 </ul>
                 <h4 className="text-md font-semibold mt-4">
                   Changes to This Policy
@@ -338,10 +338,9 @@ function TermsAndServices() {
                 <p>
                   We believe in open communication and working collaboratively
                   to address concerns. To initiate informal negotiations, please
-                  contact our customer support team at
-                  contact@iservicewebsites.com. When contacting us, be prepared
-                  to describe your dispute in detail to help us understand the
-                  issue better.
+                  contact our customer support team at contact@iserviceweb.io.
+                  When contacting us, be prepared to describe your dispute in
+                  detail to help us understand the issue better.
                 </p>
                 <h4 className="text-md font-semibold mt-4">Mediation Period</h4>
                 <p>
@@ -394,7 +393,7 @@ function TermsAndServices() {
                   If you encounter a dispute or have concerns about our
                   services, we encourage you to contact our customer support
                   team first. You can reach our dedicated support team by
-                  contatcing contact@iservicewebsites.com.
+                  contatcing contact@iserviceweb.io.
                 </p>
               </dd>
             </div>
@@ -578,9 +577,9 @@ function TermsAndServices() {
                 <p>
                   <a
                     className="text-[#0089f9] hover:underline  decoration-sky-500"
-                    href="mailto:contact@iservicewebsites.com"
+                    href="mailto:contact@iserviceweb.io"
                   >
-                    contact@iservicewebsites.com
+                    contact@iserviceweb.io
                   </a>
                 </p>
                 <p>New York, NY</p>

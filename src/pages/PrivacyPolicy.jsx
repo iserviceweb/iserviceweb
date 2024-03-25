@@ -227,9 +227,9 @@ function PrivacyPolicy() {
                       Email:{" "}
                       <a
                         className="text-[#0089f9] hover:underline  decoration-sky-500"
-                        href="mailto:contact@iservicewebsites.com"
+                        href="mailto:contact@iserviceweb.io"
                       >
-                        contact@iservicewebsites.com
+                        contact@iserviceweb.io
                       </a>
                     </p>
                   </li>
