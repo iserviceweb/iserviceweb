@@ -130,8 +130,8 @@ function NavBar() {
                 to={item.to}
                 className={`text-sm font-semibold leading-6 ${
                   isServicesPage
-                    ? "text-white rounded-lg p-1 hover:bg-violet-400 active:bg-violet-300 focus:outline-none focus:ring focus:ring-violet-300"
-                    : "text-gray-900 rounded-lg p-1 hover:bg-violet-400 active:bg-violet-300 focus:outline-none focus:ring focus:ring-violet-300"
+                    ? "text-white rounded-md p-1 hover:text-slate-300 hover:drop-shadow-lg hover:scale-105 shadow-white active:text-slate-400 focus:underline active underline-offset-2"
+                    : "text-gray-900 rounded-md p-1 hover:text-slate-600 hover:drop-shadow-lg hover:scale-105 shadow-black active:bg-transparent focus:underline active underline-offset-2"
                 }`}
               >
                 {item.name}
