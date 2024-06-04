@@ -13,10 +13,11 @@ function PricingCards({ monthlyPrice }) {
     <>
       <div className="relative isolate overflow-hidden bg-blend-hue">
         <img
-          src="https://www.tailwindtap.com/assets/components/pricing/flexible-pricing/office.jpg"
-          alt="high demand pricing plan background"
+          src="https://images.unsplash.com/photo-1568515387631-8b650bbcdb90?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+          alt="NYC Skyline"
           className="absolute inset-0 -z-10 h-full w-full object-cover md:object-center opacity-90"
         />
+        <div class="absolute inset-0 bg-black opacity-60"></div>
         {/* start of card */}
         <div className="max-2xl:m-10 max-sm:m-auto mx-auto montserrat-font lg:bg-transparent flex justify-center max-2xl:flex-col xl:flex-row lg:flex-row px-6  py-12 2xl:px-72  gap-6 items-center lg:items-stretch z-10">
           {PRICING_DATA.map((data, index) => (
@@ -44,7 +45,7 @@ function PricingCards({ monthlyPrice }) {
                       {typeof benefit === "string" ? benefit : benefit.text}
                     </span>
                     {benefit.info && (
-                      <BsInfoCircleFill 
+                      <BsInfoCircleFill
                         className="ml-auto h-auto w-4 max-sm:w-4 text-blue-500 cursor-pointer hover:text-[#777579]"
                         onClick={() =>
                           setHoverService({
@@ -108,7 +109,7 @@ function PricingCards({ monthlyPrice }) {
         </div>
 
         <div>
-          <p className="text-center mx-6 py-4 text-sm text-[#A9A9AA] montserrat-font">
+          <p className=" relative text-center mx-6 py-4 text-sm font-medium text-[#a6a6a6] montserrat-font">
             Note: Hosting and domain services are not included in the pricing.
             Clients are responsible for securing their own hosting and domain.
             If assistance is needed in setting up a domain, standard rates will
