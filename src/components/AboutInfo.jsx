@@ -3,7 +3,7 @@ import {
   BoltIcon,
   LightBulbIcon,
 } from "@heroicons/react/20/solid";
-import logo from "../assets/isw_logo.png";
+import logo from "../assets/isw_logo2.png";
 
 function AboutInfo() {
   return (
