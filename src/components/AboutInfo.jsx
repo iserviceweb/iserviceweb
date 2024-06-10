@@ -78,9 +78,9 @@ function AboutInfo() {
         </div>
         <div className="md:mx-auto  lg:-mt-12  lg:py-20 lg:sticky lg:top-4 lg:col-start-2 lg:row-span-2 lg:row-start-1  ">
           <img
-            className="max-sm:w-[14rem] max-sm:mx-auto max-md:mx-auto sm:w-[22rem] rounded-full shadow-lg lg:w-auto lg:max-w-none bg-opacity-[0.11] backdrop-blur-3xl drop-shadow-2xl bg-slate-200"
+            className="max-sm:w-[14rem] max-sm:mx-auto max-md:mx-auto sm:w-[22rem] rounded-full shadow-lg lg:w-[90%] lg:max-w-none bg-opacity-[0.11] backdrop-blur-3xl drop-shadow-2xl bg-slate-200"
             src={logo}
-            alt="compnay logo"
+            alt="company logo"
           />
         </div>
         <div className="lg:col-span-2 lg:col-start-1 lg:row-start-2 lg:mx-auto lg:grid lg:w-full lg:max-w-7xl lg:grid-cols-2 lg:gap-x-8 lg:px-8">
