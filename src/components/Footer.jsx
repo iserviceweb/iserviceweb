@@ -3,25 +3,25 @@ import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 
 function Footer() {
-   const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const dynamicDate = new Date().getFullYear();
 
-   useEffect(() => {
-     const checkWindowSize = () => {
-       setIsMobile(window.innerWidth <= 640); // Adjust the breakpoint as needed
-     };
+  useEffect(() => {
+    const checkWindowSize = () => {
+      setIsMobile(window.innerWidth <= 640); // Adjust the breakpoint as needed
+    };
 
-     // Initial check
-     checkWindowSize();
+    // Initial check
+    checkWindowSize();
 
-     // Listen for window resize
-     window.addEventListener("resize", checkWindowSize);
+    // Listen for window resize
+    window.addEventListener("resize", checkWindowSize);
 
-     // Cleanup the event listener on component unmount
-     return () => {
-       window.removeEventListener("resize", checkWindowSize);
-     };
-   }, []);
+    // Cleanup the event listener on component unmount
+    return () => {
+      window.removeEventListener("resize", checkWindowSize);
+    };
+  }, []);
 
   return (
     <footer className="bg-[#FBFCFD] dark:bg-gray-900">
