@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 // stripe
-import { useElements, useStripe } from "@stripe/react-stripe-js";
+// import { useElements, useStripe } from "@stripe/react-stripe-js";
 
 import { db } from "../FirebaseConfig";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
@@ -47,8 +47,8 @@ function Connect() {
     email: "",
     message: "",
   });
-  const stripe = useStripe();
-  const elements = useElements();
+  // const stripe = useStripe();
+  // const elements = useElements();
   const navigation = useNavigate();
   const phoneNumberWithCountry = `${country}-${phone}`;
 
@@ -82,7 +82,7 @@ function Connect() {
     console.log("Form submitted!");
     e.preventDefault();
     setIsLoading(true);
-    await createSubscription();
+    // await createSubscription();
     const timestamp = serverTimestamp();
     let inputErrors = {
       name: "",
@@ -626,12 +626,14 @@ function Connect() {
                 </div>
                 {/* Step 3: Checkbox for privacy policy */}
                 <div className="col-span-6 mt-6">
+                  
                   <label className="flex items-center ">
                     <input
                       type="checkbox"
                       id="privacyPolicyCheckbox"
                       name="privacyPolicyCheckbox"
                       autoComplete="off"
+                    onClick={console.log("click")}
                       checked={privacyPolicyChecked}
                       onChange={() =>
                         setPrivacyPolicyChecked(!privacyPolicyChecked)
