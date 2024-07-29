@@ -393,7 +393,7 @@ function TermsAndServices() {
                   If you encounter a dispute or have concerns about our
                   services, we encourage you to contact our customer support
                   team first. You can reach our dedicated support team by
-                  contatcing contact@iserviceweb.io.
+                  emailing contact@iserviceweb.io.
                 </p>
               </dd>
             </div>

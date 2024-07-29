@@ -11,8 +11,10 @@ function Intro() {
        "Let us improve your website.",
        "Website issues? look no further.",
        "Your Trusted Web Services Partner.",
-       "Need a website, we got you covered."
-  
+       "Need a website, we got you covered.",
+       "Optimize Your Website's Performance.",
+       "Your Website, Our Priority.",
+       "Maintain Your Website with Ease.",
      ];
 
  
