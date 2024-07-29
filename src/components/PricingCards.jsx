@@ -187,7 +187,7 @@ export const PRICING_DATA = [
       "20 revisions/ month",
       "Advanced SEO optimization",
       {
-        text: "Integrate advanced unctionalities ",
+        text: "Integrate advanced functionalities ",
         info: "Already have a website? Choosing this plan will provide benefits for maintaining and updating your existing site. If you need a new website, these benefits will be applied as followed.",
       },
     ],
