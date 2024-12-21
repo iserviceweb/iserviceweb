@@ -154,7 +154,7 @@ function Connect() {
       inputErrors.phone ||
       inputErrors.company ||
       inputErrors.privacyPolicyChecked ||
-      // inputErrors.budget ||
+      inputErrors.budget ||
       inputErrors.timeline ||
       inputErrors.preferredContact ||
       inputErrors.examples ||
@@ -243,50 +243,6 @@ function Connect() {
     setErrors({ name: "", last: "", email: "", message: "" });
   }
 
-  // const createSubscription = async () => {
-  //   try {
-  //     // create a payment method
-  //     const paymentMethod = await stripe?.createPaymentMethod({
-  //       type: "card",
-  //       card: elements?.getElement(CardElement),
-  //       billing_details: {
-  //         name,
-  //         email,
-  //       },
-  //     });
-
-  //     // call the backend to create subscription
-  //     const response = await fetch(
-  //       "http://localhost:3001/api/payment/create-subscription",
-  //       {
-  //         method: "POST",
-  //         headers: {
-  //           "Content-Type": "application/json",
-  //         },
-  //         body: JSON.stringify({
-  //           paymentMethod: paymentMethod?.paymentMethod?.id,
-  //           name,
-  //           email,
-  //           priceId: "price_1OddMeJIuFCCTBU951KB0vmc",
-  //         }),
-  //       }
-  //     ).then((res) => {
-  //       res.json();
-  //     });
-
-  //     const confirmPayment = await stripe?.confirmCardPayment(
-  //       response.clientSecret
-  //     );
-  //     console.log("Create subscription");
-  //     if (confirmPayment?.error) {
-  //       alert(confirmPayment.error.message);
-  //     } else {
-  //       alert("code run successuly");
-  //     }
-  //   } catch (error) {
-  //     console.log(error);
-  //   }
-  // };
 
   async function sendConfirmationEmail(
     name,
@@ -303,7 +259,7 @@ function Connect() {
   ) {
     try {
       await emailjs.send(
-        "service_dqb8hgp", // Replace with your EmailJS service ID
+        "service_lw3viye", // Replace with your EmailJS service ID from Gmail 
         "template_9gwbth9", // Replace with your EmailJS template ID
         {
           to_email: email, // The email address of the user
@@ -541,6 +497,35 @@ function Connect() {
                       )}
                     </div>
 
+                    {/* Budget Range */}
+
+                    <div className="col-span-6 sm:col-span-3">
+                      <div>
+                        <label
+                          htmlFor="budget"
+                          className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-3"
+                        >
+                          Budget Range{" "}
+                          <span className="required-field text-red-500">*</span>
+                        </label>
+                        <input
+                          value={budget}
+                          onChange={(e) => setBudget(e.target.value)}
+                          type="text"
+                          name="budget"
+                          id="budget"
+                          autoComplete="off"
+                          placeholder="Enter budget range (e.g. $500 - $3000)"
+                          className="truncate mt-2 block w-full rounded-md border-1 border border-gray-300 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
+                        />
+                        {errors.budget && (
+                          <span className="text-sm  error-color tracking-wider font-normal">
+                            {errors.budget}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
                     {/* Project Timeline & Prefered contact start*/}
 
                     <div className="col-span-6 sm:col-span-3 grid grid-cols-2 gap-3">
@@ -626,14 +611,13 @@ function Connect() {
                 </div>
                 {/* Step 3: Checkbox for privacy policy */}
                 <div className="col-span-6 mt-6">
-                  
                   <label className="flex items-center ">
                     <input
                       type="checkbox"
                       id="privacyPolicyCheckbox"
                       name="privacyPolicyCheckbox"
                       autoComplete="off"
-                    onClick={console.log("click")}
+                      onClick={console.log("click")}
                       checked={privacyPolicyChecked}
                       onChange={() =>
                         setPrivacyPolicyChecked(!privacyPolicyChecked)
