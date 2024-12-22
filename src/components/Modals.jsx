@@ -1,5 +1,5 @@
 import { Fragment, useRef, useState } from "react";
-import { Dialog, Transition } from "@headlessui/react";
+import { Dialog, DialogPanel,DialogTitle, Transition } from "@headlessui/react";
 import { CheckCircleIcon } from "@heroicons/react/24/outline";
 
 export default function Example() {
@@ -56,7 +56,10 @@ export default function Example() {
                       </DialogTitle>
                       <div className="mt-2">
                         <p className="text-sm text-gray-500 montserrat-font">
-                          Thank you for submitting your inquary at iServiceWeb, we are looking forward to starting your next website journey. One of our trusted team memebers will contact you within 24-72 hours to begin your website journey.
+                          Thank you for submitting your inquiry at iServiceWeb,
+                          we are looking forward to starting your next website
+                          journey. One of our trusted team memebers will contact
+                          you within 24-72 hours to begin your website journey.
                         </p>
                       </div>
                     </div>
