@@ -8,7 +8,7 @@ export default function Example() {
   const cancelButtonRef = useRef(null);
 
   return (
-    <Transition.Root show={open} as={Fragment}>
+    <Transition show={open} as={Fragment}>
       <Dialog
         as="div"
         className="relative z-10"
@@ -38,7 +38,7 @@ export default function Example() {
               leaveFrom="opacity-100 translate-y-0 sm:scale-100"
               leaveTo="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
             >
-              <Dialog.Panel className="relative transform overflow-hidden rounded-lg bg-[#FBFCFD] text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg ">
+              <DialogPanel className="relative transform overflow-hidden rounded-lg bg-[#FBFCFD] text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg ">
                 <div className="bg-[#FBFCFD] px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
                   <div className="sm:flex sm:items-start">
                     <div className="mx-auto flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-emerald-300 sm:mx-0 sm:h-10 sm:w-10">
@@ -48,16 +48,15 @@ export default function Example() {
                       />
                     </div>
                     <div className="mt-3 text-center sm:ml-4 sm:mt-0 sm:text-left">
-                      <Dialog.Title
+                      <DialogTitle
                         as="h3"
                         className="text-base font-semibold leading-6 text-gray-900"
                       >
                         Success!
-                      </Dialog.Title>
+                      </DialogTitle>
                       <div className="mt-2">
                         <p className="text-sm text-gray-500 montserrat-font">
-                          Congradulations your form has been submitted
-                          successfully.
+                          Thank you for submitting your inquary at iServiceWeb, we are looking forward to starting your next website journey. One of our trusted team memebers will contact you within 24-72 hours to begin your website journey.
                         </p>
                       </div>
                     </div>
@@ -72,11 +71,11 @@ export default function Example() {
                     close
                   </button>
                 </div>
-              </Dialog.Panel>
+              </DialogPanel>
             </Transition.Child>
           </div>
         </div>
       </Dialog>
-    </Transition.Root>
+    </Transition>
   );
 }

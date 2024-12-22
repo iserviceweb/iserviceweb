@@ -8,11 +8,11 @@ import React, { useState } from "react";
       answer:
         "Our versatile form serves multiple purposes, providing a seamless experience for different requests. Simply choose your options through our service options drop-down and fill out the necessary information. One of our team members will get back to you as soon as possible.",
     },
-    {
-      question: "How to choose our plan",
-      answer:
-        "Fill out the form to initiate your project plan. Choose from our affordable subscription-based plans, including Starter, Standard, and Premium. After the initial signup fee, we charge a reasonable monthly maintenance fee.",
-    },
+    // {
+    //   question: "How to choose our plan",
+    //   answer:
+    //     "Fill out the form to initiate your project plan. Choose from our affordable subscription-based plans, including Starter, Standard, and Premium. After the initial signup fee, we charge a reasonable monthly maintenance fee.",
+    // },
     {
       question: "How to ask a General Question",
       answer:

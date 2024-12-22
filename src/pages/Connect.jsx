@@ -15,9 +15,9 @@ import FAQConnect from "../components/FAQConnect";
 
 const SERVICE_OPTIONS = [
   "Free Consultation",
-  "Starter($20/Mo or $240/yr)",
-   "Standard ($40/Mo or $480/yr)",
- "Premium ($60/Mo or $720/yr)",
+//   "Starter($20/Mo or $240/yr)",
+//    "Standard ($40/Mo or $480/yr)",
+//  "Premium ($60/Mo or $720/yr)",
   // "Subscribe Now",
   "General Question?",
 ];

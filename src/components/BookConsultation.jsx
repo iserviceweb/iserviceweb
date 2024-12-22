@@ -45,7 +45,9 @@ const BookConsultation = () => {
       <div className="lg:flex lg:items-center lg:justify-between ">
         <div className="min-w-0 flex-1 ">
           <h2 className="text-2xl font-bold leading-7 text-gray-900 sm:truncate sm:text-3xl sm:tracking-tight text-center">
-            {isSmallScreen ?   "Let's get connected" : "Great! Let's connect you with a pro." }
+            {isSmallScreen
+              ? "Let's get connected"
+              : "Great! Let's connect you with a pro."}
           </h2>
           <div className="mt-1 flex flex-col sm:mt-0 sm:flex-row sm:flex-wrap sm:space-x-6 items-center justify-center">
             <div className="mt-2 flex items-center text-sm text-gray-500">
@@ -86,7 +88,7 @@ const BookConsultation = () => {
           title="Calendly Booking"
           width="100%"
           height="800"
-          src="https://calendly.com/bookings-iserviceweb/30min?month=2023-12"
+          src="https://calendly.com/bookings-iserviceweb/book"
         ></iframe>
       </div>
     </>
