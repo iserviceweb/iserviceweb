@@ -17,7 +17,7 @@ const CookieConsentBanner = () => {
 
     // Accessing cookies
     const cookies = getCookies();
-    console.log("Cookies:", cookies);
+    // console.log("Cookies:", cookies);
 
       if (cookies.userAcceptedCookies) {
         setBannerVisible(false);

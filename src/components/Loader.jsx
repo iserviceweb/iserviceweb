@@ -4,12 +4,12 @@ import { Rings } from "react-loader-spinner";
 
 function Loader({ message }) {
   return (
-    <div className="flex flex-col justify-center items-center font-normal tracking-wider p-2">
+    <div className="flex flex-col justify-center items-center font-normal tracking-wider p-2 text-white">
       {message && <p>{message}</p>}
       
       <Rings
-        height="50"
-        width="50"
+        height="100"
+        width="100"
         radius="9"
         color="#7df50d"
         wrapperStyle={{ padding: ".2em" }}

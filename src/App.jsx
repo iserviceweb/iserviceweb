@@ -15,16 +15,11 @@ const Footer = lazy(() => import("./components/Footer"));
 // const Subscribe = lazy(() => import("./pages/Subscribe"));
 const CookieConsentBanner = lazy(() => import("./components/CookieConsent"));
 
-const stripePromise = loadStripe(
-  "pk_test_51OPoXWJIuFCCTBU9VQf2BF9HTo5JDFvWKqMKNE39j1C9y2z9qJJrmiZerGczPVczSAritphjUhL0rtjcHaMuf2Rn00ntnHt49a"
-);
-
 function App() {
   return (
     <>
       <NavBar />
       <Suspense fallback={<div>Loading...</div>}>
-        <Elements stripe={stripePromise}>
           <Routes>
             <Route exact path="/" element={<Home />} />
             <Route path="/services" element={<Services />} />
@@ -36,7 +31,6 @@ function App() {
             <Route path="/pricing" element={<FeaturePricing />} />
             {/* <Route path="/subscribe" element={<Subscribe />} /> */}
           </Routes>
-        </Elements>
       </Suspense>
       <CookieConsentBanner />
       <Footer />
