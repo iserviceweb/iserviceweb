@@ -1,37 +1,62 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 
-
-
-
 const SERVICE_OPTIONS = [
   "Free Consultation",
-//   "Starter($20/Mo or $240/yr)",
-//    "Standard ($40/Mo or $480/yr)",
-//  "Premium ($60/Mo or $720/yr)",
+  // "Starter($20/Mo or $240/yr)",
+  // "Standard ($40/Mo or $480/yr)",
+  // "Premium ($60/Mo or $720/yr)",
   // "Subscribe Now",
   "General Question?",
 ];
 
-function ConnectForm({ errors,handleSaveDraft,name,setName,last,setLastName,email, setEmail,message,setMessage,company,setCompany,country,setCountry,phone,setPhone,budget,setBudget,timeline,setTimeline,examples,setExamples,preferredContact,setPreferedContact, selectedService, setSelectedService,privacyPolicyChecked,setPrivacyPolicyChecked }) {
+function ConnectForm({
+  errors,
+  handleSaveDraft,
+  name,
+  setName,
+  last,
+  setLastName,
+  email,
+  setEmail,
+  message,
+  setMessage,
+  company,
+  setCompany,
+  country,
+  setCountry,
+  phone,
+  setPhone,
+  budget,
+  setBudget,
+  timeline,
+  setTimeline,
+  examples,
+  setExamples,
+  preferredContact,
+  setPreferedContact,
+  selectedService,
+  setSelectedService,
+  privacyPolicyChecked,
+  setPrivacyPolicyChecked,
+}) {
   const [isSmallScreen, setIsSmallScreen] = useState(window.innerWidth < 640);
   // const [selectedService, setSelectedService] = useState("");
 
+  useEffect(() => {
+    const handleResize = () => {
+      setIsSmallScreen(window.innerWidth < 640);
+    };
 
-   useEffect(() => {
-      const handleResize = () => {
-        setIsSmallScreen(window.innerWidth < 640);
-      };
-  
-      // Add event listener for window resize
-      window.addEventListener("resize", handleResize);
-  
-      // Clean up the event listener when the component unmounts
-      return () => {
-        window.removeEventListener("resize", handleResize);
-      };
-    }, []);
- 
+    // Add event listener for window resize
+    window.addEventListener("resize", handleResize);
+
+    // Clean up the event listener when the component unmounts
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
+
   return (
     <form onSubmit={handleSaveDraft} className="isolate px-6 lg:px-8">
       <div className="overflow-hidden mx-auto mt-16 max-w-5xl max-sm:px-2">
@@ -63,7 +88,7 @@ function ConnectForm({ errors,handleSaveDraft,name,setName,last,setLastName,emai
                   ))}
                 </select>
                 {errors.selectedService && (
-                  <span className="text-sm  error-color tracking-wider font-normal">
+                  <span className="text-xs  error-color tracking-wider font-normal">
                     {errors.selectedService}
                   </span>
                 )}
@@ -91,7 +116,7 @@ function ConnectForm({ errors,handleSaveDraft,name,setName,last,setLastName,emai
                     className="truncate mt-2 block w-full rounded-md border border-gray-300 border-1 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
                   />
                   {errors.name && (
-                    <span className="text-sm  error-color font-normal tracking-wider">
+                    <span className="text-xs  error-color font-normal tracking-wider">
                       {errors.name}
                     </span>
                   )}
@@ -115,7 +140,7 @@ function ConnectForm({ errors,handleSaveDraft,name,setName,last,setLastName,emai
                     className="truncate mt-2 block w-full rounded-md border-1 border border-gray-300 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
                   />
                   {errors.last && (
-                    <span className="text-sm  error-color font-normal tracking-wider">
+                    <span className="text-xs  error-color font-normal tracking-wider">
                       {errors.last}
                     </span>
                   )}
@@ -144,7 +169,7 @@ function ConnectForm({ errors,handleSaveDraft,name,setName,last,setLastName,emai
                   className="truncate mt-2 block w-full rounded-md border-1 border border-gray-300 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
                 />
                 {errors.email && (
-                  <span className=" text-sm  error-color tracking-wider font-normal">
+                  <span className="text-xs  error-color tracking-wider font-normal">
                     {errors.email}
                   </span>
                 )}
@@ -155,7 +180,8 @@ function ConnectForm({ errors,handleSaveDraft,name,setName,last,setLastName,emai
                   htmlFor="phone-number"
                   className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-3"
                 >
-                  Phone Number
+                  Phone Number{" "}
+                  <span className="required-field text-red-500">*</span>
                 </label>
                 <div className="relative mt-2.5">
                   <div className="absolute inset-y-0 flex items-center">
@@ -235,7 +261,7 @@ function ConnectForm({ errors,handleSaveDraft,name,setName,last,setLastName,emai
                   className="truncate mt-2 block w-full rounded-md border-1 border border-gray-300 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
                 />
                 {errors.examples && (
-                  <span className="text-sm  error-color tracking-wider font-normal ">
+                  <span className="text-xs  error-color tracking-wider font-normal ">
                     {errors.examples}
                   </span>
                 )}
@@ -263,7 +289,7 @@ function ConnectForm({ errors,handleSaveDraft,name,setName,last,setLastName,emai
                     className="truncate mt-2 block w-full rounded-md border-1 border border-gray-300 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
                   />
                   {errors.budget && (
-                    <span className="text-sm  error-color tracking-wider font-normal">
+                    <span className="text-xs  error-color tracking-wider font-normal">
                       {errors.budget}
                     </span>
                   )}
@@ -279,7 +305,7 @@ function ConnectForm({ errors,handleSaveDraft,name,setName,last,setLastName,emai
                     className="truncate block text-sm max-sm:text-xs font-normal leading-6 text-gray-900 mt-3"
                   >
                     {isSmallScreen ? "Timeline" : "Project Timeline"}{" "}
-                    <span className="required-field text-red-500">*</span>
+                    {/* <span className="required-field text-red-500">*</span> */}
                   </label>
                   <input
                     value={timeline}
@@ -292,7 +318,7 @@ function ConnectForm({ errors,handleSaveDraft,name,setName,last,setLastName,emai
                     className="truncate mt-2 block w-full rounded-md border-1 border border-gray-300 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
                   />
                   {errors.timeline && (
-                    <span className="text-sm  error-color tracking-wider font-normal">
+                    <span className="text-xs  error-color tracking-wider font-normal">
                       {errors.timeline}
                     </span>
                   )}
@@ -315,7 +341,7 @@ function ConnectForm({ errors,handleSaveDraft,name,setName,last,setLastName,emai
                     className="truncate mt-2 block w-full rounded-md border-1 border border-gray-300 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
                   />
                   {errors.preferredContact && (
-                    <span className="text-sm  error-color tracking-wider font-normal">
+                    <span className="text-xs  error-color tracking-wider font-normal">
                       {errors.preferredContact}
                     </span>
                   )}
@@ -348,7 +374,7 @@ function ConnectForm({ errors,handleSaveDraft,name,setName,last,setLastName,emai
                 />
               </div>
               {errors.message && (
-                <span className="text-sm  error-color font-normal tracking-wider">
+                <span className="text-xs  error-color font-normal tracking-wider">
                   {errors.message}
                 </span>
               )}
@@ -375,6 +401,11 @@ function ConnectForm({ errors,handleSaveDraft,name,setName,last,setLastName,emai
               </span>
             </label>
           </div>
+          {errors.privacyPolicyChecked && (
+            <span className="text-xs error-color font-normal tracking-wider">
+              {errors.privacyPolicyChecked}
+            </span>
+          )}
           {/* <CardElement /> */}
           <div className="mt-10">
             <button

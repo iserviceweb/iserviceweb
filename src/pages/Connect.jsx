@@ -69,25 +69,14 @@ function Connect() {
   }, [selectedService]);
 
   const handleSaveDraft = () => {
-    setIsEditing(false);
+    if (!collectErrors()) setIsEditing(false);
   };
 
-  async function handleSubmit(e) {
-    setIsEditing(true);
-    console.log("Form submitted!");
-    e.preventDefault();
-    setIsLoading(true);
-    const timestamp = serverTimestamp();
-    let inputErrors = {
-      name: "",
-      last: "",
-      email: "",
-      message: "",
-    };
-
+  function collectErrors() {
+    const inputErrors = {};
     // Check for input errors
     if (name === "") {
-      inputErrors.name = "Please enter your first name.";
+      inputErrors.name = "enter name.";
     }
     // if (last === "") {
     //   inputErrors.last = "Please enter your last name.";
@@ -96,19 +85,19 @@ function Connect() {
     //   inputErrors.phone = "enter a phone number.";
     // }
     if (email === "") {
-      inputErrors.email = "Please enter your email.";
+      inputErrors.email = "enter your email.";
     } else if (!/\S+@\S+\.\S+/.test(email)) {
       inputErrors.email = "Please enter a valid email address.";
     }
     if (budget === "") {
-      inputErrors.budget = "Please add a budget range.";
+      inputErrors.budget = "add a budget range.";
     }
     // if (company === "") {
     //   inputErrors.company = "Please add Company name.";
     // }
-    if (timeline === "") {
-      inputErrors.timeline = "Please add a project timeline.";
-    }
+    // if (timeline === "") {
+    //   inputErrors.timeline = "Please add a project timeline.";
+    // }
     // if (preferredContact === "") {
     //   inputErrors.preferredContact = "Please add a preferred form of contact.";
     // }
@@ -116,15 +105,14 @@ function Connect() {
     //   inputErrors.examples = "Please add any website examples.";
     // }
     if (selectedService === "") {
-      inputErrors.selectedService = "Please select a service.";
+      inputErrors.selectedService = "select a service.";
     }
-    // if (message === "") {
-    //   inputErrors.message = "Please enter a your service details.";
-    // }
+    if (message === "") {
+      inputErrors.message = "enter details.";
+    }
     if (privacyPolicyChecked === false && !privacyPolicyChecked) {
       inputErrors.privacyPolicyChecked =
         "Please agree to our privacy policy before submitting.";
-      alert("Please agree to our privacy policy before submitting.");
     }
     console.log(
       inputErrors.name,
@@ -138,8 +126,115 @@ function Connect() {
       inputErrors.preferredContact,
       inputErrors.examples,
       inputErrors.selectedService,
-      inputErrors["service-details"]
+      inputErrors.message
     );
+    setErrors(inputErrors);
+    if (
+      inputErrors.name ||
+      // inputErrors.last ||
+      inputErrors.email ||
+      inputErrors.phone ||
+      // inputErrors.company ||
+      inputErrors.privacyPolicyChecked ||
+      inputErrors.budget ||
+      // inputErrors.timeline ||
+      // inputErrors.preferredContact ||
+      // inputErrors.examples ||
+      inputErrors.selectedService ||
+      inputErrors.message
+    ) {
+      console.log("Error??");
+      setErrors(inputErrors);
+      setIsLoading(false); // set loading to false
+      setTimeout(() => {
+        setErrors({
+          name: "",
+          last: "",
+          email: "",
+          phone: "",
+          budget: "",
+          company: "",
+          timeline: "",
+          privacyPolicyChecked: false,
+          preferredContact: "",
+          examples: "",
+          selectedService: "",
+          message: "",
+        });
+      }, 10000); // clear errors after 10 seconds
+      return true;
+    }
+    return false;
+  }
+
+  async function handleSubmit(e) {
+    setIsEditing(true);
+    console.log("Form submitted!");
+    e.preventDefault();
+    setIsLoading(true);
+    const timestamp = serverTimestamp();
+    const inputErrors = {
+      name: "",
+      last: "",
+      email: "",
+      message: "",
+    };
+
+    // Check for input errors
+    if (name === "") {
+      inputErrors.name = "enter name.";
+    }
+    // if (last === "") {
+    //   inputErrors.last = "Please enter your last name.";
+    // }
+    if (phone === "") {
+      inputErrors.phone = "phone number.";
+    }
+    if (email === "") {
+      inputErrors.email = "enter email.";
+    } else if (!/\S+@\S+\.\S+/.test(email)) {
+      inputErrors.email = "enter a valid email address.";
+    }
+    if (budget === "") {
+      inputErrors.budget = "add a budget range.";
+    }
+    // if (company === "") {
+    //   inputErrors.company = "Please add Company name.";
+    // }
+    // if (timeline === "") {
+    //   inputErrors.timeline = "Please add a project timeline.";
+    // }
+    // if (preferredContact === "") {
+    //   inputErrors.preferredContact = "Please add a preferred form of contact.";
+    // }
+    // if (examples === "") {
+    //   inputErrors.examples = "Please add any website examples.";
+    // }
+    if (selectedService === "") {
+      inputErrors.selectedService = "select a service.";
+    }
+    if (message === "") {
+      inputErrors.message = "enter details.";
+    }
+    if (privacyPolicyChecked === false && !privacyPolicyChecked) {
+      inputErrors.privacyPolicyChecked =
+        "Please agree to our privacy policy before submitting.";
+      alert("Please agree to our privacy policy before submitting.");
+    }
+    // console.log(
+    //   inputErrors.name,
+    //   inputErrors.last,
+    //   inputErrors.email,
+    //   inputErrors.phone,
+    //   inputErrors.company,
+    //   inputErrors.privacyPolicyChecked,
+    //   inputErrors.budget,
+    //   inputErrors.timeline,
+    //   inputErrors.preferredContact,
+    //   inputErrors.examples,
+    //   inputErrors.selectedService,
+    //   inputErrors["service-details"]
+    // );
     // Displays input errors
     if (
       inputErrors.name ||
@@ -153,7 +248,7 @@ function Connect() {
       inputErrors.preferredContact ||
       inputErrors.examples ||
       inputErrors.selectedService ||
-      inputErrors["service-details"]
+      inputErrors.message
     ) {
       console.log("Error??");
       setErrors(inputErrors);
@@ -252,7 +347,7 @@ function Connect() {
   ) {
     try {
       await emailjs.send(
-        "service_lw3viye", // Replace with your EmailJS service ID from Gmail
+        "service_fjrtjo6", // Replace with your EmailJS service ID from Gmail
         "template_9gwbth9", // Replace with your EmailJS template ID
         {
           to_email: email, // The email address of the user
@@ -316,14 +411,24 @@ function Connect() {
             />
 
             {!isEditing && (
-              <div className="flex items-center justify-center fixed inset-0 z-50 bg-black bg-opacity-50 p-4 ">
-                <div className="relative w-full max-w-3xl max-h-[70vh] mx-auto bg-gray-200 rounded-lg shadow-lg p-3 lg:p-10 overflow-y-auto mt-16">
+              <div
+                className="flex items-center justify-center fixed inset-0 z-50 bg-black bg-opacity-50 p-4 cursor-pointer"
+                onClick={() => {
+                  setIsEditing(true);
+                }}
+              >
+                <div
+                  className="relative w-full max-w-3xl max-h-[70vh] mx-auto bg-gray-200 rounded-lg shadow-lg p-3 lg:p-10 overflow-y-auto mt-16"
+                  onClick={(e) => e.stopPropagation()}
+                >
                   <div className="bg-gray-200">
                     <div className="flex items-center justify-center">
-                      {isSmallScreen ? "Review Your Form" : "Please Review Your Form Details Before Submitting"}
+                      {isSmallScreen
+                        ? "Review Your Form"
+                        : "Please Review Your Form Details Before Submitting"}
                     </div>
                     <div
-                      className="absolute top-6 right-3 lg:top-10 lg:right-10 cursor-pointer"
+                      className="absolute top-6 right-3 lg:top-10 lg:right-10"
                       onClick={() => {
                         setIsEditing(true);
                       }}

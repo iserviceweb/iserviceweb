@@ -4,7 +4,6 @@ import { Link } from 'react-router-dom'
 
 function ConnectFormDraft({handleSubmit, initialDetails}) {
   return (
-     
     <form onSubmit={handleSubmit} className="isolate lg:px-8">
       <div className="overflow-hidden mx-auto mt-5 max-w-5xl max-sm:px-2">
         <div className=" sm:p-6">
@@ -26,7 +25,9 @@ function ConnectFormDraft({handleSubmit, initialDetails}) {
                   autoComplete="off"
                   className="truncate mt-2 block w-full rounded-md border border-gray-300 border-1 pr-3.5 pl-3 py-2 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 montserrat-font bg-transparent bg-none max-sm:text-xs text-gray-900  montserrat-font "
                 >
-                <option value="selected-service">{initialDetails.selectedService}</option>
+                  <option value="selected-service">
+                    {initialDetails.selectedService}
+                  </option>
                 </select>
               </div>
 
@@ -104,7 +105,8 @@ function ConnectFormDraft({handleSubmit, initialDetails}) {
                   htmlFor="phone-number"
                   className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-3"
                 >
-                  Phone Number
+                  Phone Number {""}
+                  <span className="required-field text-red-500">*</span>
                 </label>
                 <div className="relative mt-2.5">
                   <div className="absolute inset-y-0 flex items-center">
@@ -212,8 +214,8 @@ function ConnectFormDraft({handleSubmit, initialDetails}) {
                     htmlFor="project-timeline"
                     className="truncate block text-sm max-sm:text-xs font-normal leading-6 text-gray-900 mt-3"
                   >
-                    Timeline {" "}
-                    <span className="required-field text-red-500">*</span>
+                    Timeline{" "}
+                    {/* <span className="required-field text-red-500">*</span> */}
                   </label>
                   <input
                     value={initialDetails.timeline}
