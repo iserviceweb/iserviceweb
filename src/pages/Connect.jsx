@@ -13,7 +13,7 @@ import ConnectFormDraft from "./contact/ConnectFormDraft";
 import { HiPencil } from "react-icons/hi2";
 
 function Connect() {
-  const [isEditing, setIsEditing] = useState(false);
+  const [isEditing, setIsEditing] = useState(true);
 
   const [showBookingComponent, setShowBookingComponent] = useState(false);
   const database = collection(db, "formSubmit");
