@@ -13,7 +13,7 @@ import ConnectFormDraft from "./contact/ConnectFormDraft";
 import { HiPencil } from "react-icons/hi2";
 
 function Connect() {
-  const [isEditing, setIsEditing] = useState(true);
+  const [isEditing, setIsEditing] = useState(false);
 
   const [showBookingComponent, setShowBookingComponent] = useState(false);
   const database = collection(db, "formSubmit");
@@ -316,8 +316,8 @@ function Connect() {
             />
 
             {!isEditing && (
-              <div className="flex items-center justify-center fixed inset-0 z-50 bg-black bg-opacity-50 p-4">
-                <div className="relative w-full max-w-3xl max-h-[40em] mx-auto bg-gray-200 rounded-lg shadow-lg p-3 lg:p-10 overflow-y-auto">
+              <div className="flex items-center justify-center fixed inset-0 z-50 bg-black bg-opacity-50 p-4 ">
+                <div className="relative w-full max-w-3xl max-h-[70vh] mx-auto bg-gray-200 rounded-lg shadow-lg p-3 lg:p-10 overflow-y-auto mt-16">
                   <div className="bg-gray-200">
                     <div className="flex items-center justify-center">
                       {isSmallScreen ? "Review Your Form" : "Please Review Your Form Details Before Submitting"}
