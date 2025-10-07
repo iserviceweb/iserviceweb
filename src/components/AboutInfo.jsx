@@ -51,10 +51,13 @@ function AboutInfo() {
               </h1>
 
               <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
-                At iServiceWeb, we're driven by a passion for innovation and a
-                commitment to excellence in the digital realm. Our mission is to
-                empower individuals and businesses to succeed in the
-                ever-evolving online landscape.
+                At iServiceWeb, we're a growing startup driven by a passion for
+                innovation and a commitment to excellence in the digital realm.
+                Our mission is to empower individuals and businesses to succeed
+                in the ever-evolving online landscape. We collaborate with a
+                network of talented freelance and contract developers who bring
+                diverse expertise to every project, allowing us to stay agile
+                and deliver high-quality, tailored solutions.
               </p>
               <div className="max-w-xl text-base leading-7 text-gray-700 lg:max-w-lg">
                 <h2 className="mt-16 text-2xl font-bold tracking-tight text-gray-900">

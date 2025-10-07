@@ -338,7 +338,13 @@ function TermsAndServices() {
                 <p>
                   We believe in open communication and working collaboratively
                   to address concerns. To initiate informal negotiations, please
-                  contact our customer support team at contact@iserviceweb.io.
+                  contact our customer support team at{" "}
+                  <a
+                    className="text-[#0089f9] hover:underline  decoration-sky-500"
+                    href="mailto:contact@iserviceweb.io"
+                  >
+                    contact@iserviceweb.io
+                  </a>
                   When contacting us, be prepared to describe your dispute in
                   detail to help us understand the issue better.
                 </p>
@@ -393,7 +399,13 @@ function TermsAndServices() {
                   If you encounter a dispute or have concerns about our
                   services, we encourage you to contact our customer support
                   team first. You can reach our dedicated support team by
-                  emailing contact@iserviceweb.io.
+                  emailing{" "}
+                  <a
+                    className="text-[#0089f9] hover:underline  decoration-sky-500"
+                    href="mailto:contact@iserviceweb.io"
+                  >
+                    contact@iserviceweb.io
+                  </a>
                 </p>
               </dd>
             </div>
