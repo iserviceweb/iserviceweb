@@ -43,7 +43,7 @@ function Footer() {
               <ul className="text-gray-500 dark:text-gray-400 font-medium">
                 <li className="mb-4">
                   <Link to="/about" className="hover:underline">
-                    About Us
+                    About
                   </Link>
                 </li>
 
