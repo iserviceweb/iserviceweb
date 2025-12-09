@@ -157,7 +157,7 @@ function AboutInfo() {
               <h2 className="mt-16 text-2xl font-bold tracking-tight text-gray-900">
                 Our Commitment
               </h2> */}
-              <p className="mt-6 montserrat-font">
+              <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
                 At iServiceWeb, we’re dedicated to delivering unmatched service,
                 fostering collaboration, and producing results that truly
                 matter. Your success is our success, and we’re proud to be part
