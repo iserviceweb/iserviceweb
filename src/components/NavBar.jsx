@@ -16,7 +16,7 @@ function NavBar() {
 
   const NAV_LINKS = [
     { name: "Home", to: "/" },
-    { name: "About Us ", to: "/about" },
+    { name: "About", to: "/about" },
     { name: "Services", to: "/services" },
     // { name: "Request Service", to: "/connect" },
     // { name: "Consultation", to: "/connect" },
