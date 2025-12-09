@@ -51,31 +51,43 @@ function AboutInfo() {
               </h1>
 
               <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
-                At iServiceWeb, we're a growing startup driven by a passion for
-                innovation and a commitment to excellence in the digital realm.
-                Our mission is to empower individuals and businesses to succeed
-                in the ever-evolving online landscape. We collaborate with a
-                network of talented freelance and contract developers who bring
-                diverse expertise to every project, allowing us to stay agile
-                and deliver high-quality, tailored solutions.
+                At iServiceWeb, we help individuals and businesses succeed
+                online. Today, it’s easier than ever to launch a website using
+                platforms like Wix, Squarespace, Shopify, or WordPress—but few
+                consider the ongoing updates, maintenance, and improvements
+                required to stay effective. That’s where we come in.
               </p>
-              <div className="max-w-xl text-base leading-7 text-gray-700 lg:max-w-lg">
+              <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
+                We combine professional web development with practical digital
+                products, ready-made templates, and curated recommended tools to
+                save you time and keep your site running smoothly.
+              </p>
+              <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
+                Our team of freelance and contract developers brings diverse
+                expertise to every project, ensuring high-quality, tailored
+                solutions. We approach each project with entrepreneurial
+                ownership, blending creativity and technical skill to help
+                clients thrive online.
+              </p>
+              {/* <div className="max-w-xl text-base leading-7 text-gray-700 lg:max-w-lg">
                 <h2 className="mt-16 text-2xl font-bold tracking-tight text-gray-900">
                   Company Philosophy
                 </h2>
                 <p className="mt-6 montserrat-font">
-                  At iServiceWeb, the 'I' in our name signifies much more than
-                  just a letter; it represents the core philosophy that drives
-                  our team. Each member of our company treats it as their own,
-                  instilling a sense of individual entrepreneurial spirit and
-                  ownership. We believe that this self-pride in our work is what
-                  makes 'iServiceWeb' unique. It's not just a name; it's a
-                  symbol of our unwavering commitment to our mission — assisting
-                  individuals and businesses in establishing a strong online
-                  presence. We're here to serve, empower, and help you thrive in
-                  the digital world.
+                  At iServiceWeb, the "I" in our name represents more than just
+                  a letter—it reflects the philosophy that drives our team. Each
+                  member approaches every project with entrepreneurial ownership
+                  and pride, ensuring that every solution we deliver is crafted
+                  with care and attention to detail. This commitment to quality
+                  and accountability is what makes iServiceWeb unique: we’re not
+                  just building websites—we’re helping clients thrive online.
                 </p>
-              </div>
+              </div> */}
+              <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
+                With years of experience and a profound understanding of the
+                digital ecosystem, we're dedicated to delivering exceptional
+                solutions that set you apart from the competition.
+              </p>
             </div>
           </div>
         </div>
@@ -89,11 +101,6 @@ function AboutInfo() {
         <div className="lg:col-span-2 lg:col-start-1 lg:row-start-2 lg:mx-auto lg:grid lg:w-full lg:max-w-7xl lg:grid-cols-2 lg:gap-x-8 lg:px-8">
           <div className="lg:pr-4">
             <div className="max-w-xl text-base leading-7 text-gray-700 lg:max-w-lg">
-              <p className="montserrat-font">
-                With years of experience and a profound understanding of the
-                digital ecosystem, we're dedicated to delivering exceptional
-                solutions that set you apart from the competition.
-              </p>
               <ul role="list" className="mt-8 space-y-8 text-gray-600">
                 <p className="text-sm font-semibold  text-[#8a1dff]">
                   Why iserviceWeb ?
@@ -107,9 +114,8 @@ function AboutInfo() {
                     <strong className="font-semibold text-gray-900 zen-dots-font">
                       Innovation:
                     </strong>{" "}
-                    We believe in staying ahead of the curve, utilizing the
-                    latest tools and technologies to create cutting-edge digital
-                    solutions.
+                    Cutting-edge digital solutions using the latest tools and
+                    technologies.
                   </span>
                 </li>
                 <li className="flex gap-x-3">
@@ -119,11 +125,9 @@ function AboutInfo() {
                   />
                   <span className="montserrat-font">
                     <strong className="font-semibold text-gray-900 zen-dots-font">
-                      Client-Centric Approach:
+                      Client-Focus:
                     </strong>{" "}
-                    Our clients are at the heart of everything we do. We're
-                    dedicated to understanding their unique needs and tailoring
-                    solutions accordingly.
+                    Tailored solutions to meet your unique needs.
                   </span>
                 </li>
                 <li className="flex gap-x-3">
@@ -135,29 +139,29 @@ function AboutInfo() {
                     <strong className="font-semibold text-gray-900 zen-dots-font">
                       Empowering Growth:
                     </strong>{" "}
-                    Whether you're an individual, a startup, or an established
-                    enterprise, we're here to fuel your digital growth journey.
+                    Solutions and resources designed to help you succeed and
+                    scale.
                   </span>
                 </li>
               </ul>
-              <h2 className="mt-16 text-2xl font-bold tracking-tight text-gray-900">
+              {/* <h2 className="mt-16 text-2xl font-bold tracking-tight text-gray-900">
                 Our Story
               </h2>
               <p className="mt-8  montserrat-font">
-                With a foundation built on creativity and technical expertise,
-                iServiceWeb was founded with a singular vision - to simplify the
-                digital experience for our clients. Over the years, we've honed
-                our skills and built a reputation for delivering top-notch
-                solutions.
+                Founded with a vision to simplify the digital experience,
+                iServiceWeb blends creativity with technical expertise. Over the
+                years, we’ve built a reputation for delivering top-notch,
+                reliable solutions that help clients stand out in the digital
+                world.
               </p>
               <h2 className="mt-16 text-2xl font-bold tracking-tight text-gray-900">
                 Our Commitment
-              </h2>
+              </h2> */}
               <p className="mt-6 montserrat-font">
-                At iServiceWeb, we're committed to providing unmatched service,
-                fostering collaboration, and delivering results that matter.
-                Your success is our success, and we're excited to be part of
-                your digital journey.
+                At iServiceWeb, we’re dedicated to delivering unmatched service,
+                fostering collaboration, and producing results that truly
+                matter. Your success is our success, and we’re proud to be part
+                of your digital journey.
               </p>
             </div>
           </div>
