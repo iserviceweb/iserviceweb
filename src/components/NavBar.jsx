@@ -95,7 +95,7 @@ function NavBar() {
             />
           </Link>
           <h1
-            className={`p-2 max-sm:text-lg text-2xl text-center font-normal text-[#030303] ${
+            className={`p-2 max-sm:text-lg text-2xl text-center text-[#030303] montserrat-font font-bold ${
               isServicesPage ? "text-white " : "none"
             }`}
           >

@@ -20,7 +20,7 @@ const FeaturePricing = () => {
       <div className=" pt-32 lg:pt-20 sm:pt-28 lg:px-44 relative isolate px-6 ">
         <div className="mx-auto max-w-4xl ">
           <h2 className="text-center lg:text-6xl md:text-5xl sm:text-[2rem] tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900 ">
-            Choose a plan that's right for you!
+            Choose a maintenance plan that’s right for you
           </h2>
         </div>
         <div className="mx-auto max-w-2xl py-10 max-sm:pb-0 sm:pt-10 lg:pt-20 text-base gap-2 flex items-center justify-center max-sm:text-sm ">
@@ -44,7 +44,8 @@ const FeaturePricing = () => {
         </div>
         <div className="text-center pb-10  max-sm:py-4 mx-auto relative z-20">
           <p className=" text-sm md:text-lg text-[#8a1dff] text-center">
-            Save <span className="italic underline text-emerald-700">$50</span> with an annual subscription
+            Save <span className="italic underline text-emerald-700">$50</span>{" "}
+            with an annual subscription
           </p>
         </div>
       </div>

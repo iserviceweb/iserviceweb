@@ -30,7 +30,7 @@ function Footer() {
           <div className="mb-6 md:mb-0">
             <a href="/" className="flex items-center">
               <img src={icon} className="h-8 w-8 mr-1" alt="iserviceweb Logo" />
-              <span className="self-center text-xl max-sm:text-[1.2rem] font-semibold whitespace-nowrap dark:text-white">
+              <span className="self-center text-xl max-sm:text-[1.2rem] whitespace-nowrap dark:text-white montserrat-font">
                 iserviceweb
               </span>
             </a>

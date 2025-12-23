@@ -98,7 +98,7 @@ function PricingCards({ monthlyPrice }) {
                         // }
                         className="zen-dots-font max-sm:mt-4  mt-6 flex w-full px-4 py-3 bg-[#FFF5FA] text-[#b41dff] group-hover:text-white group-hover:bg-[#8a1dff] font-semibold text-xl justify-center rounded-md max-xs:text-[1rem] shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 "
                       >
-                        Choose
+                      Request a Plan
                       </Link>
                     </div>
                   </div>
@@ -140,18 +140,17 @@ const RightIcon = () => {
 
 export const PRICING_DATA = [
   {
-    name: "Starter",
+    name: "Basic Maintenance",
     iconComponent: <GiOverkill className="h-8 w-8 max-sm:h-6 " />,
     benefits: [
-      "Custom landing page",
-      "mobile-friendly",
-      "Content updates.",
-      "Single webpage.",
-      "Contact form",
-      {
-        text: "Deploy your website online.",
-        info: "Already have a website? Choosing this plan will provide benefits for maintaining and updating your existing site. If you need a new website, these benefits will be applied as followed.",
-      },
+      "Minor updates",
+      "Mobile-friendly",
+      "Content refreshes",
+      "Bug fixes",
+      // {
+      //   // text: "Deploy your website online.",
+      //   // info: "Already have a website? (applies to existing sites)",
+      // }
     ],
     signUpFee: 100,
     monthlyPrice: 25,
@@ -159,17 +158,15 @@ export const PRICING_DATA = [
     //300
   },
   {
-    name: "Standard",
+    name: "Standard Maintenance",
     iconComponent: <GiSamusHelmet className="h-8 w-8 max-sm:h-6 " />,
     benefits: [
-      "Starter Plan",
-      "Custom branded logo.",
-      "Up to eight website pages.",
-      "10 revisions/ month",
-      "Basic SEO optimization",
+      "All Basics Features",
+      "Performance monitoring",
+      "Responsive Checks",
       {
         text: "Security & performance check.",
-        info: "Already have a website? Choosing this plan will provide benefits for maintaining and updating your existing site. If you need a new website, these benefits will be applied as followed.",
+      //   info: "Already have a website? Choosing this plan will provide benefits for maintaining and updating your existing site. If you need a new website, these benefits will be applied as followed.",
       },
     ],
     signUpFee: 150,
@@ -178,17 +175,16 @@ export const PRICING_DATA = [
     //480
   },
   {
-    name: "Premium",
+    name: "Premium Maintenance",
     iconComponent: <GiAstronautHelmet className=" h-8 w-8 max-sm:h-6 " />,
     benefits: [
-      "Standard Plan",
-      "Custom business card design.",
-      "Up to twelve website pages.",
-      "20 revisions/ month",
-      "Advanced SEO optimization",
+      "All Standard Features",
+      "Advanced troubleshooting",
+      "Multiple updates per month",
+      "Full Support",
       {
         text: "Integrate advanced functionalities ",
-        info: "Already have a website? Choosing this plan will provide benefits for maintaining and updating your existing site. If you need a new website, these benefits will be applied as followed.",
+      //   info: "Already have a website? Choosing this plan will provide benefits for maintaining and updating your existing site. If you need a new website, these benefits will be applied as followed.",
       },
     ],
     signUpFee: 200,

@@ -54,10 +54,10 @@ function ServiceIntro() {
               Our Services
             </h2>
             <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-300 montserrat-font">
-              Our web design and development services are tailored to create
-              stunning, user-friendly websites that engage your audience. This
-              includes, but is not limited to, matching your brand's design,
-              ensuring mobile responsiveness, and optimizing for SEO.
+              At iServiceWeb, we specialize in keeping your website running
+              smoothly, up-to-date, and performing at its best. From routine
+              maintenance to feature updates and design enhancements, we make
+              sure your online presence stays fresh and effective.
             </p>
           </div>
           <div className="mx-auto max-w-2xl lg:mx-0 lg:max-w-none">

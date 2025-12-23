@@ -8,42 +8,20 @@ import { useState } from "react";
 
 
 const info = [
-  "Enhance user engagement with intuitive and accessible interfaces, ensuring a seamless experience for your audience.",
-  "Streamline content management systems for optimal performance, making updates and edits efficient and hassle-free.",
-  "Optimize your business processes, improving efficiency and effectiveness through strategic streamlining.",
-  "Develop a distinctive online presence with a branding-focused strategy, aligning your website with your brand identity.",
-  "Keep your website current with regular updates, ensuring the latest content and features for your audience.",
-  "Revitalize and modernize existing websites, maintaining design integrity while adding contemporary functionality.",
-  "Safeguard the aesthetic appeal and visual consistency of your website design for a polished and professional look.",
-  "Guarantee that your website is responsive and functions seamlessly across various devices, maximizing user experience.",
-  "Seamlessly transfer domain names, connecting them to your websites for a smooth transition.",
-  "Establish a strong online presence by connecting new domain names to your websites effectively.",
-  "Create a professional email infrastructure, enhancing communication and credibility for your business.",
-  "Receive expert guidance on configuring your website and email settings for optimal performance.",
-  "Craft bespoke websites from scratch, tailored to your unique requirements and business objectives.",
-  "Bring your vision to life with custom-designed websites, reflecting your brand identity and goals.",
-  "Prioritize user experience with designs that adapt seamlessly to different devices, ensuring accessibility for all.",
-  "Enhance user engagement with interactive elements, adding dynamism and functionality to your website.",
-  "Diagnose and resolve website issues promptly, ensuring uninterrupted online functionality.",
-  "Identify and address website issues efficiently, ensuring optimal performance and user satisfaction.",
-  "Boost website performance and fortify security measures to provide a safe and efficient online environment.",
-  "Work closely with our in-house engineers to implement cutting-edge solutions for your website's success.",
-  "Receive expert advice on effective website strategies, tailored to meet your specific business objectives.",
-  "Tap into our expertise for strategic advice on optimizing your website to achieve your business goals.",
-  "Customize website solutions to align with your unique business objectives, ensuring a personalized approach.",
-  "Work collaboratively to assess your unique requirements, tailoring solutions for a perfect fit.",
-  "Maintain open communication channels, providing responsive support to address client queries and concerns.",
-  "Foster transparent communication channels, ensuring a strong and supportive client relationship.",
-  "Respond promptly to client inquiries and concerns, offering reliable support for a positive client experience.",
-  "Receive personalized tutoring sessions for web development, accelerating your learning and skills growth.",
+  "Keep your website current with design tweaks, content updates, and feature improvements. We make sure your site stays fresh and effective",
+  "Diagnose and resolve website issues, enhance load times, and ensure smooth functionality across all devices.",
+  "Verify that your website performs flawlessly on desktops, tablets, and mobile devices, maintaining usability and design integrity.",
+  "Protect your website with regular CMS updates, plugin maintenance, and security checks.",
+  "Manage domain connections, transfers, and professional email setups. We also provide guidance on hosting configurations.",
+  "Evaluate your current website, identify areas for improvement, and develop tailored strategies to enhance performance and user experience.",
+  "Maintain open communication, answer your questions, and guide you through updates or website improvements.",
+  
 ];
 
 const product = {
-  name: "Website Creation",
-  title: "Custom Website Creation",
-  breadcrumbs: [
-    { name: "Starter Plan" },
-  ],
+  name: "Keep Your Website Running Smoothly",
+  title: "Web Support Services for Updates, Maintenance, and Optimization",
+  breadcrumbs: [{ name: " Our Services " }],
   images: [
     {
       src: ph_ui,
@@ -64,39 +42,18 @@ const product = {
   ],
 
   description:
-    "At a branding-focused marketing startup, we prioritized innovative app development to enhance operations. Our approach involved user-friendly interfaces and streamlined processes, improving customer service and daily efficiency. Explore the impact of our strategies!",
+    "Need a new website? We can help with that too—contact us for a personalized plan.",
   services: [
-    "User-Friendly Interface",
-    "Efficient CMS Optimization",
-    "Enhanced Operations Streamlining",
-    "Branding-Centric Approach",
-    "Website Updates",
-    "Update existing websites",
-    "Ensure design integrity",
-    "Ensure responsiveness and functionality",
-    "Domain Transfers",
-    "Connect new domain names to websites",
-    "Set up professional email addresses",
-    "Provide guidance on configurations",
-    "Website Creation",
-    "Develop custom websites from scratch",
-    "Responsive and user-friendly designs",
-    "Implement interactive features",
-    "Troubleshooting",
-    "Diagnose and resolve website issues",
-    "Enhance performance and security",
-    "Collaborate with in-house engineers",
-    "Consultation",
-    "Expert advice on website strategies",
-    "Tailor solutions to client objectives",
-    "Collaborate to assess unique needs",
+    "Website Maintenance & Updates",
+    "Troubleshooting & Performance Optimization",
+    "Responsive & Functional Design Checks",
+    "Security & CMS Management",
+    "Domain & Hosting Support",
+    "Consultation & Strategy",
     "Client Support",
-    "Maintain open communication channels",
-    "Address client queries and concerns",
-    "1-0n-1 Web Development Tutoring",
   ],
   details:
-    "Interested in our web development services? We specialize in creating user-friendly front-end experiences, ensuring efficiency and streamlined operations. Explore our pricing page to choose the right plan for your project. Please note that the mentioned price is for reference only. For a personalized estimate, reach out to our sales team. We're here to assist you and look forward to your response.",
+    "Interested in keeping your website running smoothly and up-to-date? We specialize in maintaining, updating, and improving existing websites to ensure they stay functional, secure, and optimized. Check out our services or contact us for a personalized plan tailored to your website’s needs.",
 };
 
 
@@ -187,8 +144,9 @@ function ServiceSection() {
               <div className="mt-4 space-y-6 montserrat-font">
                 <p className="text-sm text-gray-600">{product.details}</p>
                 <p>
-                  Estimated Price: $500 - $3000 <br />
-                  (Actual costs may vary)
+                  Estimated Service Cost: $50–$300 per update
+                  <br />
+                  (Pricing varies based on complexity)
                 </p>
               </div>
             </div>
@@ -200,9 +158,6 @@ function ServiceSection() {
               >
                 view our prices
               </Link>
-
-              
-
             </form>
           </div>
 
@@ -229,7 +184,7 @@ function ServiceSection() {
                       className="text-gray-400 flex justify-between align-baseline relative"
                     >
                       <span className="text-gray-600">{service}.</span>
-                 
+
                       <InformationCircleIcon
                         className="ml-2 h-4 w-4 max-sm:h-3 text-blue-500 cursor-pointer hover:text-[#777579]"
                         onClick={() => setHoverService(index)}

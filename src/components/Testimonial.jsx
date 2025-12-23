@@ -1,9 +1,16 @@
 import contractor from "../assets/contractor.png";
 import developer from "../assets/developer.png";
 import freelancer from "../assets/freelancer.png";
+import freelancer2 from "../assets/freelancer2.png";
+import marketing from "../assets/marketing.png";
+import owner from "../assets/owner.png";
+import entrepreneur from "../assets/entrepreneur.png";
+import creative from "../assets/creative.png";
+import startup from "../assets/startup.png";  
+import { useEffect, useState } from "react";
 
 function Testimonials() {
-  const RENDER_TESTIMONIALS = [
+  const allTestimonials = [
     {
       quote:
         "'I just love my website updates, Thank you for simplifying my website.'",
@@ -24,7 +31,56 @@ function Testimonials() {
       role: "Founder of Startup",
       imageSrc: freelancer,
     },
+    {
+      quote:
+        "'Our website traffic increased after their optimization services.'",
+      author: "",
+      role: "Marketing Manager",
+      imageSrc: marketing,
+    },
+    {
+      quote: "'The maintenance support is top notch and fast.'",
+      author: "",
+      role: "Small Business Owner",
+      imageSrc: owner,
+    },
+    {
+      quote: "'Their team helped me launch my online store effortlessly.'",
+      author: "",
+      role: "Entrepreneur",
+      imageSrc: entrepreneur,
+    },
+    {
+      quote: "'I saved so much time with their website management.'",
+      author: "",
+      role: "Freelancer",
+      imageSrc: freelancer2,
+    },
+    {
+      quote: "'Designs are modern, responsive, and very professional.'",
+      author: "",
+      role: "Creative Director",
+      imageSrc: creative,
+    },
+    {
+      quote: "'I recommend their services to anyone starting a business.'",
+      author: "",
+      role: "Startup Founder",
+      imageSrc: startup,
+    },
   ];
+  
+  function getRandomTestimonials(allTestimonials, count = 3) {
+  const shuffled = [...allTestimonials].sort(() => 0.5 - Math.random());
+  return shuffled.slice(0, count);
+}
+
+
+  const [renderTestimonials, setRenderTestimonials] = useState([]);
+
+  useEffect(() => {
+    setRenderTestimonials(getRandomTestimonials(allTestimonials, 3));
+  }, []);
 
   return (
     <section className="relative isolate overflow-hidden bg-[#FBFCFD] px-6 py-20 sm:py-28 lg:px-8 ">
@@ -41,7 +97,7 @@ function Testimonials() {
       {/* mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-2" */}
       <div className=" grid gap-4 lg:grid-cols-3 lg:flex-row justify-evenly">
         {/* Render each testimonial using the Testimonial component */}
-        {RENDER_TESTIMONIALS.map((testimonial, index) => (
+        {renderTestimonials.map((testimonial, index) => (
           <Testimonial
             key={index}
             quote={testimonial.quote}
@@ -57,7 +113,7 @@ function Testimonials() {
 
 function Testimonial({ quote, author, role, imageSrc }) {
   return (
-    <div className="bg-[#FBFCFD]  rounded-lg shadow-lg mx-auto mt-10 p-4 ">
+    <div className="bg-[#efefef]  rounded-lg shadow-lg mx-auto mt-10 p-4 ">
       <figure className="sm:flex-col lg:flex-col justify-center">
         <blockquote className="text-center max-sm:text-[base] font-normal italic leading-8 text-gray-900 sm:text-xl sm:leading-9 montserrat-font sm:w-auto lg:w-full whitespace-normal ">
           <p className="px-4">{quote}</p>
