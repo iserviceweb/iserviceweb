@@ -39,18 +39,36 @@ function Intro() {
             }}
           />
         </div>
-        <div className="mx-auto max-w-2xl py-20 sm:py-20 lg:py-44">
-          <div className="hidden sm:mb-8 sm:flex sm:justify-center">
-            <div className="relative rounded-full px-3 py-1 text-sm leading-6 text-white bg-[#0089f9] transform hover:scale-105 transition-transform ring-1 ring-gray-900/10 hover:ring-gray-900/20 bg-gradient-to-r from-[#3AB6FF] to-black">
-              Book a free consultation now!{" "}
+        <div className="mx-auto py-20 sm:py-20 lg:py-44 max-w-4xl">
+          <div className="sm:mb-8 sm:flex sm:justify-center text-center">
+            <div className="max-sm:mb-6 relative flex items-center rounded-lg px-3 py-1 text-xs leading-6 text-white bg-gradient-to-r from-emerald-600 to-emerald-700 ">
+              <img
+                src="src/assets/christmas-tree.png"
+                alt="christmas-tree"
+                className="inline-block mr-3  w-8 h-8 align-middle rotate-x-15 -rotate-y-30 animate-pulse "
+              />
+              <p className="montserrat-font font-semibold">
+                Holiday Special through January 31, 2026. Limited time web
+                services promotion!{" "}
+              </p>
+
               <Link
                 to="/connect"
-                className="font-semibold text-[#b41dff]"
+                className="font-normal text-yellow-300 ml-2 transform hover:scale-105 underline whitespace-nowrap"
               >
+                <span className="absolute inset-0 " aria-hidden="true" />
+                Book now
+              </Link>
+            </div>
+            {/* <div className="hidden sm:mb-8 sm:flex sm:justify-center">
+            <div className="relative rounded-full px-3 py-1 text-xs leading-6 text-white bg-[#0089f9] transform hover:scale-105 transition-transform ring-1 ring-gray-900/10 hover:ring-gray-900/20 bg-gradient-to-r from-[#3AB6FF] to-black">
+              Holiday Special through January 31, 2026. Limited time web
+              services promotion!{" "}
+              <Link to="/connect" className="font-semibold text-[#b41dff]">
                 <span className="absolute inset-0" aria-hidden="true" />
                 Book now <span aria-hidden="true">&rarr;</span>
               </Link>
-            </div>
+            </div> */}
           </div>
           <div className="text-center ">
             <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900 ">

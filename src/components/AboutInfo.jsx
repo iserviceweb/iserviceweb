@@ -69,20 +69,7 @@ function AboutInfo() {
                 ownership, blending creativity and technical skill to help
                 clients thrive online.
               </p>
-              {/* <div className="max-w-xl text-base leading-7 text-gray-700 lg:max-w-lg">
-                <h2 className="mt-16 text-2xl font-bold tracking-tight text-gray-900">
-                  Company Philosophy
-                </h2>
-                <p className="mt-6 montserrat-font">
-                  At iServiceWeb, the "I" in our name represents more than just
-                  a letter—it reflects the philosophy that drives our team. Each
-                  member approaches every project with entrepreneurial ownership
-                  and pride, ensuring that every solution we deliver is crafted
-                  with care and attention to detail. This commitment to quality
-                  and accountability is what makes iServiceWeb unique: we’re not
-                  just building websites—we’re helping clients thrive online.
-                </p>
-              </div> */}
+            
               <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
                 With years of experience and a profound understanding of the
                 digital ecosystem, we're dedicated to delivering exceptional

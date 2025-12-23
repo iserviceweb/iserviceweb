@@ -8,6 +8,14 @@ const SERVICE_OPTIONS = [
   // "Premium ($60/Mo or $720/yr)",
   // "Subscribe Now",
   "General Question?",
+  "Website Development",
+  "Website Redesign",
+  "E-commerce Solutions",
+  "Website Maintenance",
+  "SEO Services",
+  "Digital Marketing",
+  "Other Services",
+  "Holiday Special Offer. Expires: January 31, 2026",
 ];
 
 function ConnectForm({
