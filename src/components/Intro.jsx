@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
+import christmasTree from "../assets/christmas-tree.png";
 
 function Intro() {
    const [pageTitle, setPageTitle] = useState("");
@@ -43,7 +44,7 @@ function Intro() {
           <div className="sm:mb-8 sm:flex sm:justify-center text-center">
             <div className="max-sm:mb-6 relative flex items-center rounded-lg px-3 py-1 text-xs leading-6 text-white bg-gradient-to-r from-emerald-600 to-emerald-700 ">
               <img
-                src="src/assets/christmas-tree.png"
+                src={christmasTree}
                 alt="christmas-tree"
                 className="inline-block mr-3  w-8 h-8 align-middle rotate-x-15 -rotate-y-30 animate-pulse "
               />
