@@ -42,11 +42,11 @@ function Intro() {
         </div>
         <div className="mx-auto py-20 sm:py-20 lg:py-44 max-w-4xl">
           <div className="sm:mb-8 sm:flex sm:justify-center text-center">
-            <div className="max-sm:mb-6 relative flex items-center rounded-lg px-3 py-1 text-xs leading-6 text-white bg-gradient-to-r from-emerald-600 to-emerald-700 ">
+            <div className="max-sm:mb-6 relative flex flex-wrap justify-center items-center rounded-lg px-3 py-1 text-xs leading-6 text-white bg-gradient-to-r from-emerald-600 to-emerald-700 ">
               <img
                 src={christmasTree}
                 alt="christmas-tree"
-                className="inline-block mr-3  w-8 h-8 align-middle rotate-x-15 -rotate-y-30 animate-pulse "
+                className="inline-block max-sm:mr-0 mr-3  w-8 h-8 align-middle rotate-x-15 -rotate-y-30 animate-pulse "
               />
               <p className="montserrat-font font-semibold">
                 Holiday Special through January 31, 2026. Limited time web
@@ -55,9 +55,9 @@ function Intro() {
 
               <Link
                 to="/connect"
-                className="font-normal text-yellow-300 ml-2 transform hover:scale-105 underline whitespace-nowrap"
+                className="font-normal text-yellow-300 max-sm:ml-0 ml-2 transform hover:scale-105 underline whitespace-nowrap"
               >
-                <span className="absolute inset-0 " aria-hidden="true" />
+                <span className="absolute inset-0 max-sm:mr-0 " aria-hidden="true" />
                 Book now
               </Link>
             </div>

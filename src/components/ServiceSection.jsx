@@ -1,7 +1,5 @@
-import ph_ui from "../assets/brand_ui.png";
-import ux_signIn from "../assets/ux_signIn.png";
-import graphic_design from "../assets/graphic_design.png";
-import ph_video_img from "../assets/brand_hero.png";
+import brand_ui from "../assets/brand_ui.png";
+import brand_hero from "../assets/brand_hero.png";
 import { Link } from "react-router-dom";
 import { InformationCircleIcon,} from "@heroicons/react/20/solid";
 import { useState } from "react";
@@ -15,29 +13,20 @@ const info = [
   "Manage domain connections, transfers, and professional email setups. We also provide guidance on hosting configurations.",
   "Evaluate your current website, identify areas for improvement, and develop tailored strategies to enhance performance and user experience.",
   "Maintain open communication, answer your questions, and guide you through updates or website improvements.",
-  
 ];
 
 const product = {
   name: "Keep Your Website Running Smoothly",
-  title: "Web Support Services for Updates, Maintenance, and Optimization",
+  title: "Web Support Services",
   breadcrumbs: [{ name: " Our Services " }],
   images: [
     {
-      src: ph_ui,
+      src: brand_ui,
       alt: "Full Home Screen",
     },
     {
-      src: graphic_design,
-      alt: "Graphic design",
-    },
-    {
-      src: ph_video_img,
+      src: brand_hero,
       alt: "Modern hero video on webpage",
-    },
-    {
-      src: ux_signIn,
-      alt: "Modern Sign In page",
     },
   ],
 
@@ -96,36 +85,22 @@ function ServiceSection() {
         </nav>
 
         {/* Image gallery */}
-        <div className="mx-auto mt-6 max-w-2xl sm:px-6 lg:grid lg:max-w-7xl lg:grid-cols-3 lg:gap-x-8 lg:px-8">
-          <div className="aspect-h-4 aspect-w-3 hidden overflow-hidden rounded-lg lg:block">
+        <div className="mx-auto mt-6 max-w-2xl sm:px-6 lg:grid lg:max-w-7xl lg:grid-cols-2 lg:gap-x-8 lg:px-8">
+          <div className="aspect-h-4 aspect-w-3 hidden overflow-hidden rounded-lg lg:block shadow-lg">
             <img
               src={product.images[0].src}
               alt={product.images[0].alt}
-              className="h-full w-full object-cover object-center"
+              className=""
             />
           </div>
           <div className="hidden lg:grid lg:grid-cols-1 lg:gap-y-8">
-            <div className="aspect-h-2 aspect-w-3 overflow-hidden rounded-lg">
+            <div className="aspect-h-4 aspect-w-3 hidden overflow-hidden rounded-lg lg:block shadow-lg">
               <img
                 src={product.images[1].src}
                 alt={product.images[1].alt}
-                className="h-full w-full object-cover object-center"
+                className=""
               />
             </div>
-            <div className="aspect-h-2 aspect-w-3 overflow-hidden rounded-lg">
-              <img
-                src={product.images[2].src}
-                alt={product.images[2].alt}
-                className="h-full w-full object-cover object-center"
-              />
-            </div>
-          </div>
-          <div className="aspect-h-5 aspect-w-4 lg:aspect-h-4 lg:aspect-w-3 sm:overflow-hidden sm:rounded-lg">
-            <img
-              src={product.images[3].src}
-              alt={product.images[3].alt}
-              className="h-full w-full object-cover object-center"
-            />
           </div>
         </div>
 

@@ -8,10 +8,16 @@ import {
 
 
 const stats = [
-  { name: "Expert Developers", icon: <UsersIcon className="w-7 h-7" /> },
-  { name: "Remote Consultation", icon: <GlobeAltIcon className="w-7 h-7" /> },
-  { name: "Client Satisfaction", icon: <CheckCircleIcon className="w-7 h-7" />,},
-  { name: "Global Reach", icon: <WifiIcon className="w-7 h-7" /> },
+  { name: "Experienced Web Support", icon: <UsersIcon className="w-7 h-7" /> },
+  {
+    name: "Remote Support & Guidance",
+    icon: <GlobeAltIcon className="w-7 h-7" />,
+  },
+  {
+    name: "Reliable Ongoing Support",
+    icon: <CheckCircleIcon className="w-7 h-7" />,
+  },
+  { name: "Flexible Support Anywhere", icon: <WifiIcon className="w-7 h-7" /> },
 ];
 
 function ServiceIntro() {
