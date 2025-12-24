@@ -50,7 +50,7 @@ function Intro() {
               />
               <p className="montserrat-font font-semibold">
                 Holiday Special through January 31, 2026. Limited time web
-                services promotion!{" "}
+                services promotion, for new clients!{" "}
               </p>
 
               <Link
