@@ -7,7 +7,7 @@ const PricingFAQs = [
   {
     question: "Are hosting and domain services included in the pricing?",
     answer:
-      "No, our pricing for web development services does not include hosting and domain services. Clients are responsible for securing their own hosting and domain. If assistance is needed in setting up a domain, standard rates will apply along with the hours spent on the service. For more details, please refer to our pricing page or contact our team for personalized assistance.",
+      "Hosting and domain services are not included in maintenance or website build pricing. Clients are responsible for securing their own hosting and domain. Assistance with setup is available at standard hourly rates.",
   },
   {
     question: "Can iServiceWeb help with website updates?",

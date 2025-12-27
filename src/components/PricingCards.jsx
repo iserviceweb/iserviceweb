@@ -107,15 +107,24 @@ function PricingCards({ monthlyPrice }) {
             </div>
           ))}
         </div>
+        {/* Custom Website Build Button */}
+        <div className="relative z-10 mx-6 py-4 mb-10 flex justify-center">
+          <Link
+            to="/connect"
+            className="w-full max-w-5xl text-center rounded-2xl bg-[#8a1dff] px-8 py-5 text-xl font-semibold text-white shadow-lg hover:bg-[#6f16cc] transition-all duration-300 montserrat-font"
+          >
+            Need a Custom Website Built? Get a Quote
+          </Link>
+        </div>
 
-        <div>
+        {/* <div>
           <p className=" relative text-center mx-6 py-4 text-sm font-medium text-[#a6a6a6] montserrat-font">
             Note: Hosting and domain services are not included in the pricing.
             Clients are responsible for securing their own hosting and domain.
             If assistance is needed in setting up a domain, standard rates will
             apply along with the hours spent on the service.
           </p>
-        </div>
+        </div> */}
       </div>
     </>
   );
