@@ -71,12 +71,12 @@ function PricingCards({ monthlyPrice }) {
 
                 <div className="h-36">
                   <div className="bottom-6 left-6 right-6 absolute">
-                    <div className=" max-sm:flex-col leading-9 flex justify-between items-center">
+                    <div className=" max-sm:flex-col leading-9 flex justify-center items-center">
                       <div className="flex items-center text-[2.2rem] font-bold mb-1 max-sm:text-[1.75rem]">
-                        ${data.signUpFee}
-                        <p className="ml-2 text-xs font-normal ">Sign Up</p>
+                        {/* ${data.signUpFee}
+                        <p className="ml-2 text-xs font-normal ">Sign Up</p> */}
                       </div>
-                      <div className="flex items-center justify-between text-[2.2rem] font-bold max-sm:text-[1.75rem]">
+                      <div className="flex items-center justify-center text-[3.8rem] font-bold max-sm:text-[1.75rem]">
                         ${monthlyPrice ? data.monthlyPrice : data.yearlyPrice}
                         <p className="ml-2 text-xs font-normal">
                           {" "}
@@ -87,7 +87,6 @@ function PricingCards({ monthlyPrice }) {
 
                     <div>
                       <Link
-                        // to="/connect"
                         to="/connect"
                         // to="/Subscribe"
                         // state= {
@@ -116,15 +115,6 @@ function PricingCards({ monthlyPrice }) {
             Need a Custom Website Built? Get a Quote
           </Link>
         </div>
-
-        {/* <div>
-          <p className=" relative text-center mx-6 py-4 text-sm font-medium text-[#a6a6a6] montserrat-font">
-            Note: Hosting and domain services are not included in the pricing.
-            Clients are responsible for securing their own hosting and domain.
-            If assistance is needed in setting up a domain, standard rates will
-            apply along with the hours spent on the service.
-          </p>
-        </div> */}
       </div>
     </>
   );
@@ -162,9 +152,8 @@ export const PRICING_DATA = [
       // }
     ],
     signUpFee: 100,
-    monthlyPrice: 25,
-    yearlyPrice: 250,
-    //300
+    monthlyPrice: 15,
+    yearlyPrice: 180,
   },
   {
     name: "Standard Maintenance",
@@ -179,9 +168,8 @@ export const PRICING_DATA = [
       },
     ],
     signUpFee: 150,
-    monthlyPrice: 40,
-    yearlyPrice: 430,
-    //480
+    monthlyPrice: 30,
+    yearlyPrice: 360,
   },
   {
     name: "Premium Maintenance",
@@ -197,9 +185,8 @@ export const PRICING_DATA = [
       },
     ],
     signUpFee: 200,
-    monthlyPrice: 60,
-    yearlyPrice: 670,
-    //720
+    monthlyPrice: 45,
+    yearlyPrice: 540,
   },
 ];
 

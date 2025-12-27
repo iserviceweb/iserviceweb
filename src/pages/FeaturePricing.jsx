@@ -22,6 +22,9 @@ const FeaturePricing = () => {
           <h2 className="text-center lg:text-6xl md:text-5xl sm:text-[2rem] tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900 ">
             Choose a maintenance plan that’s right for you
           </h2>
+          <p className="mt-4 text-center text-sm md:text-base text-gray-600 montserrat-font">
+            All plans include initial setup and onboarding.
+          </p>
         </div>
         <div className="mx-auto max-w-2xl py-10 max-sm:pb-0 sm:pt-10 lg:pt-20 text-base gap-2 flex items-center justify-center max-sm:text-sm ">
           <p>monthly </p>
@@ -44,8 +47,8 @@ const FeaturePricing = () => {
         </div>
         <div className="text-center pb-10  max-sm:py-4 mx-auto relative z-20">
           <p className=" text-sm md:text-lg text-[#8a1dff] text-center">
-            Save <span className="text-emerald-700">$50</span>{" "}
-            with an annual subscription
+            Save <span className="text-emerald-700">$50</span> with an annual
+            subscription
           </p>
         </div>
       </div>
