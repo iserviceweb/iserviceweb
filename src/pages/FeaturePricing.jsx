@@ -44,7 +44,7 @@ const FeaturePricing = () => {
         </div>
         <div className="text-center pb-10  max-sm:py-4 mx-auto relative z-20">
           <p className=" text-sm md:text-lg text-[#8a1dff] text-center">
-            Save <span className="italic underline text-emerald-700">$50</span>{" "}
+            Save <span className="text-emerald-700">$50</span>{" "}
             with an annual subscription
           </p>
         </div>

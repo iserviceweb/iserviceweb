@@ -25,7 +25,7 @@ function PricingCards({ monthlyPrice }) {
               <div className="max-w-full p-6 max-sm:p-4 bg-[#FBFCFD] group h-full rounded-2xl lg:hover:-translate-y-6 ease-in duration-300 hover:bg-[#061741] hover:text-[#FBFCFD] border xl:border-none border-[#0B0641]">
                 <div className="flex flex-row gap-5 max-sm:gap-3 items-center">
                   <div>{data.iconComponent}</div>
-                  <p className="zen-dots-font font-normal max-sm:text-[1.2rem] tracking-wide sm:text-3xl">
+                  <p className="zen-dots-font font-normal sm:text-2xl max-sm:text-[1.2rem] tracking-wide ">
                     <span>{data.name}</span>
                   </p>
                 </div>
