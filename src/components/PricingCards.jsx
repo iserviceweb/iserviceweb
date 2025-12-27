@@ -76,7 +76,7 @@ function PricingCards({ monthlyPrice }) {
                         {/* ${data.signUpFee}
                         <p className="ml-2 text-xs font-normal ">Sign Up</p> */}
                       </div>
-                      <div className="flex items-center justify-center text-[3.8rem] font-bold max-sm:text-[1.75rem]">
+                      <div className="flex items-center justify-center text-[3.8rem] font-bold max-sm:text-[2.8rem]">
                         ${monthlyPrice ? data.monthlyPrice : data.yearlyPrice}
                         <p className="ml-2 text-xs font-normal">
                           {" "}
