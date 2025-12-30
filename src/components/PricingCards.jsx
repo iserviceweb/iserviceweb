@@ -4,10 +4,14 @@ import { Link } from "react-router-dom";
 import { GiOverkill } from "react-icons/gi";
 import { GiSamusHelmet } from "react-icons/gi";
 import { GiAstronautHelmet } from "react-icons/gi";
-import { BsInfoCircleFill  } from "react-icons/bs";
+import { BsInfoCircleFill } from "react-icons/bs";
+import { Carousel, IconButton } from "@material-tailwind/react";
+
+
 function PricingCards({ monthlyPrice }) {
     const [hoverService, setHoverService] = useState(null);
   // const interval = monthlyPrice ? "month" : "year";
+  const [isHover, setIsHover] = useState(false);
 
   return (
     <>
@@ -19,9 +23,9 @@ function PricingCards({ monthlyPrice }) {
         />
         <div class="absolute inset-0 bg-black opacity-60"></div>
         {/* start of card */}
-        <div className="max-2xl:m-10 max-sm:m-auto mx-auto montserrat-font lg:bg-transparent flex justify-center max-2xl:flex-col xl:flex-row lg:flex-row px-6  py-12 2xl:px-72  gap-6 items-center lg:items-stretch z-10">
+        <div className="hidden md:flex max-2xl:m-10 max-sm:m-auto mx-auto montserrat-font lg:bg-transparent justify-center max-2xl:flex-col xl:flex-row lg:flex-row px-6  py-12 2xl:px-72  gap-6 items-center lg:items-stretch z-10">
           {PRICING_DATA.map((data, index) => (
-            <div key={index} className="relative w-full lg:w-1/3 max-w-full  ">
+            <div key={index} className="relative w-full lg:w-1/3 max-w-full">
               <div className="max-w-full p-6 max-sm:p-4 bg-[#FBFCFD] group h-full rounded-2xl lg:hover:-translate-y-6 ease-in duration-300 hover:bg-[#061741] hover:text-[#FBFCFD] border xl:border-none border-[#0B0641]">
                 <div className="flex flex-row gap-5 max-sm:gap-3 items-center">
                   <div>{data.iconComponent}</div>
@@ -106,6 +110,177 @@ function PricingCards({ monthlyPrice }) {
             </div>
           ))}
         </div>
+        {/* Mobile Carousel */}
+        <div
+          onMouseEnter={() => setIsHover(true)}
+          onMouseLeave={() => setIsHover(false)}
+        >
+          <div className="md:hidden py-12 z-10 ">
+            <Carousel
+              className="rounded-xl "
+              prevArrow={({ handlePrev }) => (
+                <IconButton
+                  variant="text"
+                  color={isHover ? "white" : "black"}
+                  size="xl"
+                  onClick={handlePrev}
+                  className="!absolute top-[70%] left-6 -translate-y-1/2 hover:!text-black bg-slate-200/50 hover:bg-slate-300/70 rounded-full p-1"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    strokeWidth={2}
+                    stroke="currentColor"
+                    className="h-8 w-8"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M15 19l-7-7 7-7"
+                    />
+                  </svg>
+                </IconButton>
+              )}
+              nextArrow={({ handleNext }) => (
+                <IconButton
+                  variant="text"
+                  color={isHover ? "white" : "black"}
+                  size="xl"
+                  onClick={handleNext}
+                  className="!absolute top-[70%] right-6 -translate-y-1/2 hover:!text-black bg-slate-200/50 hover:bg-slate-300/70 rounded-full p-1"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    strokeWidth={2}
+                    stroke="currentColor"
+                    className="h-8 w-8"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M9 5l7 7-7 7"
+                    />
+                  </svg>
+                </IconButton>
+              )}
+              navigation={({ setActiveIndex, activeIndex, length }) => (
+                <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 flex gap-2">
+                  {Array.from({ length }).map((_, i) => (
+                    <span
+                      key={i}
+                      onClick={() => setActiveIndex(i)}
+                      className={`h-1 rounded-full cursor-pointer transition-all ${
+                        activeIndex === i ? "w-8 bg-white" : "w-4 bg-white/50"
+                      }`}
+                    />
+                  ))}
+                </div>
+              )}
+            >
+              {PRICING_DATA.map((data, index) => (
+                <div key={index} className="mx-auto px-4 montserrat-font">
+                  {/* COPY ONLY THE INNER CARD */}
+                  <div className="relative w-full ">
+                    <div className="max-w-full p-6 max-sm:p-4 bg-[#FBFCFD] group h-full rounded-2xl lg:hover:-translate-y-6 ease-in duration-300 hover:bg-[#061741] hover:text-[#FBFCFD] border xl:border-none border-[#0B0641]">
+                      <div className="flex flex-row gap-5 max-sm:gap-3 items-center">
+                        <div>{data.iconComponent}</div>
+                        <p className="zen-dots-font font-normal sm:text-2xl max-sm:text-[1.2rem] tracking-wide ">
+                          <span>{data.name}</span>
+                        </p>
+                      </div>
+                      <h2 className="flex mt-4 text-[#A9A9AA] text-xl font-semibold tracking-tight ">
+                        What You&apos;ll Get
+                      </h2>
+                      {data.benefits.map((benefit, index) => (
+                        <div
+                          key={index}
+                          className="flex flex-row gap-2 items-start mt-3 max-sm:mt-4 text-left text-lg max-sm:text-[1rem] leading-8 "
+                        >
+                          <div className="pt-1 shrink-0 ">
+                            <RightIcon />
+                          </div>
+
+                          <span className="text-sm">
+                            {typeof benefit === "string"
+                              ? benefit
+                              : benefit.text}
+                          </span>
+                          {benefit.info && (
+                            <BsInfoCircleFill
+                              className="ml-auto h-auto w-4 max-sm:w-4 text-blue-500 cursor-pointer hover:text-[#777579]"
+                              onClick={() =>
+                                setHoverService({
+                                  name: data.name,
+                                  info: benefit.info,
+                                })
+                              }
+                              onMouseLeave={() => setHoverService(null)}
+                            />
+                          )}
+                          {hoverService &&
+                            hoverService.name === data.name &&
+                            index === data.benefits.length - 1 && (
+                              <div className="absolute opacity-96 bg-red-400 p-2 text-sm rounded shadow-md max-w-xs text-black z-10 mt-8">
+                                <p className="font-semibold">
+                                  {hoverService.name}
+                                </p>{" "}
+                                {hoverService.info && (
+                                  <div>{hoverService.info}</div>
+                                )}
+                              </div>
+                            )}
+                        </div>
+                      ))}
+
+                      <div className="border border-dashed border-[#A9A9AA] tracking-widest my-4" />
+
+                      <div className="h-36">
+                        <div className="bottom-6 left-6 right-6 absolute">
+                          <div className=" max-sm:flex-col leading-9 flex justify-center items-center">
+                            <div className="flex items-center text-[2.2rem] font-bold mb-1 max-sm:text-[1.75rem]">
+                              {/* ${data.signUpFee}
+                        <p className="ml-2 text-xs font-normal ">Sign Up</p> */}
+                            </div>
+                            <div className="flex items-center justify-center text-[3.8rem] font-bold max-sm:text-[2.8rem]">
+                              $
+                              {monthlyPrice
+                                ? data.monthlyPrice
+                                : data.yearlyPrice}
+                              <p className="ml-2 text-xs font-normal">
+                                {" "}
+                                /{monthlyPrice ? "month" : "year"}
+                              </p>
+                            </div>
+                          </div>
+
+                          <div>
+                            <Link
+                              to="/connect"
+                              // to="/Subscribe"
+                              // state= {
+                              //   {
+                              //     isMonthly: monthlyPrice,
+                              //     SelectedServiceName: data.name
+                              //   }
+                              // }
+                              className="zen-dots-font max-sm:mt-4  mt-6 flex w-full px-4 py-3 bg-[#FFF5FA] text-[#b41dff] group-hover:text-white group-hover:bg-[#8a1dff] font-semibold text-xl justify-center rounded-md max-xs:text-[1rem] shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 max-sm:text-[1rem]"
+                            >
+                              Request a Plan
+                            </Link>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </Carousel>
+          </div>
+        </div>
+
         {/* Custom Website Build Button */}
         <div className="relative z-10 mx-6 py-4 mb-10 flex justify-center">
           <Link
@@ -179,10 +354,10 @@ export const PRICING_DATA = [
       "Advanced troubleshooting",
       "Multiple updates per month",
       "Full Support",
-      {
-        text: "Integrate advanced functionalities ",
-      //   info: "Already have a website? Choosing this plan will provide benefits for maintaining and updating your existing site. If you need a new website, these benefits will be applied as followed.",
-      },
+      // {
+      //   text: "Integrate advanced functionalities ",
+      // //   info: "Already have a website? Choosing this plan will provide benefits for maintaining and updating your existing site. If you need a new website, these benefits will be applied as followed.",
+      // },
     ],
     signUpFee: 200,
     monthlyPrice: 45,
