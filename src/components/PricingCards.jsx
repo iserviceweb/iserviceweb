@@ -117,7 +117,7 @@ function PricingCards({ monthlyPrice }) {
         >
           <div className="md:hidden py-12 z-10 ">
             <Carousel
-              className="rounded-xl "
+              className="rounded-xl"
               prevArrow={({ handlePrev }) => (
                 <IconButton
                   variant="text"
@@ -132,7 +132,7 @@ function PricingCards({ monthlyPrice }) {
                     viewBox="0 0 24 24"
                     strokeWidth={2}
                     stroke="currentColor"
-                    className="h-8 w-8"
+                    className="h-8 w-8 max-sm:h-6 max-sm:w-6"
                   >
                     <path
                       strokeLinecap="round"
@@ -156,7 +156,7 @@ function PricingCards({ monthlyPrice }) {
                     viewBox="0 0 24 24"
                     strokeWidth={2}
                     stroke="currentColor"
-                    className="h-8 w-8"
+                    className="h-8 w-8 max-sm:h-6 max-sm:w-6"
                   >
                     <path
                       strokeLinecap="round"
@@ -266,7 +266,7 @@ function PricingCards({ monthlyPrice }) {
                               //     SelectedServiceName: data.name
                               //   }
                               // }
-                              className="zen-dots-font max-sm:mt-4  mt-6 flex w-full px-4 py-3 bg-[#FFF5FA] text-[#b41dff] group-hover:text-white group-hover:bg-[#8a1dff] font-semibold text-xl justify-center rounded-md max-xs:text-[1rem] shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 max-sm:text-[1rem]"
+                              className="zen-dots-font max-sm:mt-4 mt-6 flex w-full px-4 py-3 bg-[#FFF5FA] text-[#b41dff] group-hover:text-white group-hover:bg-[#8a1dff] font-semibold text-xl justify-center rounded-md max-xs:text-[1rem] shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 max-sm:text-[1rem]"
                             >
                               Request a Plan
                             </Link>
@@ -285,7 +285,7 @@ function PricingCards({ monthlyPrice }) {
         <div className="relative z-10 mx-6 py-4 mb-10 flex justify-center">
           <Link
             to="/connect"
-            className="w-full max-w-5xl text-center rounded-2xl bg-[#8a1dff] px-8 py-5 text-xl font-semibold text-white shadow-lg hover:bg-[#6f16cc] transition-all duration-300 montserrat-font"
+            className="w-full max-w-5xl text-center rounded-2xl bg-[#8a1dff] max-sm:px-4 max-sm:py-4 px-8 py-5 text-xl font-semibold text-white shadow-lg hover:bg-[#6f16cc] transition-all duration-300 montserrat-font max-sm:text-[1rem]"
           >
             Need a Custom Website Built? Get a Quote
           </Link>
