@@ -26,7 +26,7 @@ function Testimonials() {
     },
     {
       quote:
-        "'learn web development from iserviceweb, now im helping my business grow!'",
+        "'iServiceWeb improved my website, and now my business looks more professional and runs smoother.'",
       author: "",
       role: "Founder of Startup",
       imageSrc: freelancer,
@@ -113,7 +113,7 @@ function Testimonials() {
 
 function Testimonial({ quote, author, role, imageSrc }) {
   return (
-    <div className="bg-[#F2E9FF]  rounded-lg shadow-lg mx-auto mt-10 p-4 ">
+    <div className="bg-[#F4EEFF] border border-[#8A1DFF]/20 rounded-lg shadow-lg mx-auto mt-10 p-4 ">
       <figure className="sm:flex-col lg:flex-col justify-center">
         <blockquote className="text-center max-sm:text-[base] font-normal italic leading-8 text-gray-900 sm:text-xl sm:leading-9 montserrat-font sm:w-auto lg:w-full whitespace-normal ">
           <p className="px-4">{quote}</p>

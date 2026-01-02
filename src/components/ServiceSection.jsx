@@ -2,7 +2,7 @@ import brand_ui from "../assets/brand_ui.png";
 import brand_hero from "../assets/brand_hero.png";
 import { Link } from "react-router-dom";
 import { InformationCircleIcon,} from "@heroicons/react/20/solid";
-import { useState } from "react";
+import { useState,useRef, useEffect} from "react";
 
 
 const info = [
@@ -50,7 +50,37 @@ const product = {
 
 function ServiceSection() {
 
+
   const [hoverService, setHoverService] = useState(null);
+
+  const popupRef = useRef(null);
+
+  useEffect(() => {
+    function handleOutside(e) {
+      if (popupRef.current && !popupRef.current.contains(e.target)) {
+        setHoverService(null);
+      }
+    }
+
+    document.addEventListener("mousedown", handleOutside);
+    document.addEventListener("touchstart", handleOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("touchstart", handleOutside);
+    };
+  }, []);
+
+useEffect(() => {
+  if (!hoverService) return;
+
+  const closeOnScroll = () => setHoverService(null);
+  window.addEventListener("scroll", closeOnScroll, { passive: true });
+
+  return () => window.removeEventListener("scroll", closeOnScroll);
+}, [hoverService]);
+
+
   return (
     <div className="bg-[#FBFCFD]">
       <div className="pt-6">
@@ -156,18 +186,23 @@ function ServiceSection() {
                   {product.services.map((service, index) => (
                     <li
                       key={service}
-                      className="text-gray-400 flex justify-between align-baseline relative"
+                      className="text-gray-400 flex justify-between items-center relative"
                     >
                       <span className="text-gray-600">{service}.</span>
 
                       <InformationCircleIcon
-                        className="ml-2 h-5 w-5 text-[#8A1DFF] hover:text-[#6A1FCC]"
-                        onClick={() => setHoverService(index)}
+                        className="ml-2 h-5 w-5 flex-shrink-0  text-[#8A1DFF] hover:text-[#6A1FCC]"
+                        onClick={() =>
+                          setHoverService(hoverService === index ? null : index)
+                        }
                         // onMouseEnter={() => setHoverService(index)}
-                        onMouseLeave={() => setHoverService(null)}
+                        // onMouseLeave={() => setHoverService(null)}
                       />
                       {hoverService === index && (
-                        <div className="absolute opacity-95 bg-[#F2E9FF] p-2 text-sm rounded shadow-md max-w-xs text-[#1C1C1E] z-10 border-l-2 border-[#8A1DFF] ">
+                        <div
+                          ref={popupRef}
+                          className="absolute opacity-95 bg-[#F2E9FF] p-2 text-sm rounded shadow-md max-w-xs text-[#1C1C1E] z-10 border-l-2 border-[#8A1DFF] "
+                        >
                           <p className="font-semibold">{service}:</p>{" "}
                           {info[index]}
                         </div>
