@@ -20,7 +20,7 @@ const CookieConsentBanner = () => {
     // console.log("Cookies:", cookies);
 
       if (cookies.userAcceptedCookies) {
-        setBannerVisible(true);
+        setBannerVisible(false);
       }
   
   }, []); // The empty dependency array ensures that this effect runs only once when the component mounts.

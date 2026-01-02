@@ -75,7 +75,7 @@ const FAQ_Answers = [
         answer:
           "We maintain open communication channels with our clients and address their queries and concerns promptly. Our dedicated client support team is here to assist you and foster client-centric relationships.",
       },
-     
+
       {
         question: "How can I get a price estimate for the services I need?",
         answer:
@@ -131,7 +131,7 @@ const FAQ_Answers = [
             Email:{" "}
             <a
               href="mailto:contact@iserviceweb.io"
-              className="text-[#0089f9] hover:underline decoration-sky-500"
+              className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
             >
               contact@iserviceweb.io
             </a>
@@ -144,7 +144,7 @@ const FAQ_Answers = [
             including specific terms and conditions, please refer to our{" "}
             <Link
               to="/terms"
-              className="text-[#0089f9] hover:underline  decoration-sky-500"
+              className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
             >
               Terms and Service
             </Link>{" "}
