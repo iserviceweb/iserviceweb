@@ -41,7 +41,7 @@ export default function Example() {
               <DialogPanel className="relative transform overflow-hidden rounded-lg bg-[#FBFCFD] text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg ">
                 <div className="bg-[#FBFCFD] px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
                   <div className="sm:flex sm:items-start">
-                    <div className="mx-auto flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-emerald-300 sm:mx-0 sm:h-10 sm:w-10">
+                    <div className="mx-auto flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-emerald-200 sm:mx-0 sm:h-10 sm:w-10">
                       <CheckCircleIcon
                         className="h-6 w-6 "
                         aria-hidden="true"
@@ -56,8 +56,9 @@ export default function Example() {
                       </DialogTitle>
                       <div className="mt-2">
                         <p className="text-sm text-gray-500 montserrat-font">
-                          Thank you! One of our trusted team memebers will contact
-                          you within 24-72 hours to begin your website journey. 😀
+                          Thank you! One of our trusted team memebers will
+                          contact you within 24-72 hours to begin your website
+                          journey. 😀
                         </p>
                       </div>
                     </div>
@@ -66,7 +67,7 @@ export default function Example() {
                 <div className="bg-gray-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6 ">
                   <button
                     type="button"
-                    className="inline-flex w-full justify-center rounded-md bg-emerald-400  px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-emerald-600 sm:ml-3 sm:w-auto"
+                    className="inline-flex w-full justify-center rounded-md bg-[#BFC3FF] hover:bg-[#8A1DFF] px-3 py-2 text-sm font-semibold text-white shadow-sm sm:ml-3 sm:w-auto"
                     onClick={() => setOpen(false)}
                   >
                     close

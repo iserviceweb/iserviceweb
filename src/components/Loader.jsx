@@ -6,12 +6,12 @@ function Loader({ message }) {
   return (
     <div className="flex flex-col justify-center items-center font-normal tracking-wider p-2 text-white">
       {message && <p>{message}</p>}
-      
+
       <Rings
         height="100"
         width="100"
         radius="9"
-        color="#7df50d"
+        color="#8A1DFF"
         wrapperStyle={{ padding: ".2em" }}
         visible={true}
         ariaLabel="rings-loading"

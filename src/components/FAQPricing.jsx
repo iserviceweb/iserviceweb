@@ -1,6 +1,6 @@
 // PricingFAQComponent.js
 
-import React, { useState } from "react";
+import { useState } from "react";
 
 
 const PricingFAQs = [
@@ -38,11 +38,6 @@ const PricingFAQs = [
     question: "How does iServiceWeb provide client support?",
     answer:
       "We maintain open communication channels with our clients and address their queries and concerns promptly. Our dedicated client support team is here to assist you and foster client-centric relationships.",
-  },
-  {
-    question: "How can I receive 1-on-1 web development tutoring?",
-    answer:
-      "Yes, we offer 1-on-1 web development tutoring sessions. If you're looking to enhance your web development skills, our personalized tutoring allows you to learn directly from experts in the field.",
   },
   {
     question: "How can I get a price estimate for the services I need?",

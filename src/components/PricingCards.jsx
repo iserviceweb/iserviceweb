@@ -124,7 +124,7 @@ function PricingCards({ monthlyPrice }) {
                   color={isHover ? "white" : "black"}
                   size="xl"
                   onClick={handlePrev}
-                  className="!absolute top-[70%] left-6 -translate-y-1/2 hover:!text-black bg-slate-200/50 hover:bg-slate-300/70 rounded-full p-1"
+                  className="!absolute top-[70%] left-6 -translate-y-1/2 text-black bg-slate-300/50 hover:bg-slate-400/70 rounded-full p-1 backdrop-blur-lg  drop-shadow-lg"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -148,7 +148,7 @@ function PricingCards({ monthlyPrice }) {
                   color={isHover ? "white" : "black"}
                   size="xl"
                   onClick={handleNext}
-                  className="!absolute top-[70%] right-6 -translate-y-1/2 hover:!text-black bg-slate-200/50 hover:bg-slate-300/70 rounded-full p-1"
+                  className="!absolute top-[70%] right-6 -translate-y-1/2 text-black bg-slate-300/50 hover:bg-slate-400/70 rounded-full p-1 backdrop-blur-lg drop-shadow-lg"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -266,7 +266,7 @@ function PricingCards({ monthlyPrice }) {
                               //     SelectedServiceName: data.name
                               //   }
                               // }
-                              className="zen-dots-font max-sm:mt-4 mt-6 flex w-full px-4 py-3 bg-[#FFF5FA] text-[#b41dff] group-hover:text-white group-hover:bg-[#8a1dff] font-semibold text-xl justify-center rounded-md max-xs:text-[1rem] shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 max-sm:text-[1rem]"
+                              className="zen-dots-font max-sm:mt-4 mt-6 flex w-full px-4 py-3 bg-[#F2E9FF] text-[#6A1FCC] group-hover:text-white group-hover:bg-[#8A1DFF] font-semibold text-xl justify-center rounded-md max-xs:text-[1rem] shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 max-sm:text-[1rem]"
                             >
                               Request a Plan
                             </Link>

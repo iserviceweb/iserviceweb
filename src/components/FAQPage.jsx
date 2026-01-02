@@ -75,11 +75,7 @@ const FAQ_Answers = [
         answer:
           "We maintain open communication channels with our clients and address their queries and concerns promptly. Our dedicated client support team is here to assist you and foster client-centric relationships.",
       },
-      {
-        question: "How can I receive 1-on-1 web development tutoring?",
-        answer:
-          "Yes, we offer 1-on-1 web development tutoring sessions. If you're looking to enhance your web development skills, our personalized tutoring allows you to learn directly from experts in the field.",
-      },
+     
       {
         question: "How can I get a price estimate for the services I need?",
         answer:
@@ -231,17 +227,17 @@ function FAQPage() {
                       onClick={() => toggleFAQ(faqIndex)}
                       className={` mt-6 montserrat-font ${
                         expandedIndex === faqIndex
-                          ? "text-indigo-600 "
-                          : "text-[#0089f9]"
-                      } rounded-full px-4 py-2 font-semibold hover:bg-gray-100 focus:outline-none`}
+                          ? "text-[#6A1FCC]"
+                          : "text-[#8A1DFF]"
+                      } rounded-full px-4 py-2 font-semibold hover:bg-gray-200 focus:outline-none`}
                     >
                       {faq.question}
                     </button>
                     <span
                       className={`text-2xl montserrat-font  ${
                         expandedIndex === faqIndex
-                          ? "text-indigo-600"
-                          : "text-[#0089f9]"
+                          ? "text-[#6A1FCC]"
+                          : "text-[#8A1DFF]"
                       }`}
                     >
                       {expandedIndex === faqIndex ? "-" : "+"}

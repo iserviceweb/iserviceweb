@@ -20,7 +20,7 @@ const CookieConsentBanner = () => {
     // console.log("Cookies:", cookies);
 
       if (cookies.userAcceptedCookies) {
-        setBannerVisible(false);
+        setBannerVisible(true);
       }
   
   }, []); // The empty dependency array ensures that this effect runs only once when the component mounts.
@@ -48,7 +48,7 @@ const CookieConsentBanner = () => {
   return (
     <>
       {bannerVisible && (
-        <section className="fixed max-w-md p-4 mx-auto bg-[#FBFCFD] border border-gray-200 dark:bg-gray-800 max-sm:m-3 sm:left-12 bottom-16 dark:border-gray-700 rounded-2xl drop-shadow-2xl ">
+        <section className="fixed max-w-md p-4 mx-auto bg-[#F9F5FF] border border-gray-200 dark:bg-gray-800 max-sm:m-3 sm:left-12 bottom-16 rounded-2xl drop-shadow-2xl">
           <h2 className="font-semibold text-gray-800 dark:text-white">
             🍪 Cookie Notice
           </h2>
@@ -56,7 +56,10 @@ const CookieConsentBanner = () => {
           <p className="mt-4 text-sm text-gray-600 dark:text-gray-300 montserrat-font ">
             We use cookies to ensure that we give you the best experience on our
             website.{" "}
-            <Link to="/privacy" className="text-blue-500 hover:underline">
+            <Link
+              to="/privacy"
+              className="text-[#8A1DFF] hover:underline hover:text-[#6A1FCC]"
+            >
               Read cookies policies
             </Link>
             .
@@ -65,14 +68,14 @@ const CookieConsentBanner = () => {
           <div className="flex max-sm:justify-center items-center justify-between mt-4 gap-x-4 shrink-0 flex-row-reverse">
             <div className="flex gap-x-4">
               <button
-                className="text-xs bg-[#007BFF] font-medium rounded-lg hover:bg-gray-700 text-white px-4 py-2.5 duration-300 transition-colors focus:outline-none"
+                className="text-xs bg-[#8A1DFF] font-medium rounded-lg hover:bg-[#6A1FCC] text-white px-4 py-2.5 duration-300 transition-colors focus:outline-none"
                 onClick={handleAccept}
               >
                 Accept
               </button>
 
               <button
-                className="text-xs bg-red-600 font-medium rounded-lg hover:bg-red-500 text-white px-4 py-2.5 duration-300 transition-colors focus:outline-none"
+                className="text-xs bg-[#EF4444] font-medium rounded-lg hover:bg-[#DC2626] text-white px-4 py-2.5 duration-300 transition-colors focus:outline-none"
                 onClick={handleDecline}
               >
                 Decline

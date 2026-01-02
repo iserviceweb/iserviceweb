@@ -400,7 +400,10 @@ function ConnectForm({
               />
               <span className="ml-2  max-sm:text-xs text-sm text-gray-900">
                 By selecting this, you agree to our{" "}
-                <Link className="text-[#b41dff] max-sm:text-xs" to="/privacy">
+                <Link
+                  className="text-[#8A1DFF] max-sm:text-xs hover:text-[#6A1FCC]"
+                  to="/privacy"
+                >
                   privacy policy.
                 </Link>
               </span>
@@ -416,7 +419,7 @@ function ConnectForm({
             <button
               type="button"
               onClick={handleSaveDraft}
-              className="block w-4/6 mx-auto rounded-md px-3.5 py-2.5 text-center text-sm font-normal text-white shadow-sm bg-[#0089f9] hover:bg-indigo-500"
+              className="block w-4/6 mx-auto rounded-md px-3.5 py-2.5 text-center text-sm font-normal text-white shadow-sm bg-[#8A1DFF] hover:bg-[#6A1FCC]"
             >
               Save Draft
             </button>

@@ -33,9 +33,9 @@ const product = {
   description:
     "Need a new website? We can help with that too—contact us for a personalized plan.",
   services: [
-    "Website Maintenance & Updates",
     "Troubleshooting & Performance Optimization",
     "Responsive & Functional Design Checks",
+    "Website Maintenance & Updates",
     "Security & CMS Management",
     "Domain & Hosting Support",
     "Consultation & Strategy",
@@ -129,7 +129,7 @@ function ServiceSection() {
             <form className="mt-10">
               <Link
                 to="/pricing"
-                className="mt-10 flex w-full items-center justify-center rounded-md border border-transparent bg-[#b41dff] px-8 py-3 text-base font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                className="mt-10 flex w-full items-center justify-center rounded-md border border-transparent bg-[#8A1DFF] px-8 py-3 text-base font-medium text-white hover:bg-[#6A1FCC] focus:outline-none focus:ring-2 focus:ring-[#8A1DFF] focus:ring-offset-2"
               >
                 view our prices
               </Link>
@@ -161,13 +161,13 @@ function ServiceSection() {
                       <span className="text-gray-600">{service}.</span>
 
                       <InformationCircleIcon
-                        className="ml-2 h-4 w-4 max-sm:h-3 text-blue-500 cursor-pointer hover:text-[#777579]"
+                        className="ml-2 h-5 w-5 text-[#8A1DFF] hover:text-[#6A1FCC]"
                         onClick={() => setHoverService(index)}
                         // onMouseEnter={() => setHoverService(index)}
                         onMouseLeave={() => setHoverService(null)}
                       />
                       {hoverService === index && (
-                        <div className="absolute opacity-96 bg-red-400 p-2 text-sm rounded shadow-md max-w-xs text-black z-10">
+                        <div className="absolute opacity-95 bg-[#F2E9FF] p-2 text-sm rounded shadow-md max-w-xs text-[#1C1C1E] z-10 border-l-2 border-[#8A1DFF] ">
                           <p className="font-semibold">{service}:</p>{" "}
                           {info[index]}
                         </div>

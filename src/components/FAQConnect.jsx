@@ -78,17 +78,17 @@ const FAQConnect = () => {
                 onClick={() => toggleFAQ(faqIndex)}
                 className={` mt-6 montserrat-font  ${
                   expandedIndex === faqIndex
-                    ? "text-indigo-600 "
-                    : "text-[#8a1dff]"
-                } max-sm:text-sm rounded-full px-4 max-sm:px-2  py-2 font-semibold hover:bg-gray-100 focus:outline-none`}
+                    ? "text-[#6A1FCC]"
+                    : "text-[#8A1DFF]"
+                } max-sm:text-sm rounded-full px-4 max-sm:px-2  py-2 font-semibold hover:bg-gray-200 focus:outline-none`}
               >
                 {faq.question}
               </button>
               <span
                 className={`text-2xl montserrat-font  ${
                   expandedIndex === faqIndex
-                    ? "text-indigo-600"
-                    : "text-[#8a1dff]"
+                    ? "text-[#6A1FCC]"
+                    : "text-[#8A1DFF]"
                 }`}
               >
                 {expandedIndex === faqIndex ? "-" : "+"}

@@ -86,7 +86,7 @@ function Testimonials() {
     <section className="relative isolate overflow-hidden bg-[#FBFCFD] px-6 py-20 sm:py-28 lg:px-8 ">
       <div className="lg:max-w-auto text-center">
         <p className="mt-2 max-sm:text-[1.72rem] font-normal tracking-tighter text-gray-900 sm:text-3xl">
-          What Our <span className="text-[#0089f9]">Clients</span> Say
+          What Our <span className="text-[#8A1DFF]">Clients</span> Say
         </p>
         <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
           Join the list of satisfied clients who have experienced exceptional
@@ -113,7 +113,7 @@ function Testimonials() {
 
 function Testimonial({ quote, author, role, imageSrc }) {
   return (
-    <div className="bg-[#efefef]  rounded-lg shadow-lg mx-auto mt-10 p-4 ">
+    <div className="bg-[#F2E9FF]  rounded-lg shadow-lg mx-auto mt-10 p-4 ">
       <figure className="sm:flex-col lg:flex-col justify-center">
         <blockquote className="text-center max-sm:text-[base] font-normal italic leading-8 text-gray-900 sm:text-xl sm:leading-9 montserrat-font sm:w-auto lg:w-full whitespace-normal ">
           <p className="px-4">{quote}</p>

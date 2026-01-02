@@ -338,15 +338,9 @@ function TermsAndServices() {
                 <p>
                   We believe in open communication and working collaboratively
                   to address concerns. To initiate informal negotiations, please
-                  contact our customer support team at{" "}
-                  <a
-                    className="text-[#0089f9] hover:underline  decoration-sky-500"
-                    href="mailto:contact@iserviceweb.io"
-                  >
-                    contact@iserviceweb.io
-                  </a>
-                  When contacting us, be prepared to describe your dispute in
-                  detail to help us understand the issue better.
+                  contact our customer support team at text-[#8A1DFF] When
+                  contacting us, be prepared to describe your dispute in detail
+                  to help us understand the issue better.
                 </p>
                 <h4 className="text-md font-semibold mt-4">Mediation Period</h4>
                 <p>
@@ -401,7 +395,7 @@ function TermsAndServices() {
                   team first. You can reach our dedicated support team by
                   emailing{" "}
                   <a
-                    className="text-[#0089f9] hover:underline  decoration-sky-500"
+                    className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
                     href="mailto:contact@iserviceweb.io"
                   >
                     contact@iserviceweb.io
@@ -470,7 +464,10 @@ function TermsAndServices() {
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
                 <p>
                   Learn more about our{" "}
-                  <Link to="/privacy" className="underline decoration-sky-500">
+                  <Link
+                    to="/privacy"
+                    className="underline decoration-[#8A1DFF] hover:text-[#6A1FCC] hover:decoration-[#6A1FCC]"
+                  >
                     Privacy Policy
                   </Link>
                 </p>
@@ -588,7 +585,7 @@ function TermsAndServices() {
                 <p>iserviceweb </p>
                 <p>
                   <a
-                    className="text-[#0089f9] hover:underline  decoration-sky-500"
+                    className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
                     href="mailto:contact@iserviceweb.io"
                   >
                     contact@iserviceweb.io

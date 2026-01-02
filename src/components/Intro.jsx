@@ -33,7 +33,7 @@ function Intro() {
           aria-hidden="true"
         >
           <div
-            className="relative left-[calc(50%-11rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 rotate-[30deg] bg-gradient-to-tr from-[#3AB6FF] to-[#8C52FF] opacity-20 sm:left-[calc(50%-30rem)] sm:w-[72.1875rem]"
+            className="relative left-[calc(50%-11rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 rotate-[30deg] bg-gradient-to-tr from-[#F2E9FF] to-[#8A1DFF] opacity-20 sm:left-[calc(50%-30rem)] sm:w-[72.1875rem]"
             style={{
               clipPath:
                 "polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)",
@@ -42,22 +42,25 @@ function Intro() {
         </div>
         <div className="mx-auto py-20 sm:py-20 lg:py-44 max-w-4xl">
           <div className="sm:mb-8 sm:flex sm:justify-center text-center">
-            <div className="max-sm:mb-6 relative flex flex-wrap justify-center items-center rounded-lg px-3 py-1 text-xs leading-6 text-white bg-gradient-to-r from-emerald-600 to-emerald-700 ">
-              <img
+            <div className="max-sm:mb-6 relative flex flex-wrap justify-center items-center rounded-lg px-3 py-1 text-xs leading-6 text-white bg-gradient-to-r from-[#8A1DFF] to-[#6A1FCC]">
+              {/* <img
                 src={christmasTree}
                 alt="christmas-tree"
                 className="inline-block max-sm:mr-0 mr-3  w-8 h-8 align-middle rotate-x-15 -rotate-y-30 animate-pulse "
-              />
+              /> */}
               <p className="montserrat-font font-semibold">
-                Holiday Special through January 31, 2026. Limited time web
+                ✨ Holiday Special through January 31, 2026. Limited time web
                 services promotion, for new clients!{" "}
               </p>
 
               <Link
                 to="/connect"
-                className="font-normal text-yellow-300 max-sm:ml-0 ml-2 transform hover:scale-105 underline whitespace-nowrap"
+                className="font-normal text-yellow-400 max-sm:ml-0 ml-2 transform hover:scale-105 underline whitespace-nowrap"
               >
-                <span className="absolute inset-0 max-sm:mr-0 " aria-hidden="true" />
+                <span
+                  className="absolute inset-0 max-sm:mr-0 "
+                  aria-hidden="true"
+                />
                 Book now
               </Link>
             </div>
@@ -84,13 +87,13 @@ function Intro() {
             <div className="mt-10 flex items-center justify-center gap-x-6">
               <Link
                 to="/services"
-                className="rounded-md bg-[#0089f9] hover:bg-[#b41dff] px-3.5 py-2.5 text-sm max-sm:text-[1rem] font-normal text-white shadow-sm hover:bg-[#00b2f9f0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00b2f9f0]"
+                className="rounded-md bg-[#8A1DFF] hover:bg-[#6A1FCC] px-3.5 py-2.5 text-sm max-sm:text-[1rem] font-normal text-white shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8A1DFF]"
               >
                 Get started
               </Link>
               <Link
                 to="/about"
-                className="text-sm font-semibold leading-6 text-gray-900 underline-offset-2 underline decoration-sky-500"
+                className="text-sm font-semibold leading-6 text-gray-900 underline-offset-2 underline decoration-[#8A1DFF] hover:decoration-[#6A1FCC]"
               >
                 Learn more <span aria-hidden="true">→</span>
               </Link>
@@ -102,7 +105,7 @@ function Intro() {
           aria-hidden="true"
         >
           <div
-            className="relative left-[calc(50%+3rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 bg-gradient-to-tr from-[#3AB6FF] to-[#8C52FF] opacity-20 sm:left-[calc(50%+36rem)] sm:w-[72.1875rem]"
+            className="relative left-[calc(50%+3rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 bg-gradient-to-tr from-[#F2E9FF] to-[#8A1DFF] opacity-20 sm:left-[calc(50%+36rem)] sm:w-[72.1875rem]"
             style={{
               clipPath:
                 "polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)",

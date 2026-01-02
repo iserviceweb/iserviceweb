@@ -43,8 +43,8 @@ function AboutInfo() {
         <div className="lg:col-span-2 lg:col-start-1 lg:row-start-1 lg:mx-auto lg:grid lg:w-full lg:max-w-7xl lg:grid-cols-2 lg:gap-x-8 lg:px-8">
           <div className="lg:pr-4">
             <div className="lg:max-w-lg relative isolate  pt-12  lg:px-2 ">
-              <p className="text-sm font-semibold  text-[#8a1dff] mb-2">
-                About iserviceweb
+              <p className="text-sm font-semibold text-[#8A1DFF] mb-2 tracking-tight">
+                About iServiceWeb
               </p>
               <h1 className="lg:text-6xl md:text-[3rem] sm:text-[rem]  max-sm:text-[1.72rem] font-normal text-gray-900 leading-tight">
                 Striving Excellence
@@ -69,7 +69,7 @@ function AboutInfo() {
                 ownership, blending creativity and technical skill to help
                 clients thrive online.
               </p>
-            
+
               <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
                 With years of experience and a profound understanding of the
                 digital ecosystem, we're dedicated to delivering exceptional
@@ -89,12 +89,12 @@ function AboutInfo() {
           <div className="lg:pr-4">
             <div className="max-w-xl text-base leading-7 text-gray-700 lg:max-w-lg">
               <ul role="list" className="mt-8 space-y-8 text-gray-600">
-                <p className="text-sm font-semibold  text-[#8a1dff]">
-                  Why iserviceWeb ?
+                <p className="text-sm font-semibold  text-[#8A1DFF] mb-2 tracking-tight">
+                  Why iServiceWeb ?
                 </p>
                 <li className="flex gap-x-3">
                   <LightBulbIcon
-                    className="mt-1 h-5 w-5 flex-none text-[#8a1dff]"
+                    className="mt-1 h-5 w-5 flex-none text-[#8A1DFF] hover:text-[#6A1FCC]"
                     aria-hidden="true"
                   />
                   <span className="montserrat-font">
@@ -107,7 +107,7 @@ function AboutInfo() {
                 </li>
                 <li className="flex gap-x-3">
                   <ArrowsPointingInIcon
-                    className="mt-1 h-5 w-5 flex-none text-[#8a1dff]"
+                    className="mt-1 h-5 w-5 flex-none text-[#8A1DFF] hover:text-[#6A1FCC]"
                     aria-hidden="true"
                   />
                   <span className="montserrat-font">
@@ -119,7 +119,7 @@ function AboutInfo() {
                 </li>
                 <li className="flex gap-x-3">
                   <BoltIcon
-                    className="mt-1 h-5 w-5 flex-none text-[#8a1dff]"
+                    className="mt-1 h-5 w-5 flex-none text-[#8A1DFF] hover:text-[#6A1FCC]"
                     aria-hidden="true"
                   />
                   <span className="montserrat-font">

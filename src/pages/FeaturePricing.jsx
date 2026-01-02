@@ -40,15 +40,18 @@ const FeaturePricing = () => {
                 id="small-toggle"
                 className="sr-only peer"
               />
-              <div className="w-9 h-5 flex-1 align-middle bg-gray-200 peer-focus:outline-none dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-0.5 after:bg-[#FBFCFD] after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-[#00b2f9f0] "></div>
+              <div
+                className="w-9 h-5 flex-1 align-middle bg-gray-200 peer-focus:outline-none dark:peer-focus:ring-[#8A1DFF] rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-0.5 after:bg-[#FBFCFD] after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#8A1DFF]
+"
+              ></div>
             </label>
           </div>
           <p>yearly</p>
         </div>
         <div className="text-center pb-10  max-sm:py-4 mx-auto relative z-20">
-          <p className=" text-sm md:text-lg text-[#8a1dff] text-center">
-            Save <span className="text-emerald-700">$50</span> with an annual
-            subscription
+          <p className="text-sm md:text-base text-center text-slate-600">
+            <span className="text-[#8A1DFF] font-medium">Save $50</span> with an
+            annual subscription
           </p>
         </div>
       </div>
