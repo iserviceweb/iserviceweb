@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 
 const FAQ_Answers = [
@@ -75,7 +75,6 @@ const FAQ_Answers = [
         answer:
           "We maintain open communication channels with our clients and address their queries and concerns promptly. Our dedicated client support team is here to assist you and foster client-centric relationships.",
       },
-
       {
         question: "How can I get a price estimate for the services I need?",
         answer:
