@@ -1,4 +1,3 @@
-import React from 'react'
 import { Link } from 'react-router-dom'
 
 
@@ -15,7 +14,7 @@ function ConnectFormDraft({handleSubmit, initialDetails}) {
                   className="truncate block text-sm max-sm:text-xs font-normal leading-6 text-gray-900 "
                 >
                   Service Options{" "}
-                  <span className="required-field text-red-500">*</span>
+                  <span className="required-field text-red-700">*</span>
                 </label>
                 <select
                   value={initialDetails.selectedService}
@@ -38,7 +37,7 @@ function ConnectFormDraft({handleSubmit, initialDetails}) {
                     className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-2"
                   >
                     First name{" "}
-                    <span className="required-field text-red-500">*</span>
+                    <span className="required-field text-red-700">*</span>
                   </label>
 
                   <input
@@ -84,7 +83,7 @@ function ConnectFormDraft({handleSubmit, initialDetails}) {
                   className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-3 "
                 >
                   Email address{" "}
-                  <span className="required-field text-red-500">*</span>
+                  <span className="required-field text-red-700">*</span>
                 </label>
                 <input
                   value={initialDetails.email}
@@ -106,7 +105,7 @@ function ConnectFormDraft({handleSubmit, initialDetails}) {
                   className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-3"
                 >
                   Phone Number {""}
-                  <span className="required-field text-red-500">*</span>
+                  <span className="required-field text-red-700">*</span>
                 </label>
                 <div className="relative mt-2.5">
                   <div className="absolute inset-y-0 flex items-center">
@@ -190,7 +189,7 @@ function ConnectFormDraft({handleSubmit, initialDetails}) {
                     className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-3"
                   >
                     Budget Range{" "}
-                    <span className="required-field text-red-500">*</span>
+                    <span className="required-field text-red-700">*</span>
                   </label>
                   <input
                     value={initialDetails.budget}
@@ -215,7 +214,7 @@ function ConnectFormDraft({handleSubmit, initialDetails}) {
                     className="truncate block text-sm max-sm:text-xs font-normal leading-6 text-gray-900 mt-3"
                   >
                     Timeline{" "}
-                    {/* <span className="required-field text-red-500">*</span> */}
+                    {/* <span className="required-field text-red-700">*</span> */}
                   </label>
                   <input
                     value={initialDetails.timeline}
@@ -257,7 +256,7 @@ function ConnectFormDraft({handleSubmit, initialDetails}) {
                 className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-3"
               >
                 Details
-                <span className="required-field text-red-500"> *</span>
+                <span className="required-field text-red-700"> *</span>
               </label>
               <div className="mt-2.5 shadow-md sm:col-span-2">
                 <textarea

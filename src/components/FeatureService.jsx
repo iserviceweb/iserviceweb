@@ -44,12 +44,12 @@ function FeatureService() {
                 Is your websites up to date? Our experts ensure design
                 integrity, responsiveness, and flawless functionality. Keep your
                 online presence fresh and engaging.{" "}
-                <Link
+                {/* <Link
                   to="/services"
-                  className="text-sm font-semibold leading-6 text-gray-900"
+                  className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline font-medium"
                 >
                   Learn more <span aria-hidden="true">→</span>
-                </Link>
+                </Link> */}
               </p>
               <dl className="mt-10 max-w-xl space-y-8 text-base leading-7 text-gray-600 lg:max-w-none">
                 {features.map((feature) => (

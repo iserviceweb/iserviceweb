@@ -76,7 +76,7 @@ function Connect() {
     const inputErrors = {};
     // Check for input errors
     if (name === "") {
-      inputErrors.name = "enter name.";
+      inputErrors.name = "required";
     }
     // if (last === "") {
     //   inputErrors.last = "Please enter your last name.";
@@ -85,12 +85,12 @@ function Connect() {
     //   inputErrors.phone = "enter a phone number.";
     // }
     if (email === "") {
-      inputErrors.email = "enter your email.";
+      inputErrors.email = "required";
     } else if (!/\S+@\S+\.\S+/.test(email)) {
-      inputErrors.email = "Please enter a valid email address.";
+      inputErrors.email = "required";
     }
     if (budget === "") {
-      inputErrors.budget = "add a budget range.";
+      inputErrors.budget = "required";
     }
     // if (company === "") {
     //   inputErrors.company = "Please add Company name.";
@@ -105,10 +105,10 @@ function Connect() {
     //   inputErrors.examples = "Please add any website examples.";
     // }
     if (selectedService === "") {
-      inputErrors.selectedService = "select a service.";
+      inputErrors.selectedService = "required";
     }
     if (message === "") {
-      inputErrors.message = "enter details.";
+      inputErrors.message = "required";
     }
     if (privacyPolicyChecked === false && !privacyPolicyChecked) {
       inputErrors.privacyPolicyChecked =
@@ -376,7 +376,7 @@ function Connect() {
       <div className=" text-center isolate px-6 pt-12  lg:px-8 relative  sm:pt-32  ">
         <ConnectIntro />
       </div>
-      <div className="bg-[#FBFCFD] isolate  ">
+      <div className="bg-[#FBFCFD] isolate">
         {!showBookingComponent && (
           <div>
             <ConnectForm

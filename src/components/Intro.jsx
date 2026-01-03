@@ -93,10 +93,17 @@ function Intro() {
               </Link>
               <Link
                 to="/about"
+                className="text-sm font-medium text-[#8a1dff] border border-[#8a1dff] rounded-md px-4 py-2 transition-colors hover:bg-[#8a1dff]/10"
+              >
+                Learn more
+              </Link>
+
+              {/* <Link
+                to="/about"
                 className="text-sm font-semibold leading-6 text-gray-900 underline-offset-2 underline decoration-[#8A1DFF] hover:decoration-[#6A1FCC]"
               >
                 Learn more <span aria-hidden="true">→</span>
-              </Link>
+              </Link> */}
             </div>
           </div>
         </div>
