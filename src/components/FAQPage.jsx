@@ -171,7 +171,7 @@ const FAQ_Answers = [
           <>
             To get an accurate price estimate, start by scheduling a free
             consultation or submitting a request through our{" "}
-            <a href="/connect" className="text-[#8A1DFF] hover:underline">
+            <a href="#/connect" className="text-[#8A1DFF] hover:underline">
               contact form
             </a>
             . We review your goals, project scope, timeline, and any existing
@@ -261,7 +261,6 @@ const FAQ_Answers = [
   {
     title: "Contact",
     questions: [
-    
       {
         question: "How do I choose a plan",
         answer: (
@@ -301,7 +300,7 @@ const FAQ_Answers = [
         answer: (
           <>
             "To ask a general question, click the{" "}
-            <a href="/connect" className="text-[#8A1DFF] hover:underline">
+            <a href="#/connect" className="text-[#8A1DFF] hover:underline">
               Contact Us{" "}
             </a>{" "}
             button on the website, then select “General Question” from the
@@ -316,7 +315,7 @@ const FAQ_Answers = [
           <>
             Booking a free consultation is simple. You can schedule it directly
             through our{" "}
-            <a href="/connect" className="text-[#8A1DFF] hover:underline">
+            <a href="#/connect" className="text-[#8A1DFF] hover:underline">
               contact form{" "}
             </a>
             and selecting “Free Consultation” from the service dropdown. Once we

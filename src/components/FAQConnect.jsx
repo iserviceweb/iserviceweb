@@ -4,24 +4,69 @@ import React, { useState } from "react";
 
   const ConnectFAQs = [
     {
-      question: "How does the versatile form work?",
-      answer:
-        "Our versatile form serves multiple purposes, providing a seamless experience for different requests. Simply choose your options through our service options drop-down and fill out the necessary information. One of our team members will get back to you as soon as possible.",
+      question: "How do I choose a plan",
+      answer: (
+        <>
+          <p>Choosing a plan is simple:</p>
+          <br />
+          <ol
+            className=""
+            style={{ listStyleType: "decimal", paddingLeft: "1.5rem" }}
+          >
+            <li>
+              Review the options on our
+              <a className="text-[#8A1DFF] hover:underline" href="#/pricing"> Pricing page</a>, which outline the Starter,
+              Standard, and Premium plans.
+            </li>
+            <li>
+              Consider your current website needs and the level of ongoing
+              maintenance, updates, and support you require.
+            </li>
+            <li>
+              Select the plan that best matches your goals and submit your
+              choice through the contact form.
+            </li>
+            <li>
+              Once submitted, we’ll follow up to confirm the plan and discuss
+              any additional details to ensure it meets your needs.
+            </li>
+          </ol>
+          <br />
+          All plans include ongoing technical support and maintenance, so you
+          can focus on your business while we keep your website running
+          smoothly.
+        </>
+      ),
     },
-    // {
-    //   question: "How to choose our plan",
-    //   answer:
-    //     "Fill out the form to initiate your project plan. Choose from our affordable subscription-based plans, including Starter, Standard, and Premium. After the initial signup fee, we charge a reasonable monthly maintenance fee.",
-    // },
     {
-      question: "How to ask a General Question",
-      answer:
-        "Have a specific inquiry or need general information? Use the form to ask your question, and our team will provide you with the necessary details.",
+      question: "How can I contact iServiceWeb with a question?",
+      answer: (
+        <>
+          To ask a general question, select “General Question” from the service
+          dropdown. Once your message is submitted, we’ll respond promptly to
+          address your inquiry or provide guidance as needed.",
+        </>
+      ),
     },
     {
       question: "How to book a Free Consultation",
-      answer:
-        "Interested in discussing your project with one of our developers? Schedule a free consultation through the form service option, and our experts will guide you in getting started.",
+      answer: (
+        <>
+          Booking a free consultation is simple. You can schedule it directly
+          through{" "}
+          <a href="#/connect" className="text-[#8A1DFF] hover:underline">
+            this form{" "}
+          </a>
+          and selecting “Free Consultation” from the service dropdown. Once we
+          receive your request, we’ll follow up to confirm a time and gather any
+          details needed to make the session productive.
+          <br />
+          <br />
+          During the consultation, we discuss your goals, review your current
+          website or project needs, and provide guidance or recommendations
+          tailored to your business.
+        </>
+      ),
     },
   ];
 
