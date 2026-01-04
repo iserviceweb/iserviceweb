@@ -7,33 +7,110 @@ const FAQ_Answers = [
     questions: [
       {
         question: "What is iServiceWeb?",
-        answer:
-          "iServiceWeb is your one-stop destination for top-notch web development and digital solutions. At iServiceWeb, we're passionate about innovation and committed to excellence in the digital realm. Our mission is to empower individuals and businesses to succeed in the ever-evolving online landscape. Whether you need website updates, domain and email solutions, troubleshooting, expert consultation, or dedicated client support, iServiceWeb has got you covered. Explore our range of services and let us help you confidently navigate the digital world. Your success is our priority, and we're excited to be part of your digital journey.",
+        answer: (
+          <>
+            iServiceWeb is a web services and maintenance focused provider that
+            helps individuals and small businesses keep their websites reliable,
+            secure, and up to date. While building websites is part of what we
+            do, our primary focus is ongoing maintenance, technical support, and
+            performance improvements after launch.
+            <br />
+            <br />
+            Many platforms make it easy to create a website, but keeping it
+            functional, secure, and optimized over time requires ongoing
+            attention. We handle updates, troubleshooting, backend optimization,
+            and technical upkeep so clients are not left managing issues on
+            their own.
+          </>
+        ),
       },
       {
         question: "What services do you offer?",
-        answer:
-          "We offer a range of services including user-friendly interface design, efficient backend optimization, enhanced operations streamlining, branding-centric approach, website updates, domain transfers, website creation, troubleshooting, consultation, client support, and 1-on-1 web development tutoring.",
+        answer: (
+          <>
+            We provide website maintenance, technical support, and ongoing
+            improvements for existing websites. Our core services include
+            updates, troubleshooting, performance optimization, backend
+            configuration, domain and email setup guidance, and long term
+            technical upkeep.
+            <br />
+            <br />
+            While many platforms make it easy to create a website, keeping it
+            secure, functional, and up to date requires ongoing attention. We
+            also build websites when needed, but our primary focus is
+            maintaining and supporting websites after launch so clients are not
+            left managing issues on their own.
+          </>
+        ),
+      },
+      {
+        question: "How do you keep my website running efficiently?",
+        answer: (
+          <>
+            We keep your website reliable, fast, and secure through ongoing
+            maintenance and technical oversight. This includes applying updates,
+            monitoring performance, troubleshooting issues, optimizing backend
+            processes, and managing integrations so everything continues to work
+            smoothly.
+            <br />
+            <br />
+            Our proactive approach prevents downtime, slow performance, and
+            other issues that could affect visitors or your business operations,
+            ensuring your site always runs efficiently.
+          </>
+        ),
+      },
+      {
+        question: "How do you ensure my website reflects my brand?",
+        answer: (
+          <>
+            We align your website’s design, content, and features with your
+            brand identity to create a consistent and recognizable online
+            presence. This includes matching visual elements, tone, and
+            messaging to your brand guidelines, and maintaining that consistency
+            through ongoing updates and maintenance.
+            <br />
+            <br />
+            By managing both the technical setup and regular upkeep, we make
+            sure your website continues to represent your brand accurately as it
+            evolves over time.
+          </>
+        ),
       },
       {
         question: "How does iServiceWeb ensure a user-friendly interface?",
-        answer:
-          "Our design experts focus on creating visually appealing and intuitive interfaces that prioritize the user experience. We design interfaces that are easy to navigate and interact with, ensuring a seamless and enjoyable user experience.",
+        answer: (
+          <>
+            We focus on keeping websites easy to use, consistent, and reliable
+            over time. User friendly interfaces are achieved through clear
+            layouts, intuitive navigation, responsive behavior across devices,
+            and ongoing adjustments as content or requirements change.
+            <br />
+            <br />
+            Rather than treating usability as a one time design task, we
+            maintain and refine the interface through updates, performance
+            improvements, and troubleshooting to ensure the site continues to
+            work smoothly for real users.
+          </>
+        ),
       },
       {
-        question: "What is backend optimization, and why is it important?",
-        answer:
-          "Backend optimization involves improving the performance, scalability, and security of the core systems of your web application. It's essential because an optimized backend ensures that your website or app runs smoothly, handles high traffic loads, and keeps your data secure.",
-      },
-      {
-        question: "What does 'enhanced operations streamlining' mean?",
-        answer:
-          "Enhanced operations streamlining refers to our expertise in making your operational processes more efficient and cost-effective. We optimize workflows and processes to improve productivity and reduce operational costs, ultimately helping your business run more smoothly.",
-      },
-      {
-        question: "How does iServiceWeb approach branding ?",
-        answer:
-          "We take a branding-centric approach to web development, ensuring that your online presence aligns with your brand identity. We create designs and features that are consistent with your brand, helping you maintain a recognizable and cohesive presence online.",
+        question:
+          "How do you keep websites running smoothly behind the scenes?",
+        answer: (
+          <>
+            We ensure websites stay reliable, fast, and secure through ongoing
+            maintenance and technical oversight. This includes applying updates,
+            monitoring performance, troubleshooting issues, optimizing backend
+            processes, and managing integrations so everything continues to work
+            as intended.
+            <br />
+            <br />
+            Rather than addressing problems only when they arise, we proactively
+            maintain sites to prevent downtime, slow performance, and other
+            issues that could affect visitors or business operations.
+          </>
+        ),
       },
     ],
   },
@@ -43,7 +120,7 @@ const FAQ_Answers = [
       {
         question: "Are hosting and domain services included in the pricing?",
         answer:
-          "No, our pricing for web development services does not include hosting and domain services. Clients are responsible for securing their own hosting and domain. If assistance is needed in setting up a domain, standard rates will apply along with the hours spent on the service. For more details, please refer to our pricing page or contact our team for personalized assistance.",
+          "Hosting and domain services are not included in maintenance or website build pricing. Clients are responsible for securing their own hosting and domain. Assistance with setup is available at standard hourly rates.",
       },
       {
         question: "Can iServiceWeb help with website updates?",
@@ -52,8 +129,21 @@ const FAQ_Answers = [
       },
       {
         question: "What services are included in domain transfers?",
-        answer:
-          "Our domain transfer services include connecting new domain names to your websites, setting up professional email addresses associated with those domains, and providing guidance on domain configurations.",
+        answer: (
+          <>
+            We guide you through transferring or connecting your domain and
+            handle the technical setup to ensure it works correctly with your
+            website. This includes configuring DNS records, connecting the
+            domain to hosting, and assisting with professional email setup when
+            applicable.
+            <br />
+            <br />
+            Domain registration, renewal fees, and third party services are paid
+            for directly by the client. We do not resell domains or hosting, but
+            we manage the setup and configuration on your behalf to ensure
+            everything is set up correctly.
+          </>
+        ),
       },
       {
         question: "How does iServiceWeb handle website creation?",
@@ -77,8 +167,23 @@ const FAQ_Answers = [
       },
       {
         question: "How can I get a price estimate for the services I need?",
-        answer:
-          "We offer subscription-based plans that are affordable to everyone. Choose from our Starter, Standard, and Premium plans. After the initial signup fee, we charge a reasonable monthly maintenance fee. Our team will work with you to create a custom website or update your current website, starting from the concept phase and turning your ideas into reality. Our designs are responsive and user-friendly, and we implement interactive features to engage your audience effectively.",
+        answer: (
+          <>
+            To get an accurate price estimate, start by scheduling a free
+            consultation or submitting a request through our{" "}
+            <a href="/connect" className="text-[#8A1DFF] hover:underline">
+              contact form
+            </a>
+            . We review your goals, project scope, timeline, and any existing
+            assets before recommending the most appropriate plan.
+            <br />
+            <br />
+            Pricing is based on the level of work required, features needed, and
+            ongoing support. Once we understand your needs, we provide a clear
+            recommendation and outline the expected costs before any work
+            begins.
+          </>
+        ),
       },
     ],
   },
@@ -156,25 +261,74 @@ const FAQ_Answers = [
   {
     title: "Contact",
     questions: [
+    
       {
-        question: "How does the versatile form work?",
-        answer:
-          "Our versatile form serves multiple purposes, providing a seamless experience for different requests. Simply choose your options through our service options drop-down and fill out the necessary information. One of our team members will get back to you as soon as possible.",
+        question: "How do I choose a plan",
+        answer: (
+          <>
+            <p>Choosing a plan is simple:</p>
+            <br />
+            <ol
+              className=""
+              style={{ listStyleType: "decimal", paddingLeft: "1.5rem" }}
+            >
+              <li>
+                Review the options on our Pricing page, which outline the
+                Starter, Standard, and Premium plans.
+              </li>
+              <li>
+                Consider your current website needs and the level of ongoing
+                maintenance, updates, and support you require.
+              </li>
+              <li>
+                Select the plan that best matches your goals and submit your
+                choice through the contact form.
+              </li>
+              <li>
+                Once submitted, we’ll follow up to confirm the plan and discuss
+                any additional details to ensure it meets your needs.
+              </li>
+            </ol>
+            <br />
+            All plans include ongoing technical support and maintenance, so you
+            can focus on your business while we keep your website running
+            smoothly.
+          </>
+        ),
       },
       {
-        question: "How to choose our plan",
-        answer:
-          "Fill out the form to initiate your project plan. Choose from our affordable subscription-based plans, including Starter, Standard, and Premium. After the initial signup fee, we charge a reasonable monthly maintenance fee.",
-      },
-      {
-        question: "How to ask a General Question",
-        answer:
-          "Have a specific inquiry or need general information? Use the form to ask your question, and our team will provide you with the necessary details.",
+        question: "How can I contact iServiceWeb with a question?",
+        answer: (
+          <>
+            "To ask a general question, click the{" "}
+            <a href="/connect" className="text-[#8A1DFF] hover:underline">
+              Contact Us{" "}
+            </a>{" "}
+            button on the website, then select “General Question” from the
+            service dropdown. Once your message is submitted, we’ll respond
+            promptly to address your inquiry or provide guidance as needed.",
+          </>
+        ),
       },
       {
         question: "How to book a Free Consultation",
-        answer:
-          "Interested in discussing your project with one of our developers? Schedule a free consultation through the form service option, and our experts will guide you in getting started.",
+        answer: (
+          <>
+            Booking a free consultation is simple. You can schedule it directly
+            through our{" "}
+            <a href="/connect" className="text-[#8A1DFF] hover:underline">
+              contact form{" "}
+            </a>
+            and selecting “Free Consultation” from the service dropdown. Once we
+            receive your request, we’ll follow up to confirm a time and gather
+            any details needed to make the session productive.
+            <br />
+            <br />
+            During the consultation, we discuss your goals, review your current
+            website or project needs, and provide guidance or recommendations
+            tailored to your business.
+          </>
+        ),
       },
     ],
   },
@@ -190,6 +344,7 @@ function FAQPage() {
       setExpandedIndex(index);
     }
   };
+  
 
   return (
     <>
