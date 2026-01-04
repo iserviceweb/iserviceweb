@@ -53,10 +53,7 @@ import React, { useState } from "react";
       answer: (
         <>
           Booking a free consultation is simple. You can schedule it directly
-          through{" "}
-          <a href="#/connect" className="text-[#8A1DFF] hover:underline">
-            this form{" "}
-          </a>
+          through this form
           and selecting “Free Consultation” from the service dropdown. Once we
           receive your request, we’ll follow up to confirm a time and gather any
           details needed to make the session productive.
