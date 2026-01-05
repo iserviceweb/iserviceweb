@@ -20,8 +20,8 @@ function PrivacyPolicy() {
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
                 This Privacy Policy applies to users from the United States, the
                 European Union (EU), the United Kingdom (UK), Switzerland,
-                Iceland, Liechtenstein, Norway, and Canada who visit
-                iServiceWebsites.com.
+                Iceland, Liechtenstein, Norway, and Canada who visit{" "}
+                https://iserviceweb.io
               </dd>
             </div>
             <div className=" py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
@@ -221,7 +221,7 @@ function PrivacyPolicy() {
                 If you have any questions or concerns regarding your privacy or
                 this policy, please contact us at:
                 <ul className="list-disc ml-6">
-                  <li>Company Name: iserviceweb</li>
+                  <li>Company Name: iServiceWeb</li>
                   <li>
                     <p>
                       Email:{" "}

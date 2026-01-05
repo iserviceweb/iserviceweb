@@ -50,7 +50,7 @@ const CookieConsentBanner = () => {
       {bannerVisible && (
         <section className="fixed max-w-md p-4 mx-auto bg-[#F9F5FF] border border-gray-200 dark:bg-gray-800 max-sm:m-3 sm:left-12 bottom-16 rounded-2xl drop-shadow-2xl">
           <h2 className="font-semibold text-gray-800 dark:text-white">
-            🍪 Cookie Notice
+            🥠 Cookie Notice
           </h2>
 
           <p className="mt-4 text-sm text-gray-600 dark:text-gray-300 montserrat-font ">

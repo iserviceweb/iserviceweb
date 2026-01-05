@@ -1,6 +1,6 @@
 // PricingFAQComponent.js
 
-import React, { useState } from "react";
+import { useState } from "react";
 
   const ConnectFAQs = [
     {
@@ -68,81 +68,54 @@ import React, { useState } from "react";
   ];
 
 const FAQConnect = () => {
-  const [expandedIndex, setExpandedIndex] = useState(-1);
+const [expandedQuestion, setExpandedQuestion] = useState(null);
 
-  const toggleFAQ = (faqIndex) => {
-    setExpandedIndex((prevIndex) => (prevIndex === faqIndex ? -1 : faqIndex));
-  };
+const toggleFAQ = (question) => {
+  setExpandedQuestion((prev) => (prev === question ? null : question));
+};
 
   return (
     <div className="relative isolate overflow-hidden bg-[#FBFCFD]  lg:overflow-visible mx-auto  py-20 px-8 max-sm:py-6">
-      {/* <div className="absolute inset-x-0 top-[-10rem] -z-10 transform-gpu overflow-hidden blur-3xl sm:top-[-20rem]">
-        <div
-          className="relative left-1/2 -z-10 aspect-[1155/678] w-[36.125rem] max-w-none -translate-x-1/2 rotate-[30deg] bg-gradient-to-tr from-[#ff80b5] to-[#9089fc] opacity-20 sm:left-[calc(50%-40rem)] sm:w-[72.1875rem]"
-          style={{
-            clipPath:
-              'polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)',
-          }}
-        />
-      </div> */}
-      {/* <div
-        className="absolute mt-20 inset-x-0 -top-40 -z-10 transform-gpu overflow-hidden blur-3xl sm:-top-50 max-sm:-top-5 sm:-z-1"
-        aria-hidden="true"
-      >
-        <div
-          className="relative  left-[calc(50%-11rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 rotate-[30deg] bg-gradient-to-tr from-[#36ce82] to-[#3AB6FF] opacity-20 sm:left-[calc(50%-30rem)] sm:w-[72.1875rem]"
-          style={{
-            clipPath:
-              "polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)",
-          }}
-        />
-      </div> */}
-
       <hr className="mt-4" />
       <div className="max-w-4xl mx-auto py-10 ">
         <h1 className="text-center pb-10 tracking-tighter max-sm:text-[1.5rem] font-normal text-gray-900 lg:text-4xl md:text-3xl sm:text-[2rem] ">
           Frequently Asked Questions
         </h1>
-        {ConnectFAQs.map((faq, faqIndex) => (
-          <div key={faqIndex} className="mb-8 ">
-            <h2 className="text-xl max-sm:text-sm max-sm:text-left font-semibold mb-4">
-              {faq.question}
-            </h2>
-            <hr />
-            <div
-              className={`mb-4 max-sm:text-sm flex justify-between items-center ${
-                expandedIndex === faqIndex
-                  ? " flex justify-between flex-wrap items-center "
-                  : ""
-              }`}
-            >
+        {ConnectFAQs.map((faq) => {
+          const isOpen = expandedQuestion === faq.question;
+
+          return (
+            <div key={faq.question} className="mb-4 border-b border-gray-200 montserrat-font">
+              {/* Unified button for the whole header row */}
               <button
-                onClick={() => toggleFAQ(faqIndex)}
-                className={` mt-6 montserrat-font  ${
-                  expandedIndex === faqIndex
-                    ? "text-[#6A1FCC]"
-                    : "text-[#8A1DFF]"
-                } max-sm:text-sm rounded-full px-4 max-sm:px-2  py-2 font-semibold hover:bg-gray-200 focus:outline-none`}
+                onClick={() => toggleFAQ(faq.question)}
+                className="w-full flex justify-between items-center py-5 text-left focus:outline-none hover:bg-gray-50 transition-colors"
               >
-                {faq.question}
+                <span
+                  className={`text-xl max-sm:text-sm font-semibold ${
+                    isOpen ? "text-[#6A1FCC]" : "text-gray-900"
+                  }`}
+                >
+                  {faq.question}
+                </span>
+                <span
+                  className={`text-2xl ${
+                    isOpen ? "text-[#6A1FCC]" : "text-[#8A1DFF]"
+                  }`}
+                >
+                  {isOpen ? "-" : "+"}
+                </span>
               </button>
-              <span
-                className={`text-2xl montserrat-font  ${
-                  expandedIndex === faqIndex
-                    ? "text-[#6A1FCC]"
-                    : "text-[#8A1DFF]"
-                }`}
-              >
-                {expandedIndex === faqIndex ? "-" : "+"}
-              </span>
-              {expandedIndex === faqIndex && (
-                <div className="mt-2 text-gray-800 montserrat-font">
+
+              {/* The Answer Section */}
+              {isOpen && (
+                <div className="pb-8 text-gray-800 montserrat-font animate-fadeIn leading-relaxed">
                   {faq.answer}
                 </div>
               )}
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

@@ -124,8 +124,20 @@ const FAQ_Answers = [
       },
       {
         question: "Can iServiceWeb help with website updates?",
-        answer:
-          "Absolutely! We specialize in updating existing websites, ensuring that they remain current and functional. Our team ensures design integrity and responsiveness across all devices.",
+        answer: (
+          <>
+            Yes. Website updates are a core part of what we do. We handle
+            content updates, design adjustments, technical changes, performance
+            improvements, and platform related updates to keep your site
+            accurate, functional, and aligned with your goals.
+            <br />
+            <br />
+            Updates are completed within the scope of your plan, with care taken
+            to preserve design consistency, responsiveness, and site stability.
+            For larger or out of scope changes, we clearly outline options
+            before any work begins.
+          </>
+        ),
       },
       {
         question: "What services are included in domain transfers?",
@@ -147,23 +159,46 @@ const FAQ_Answers = [
       },
       {
         question: "How does iServiceWeb handle website creation?",
-        answer:
-          "We develop custom websites from scratch, starting from the concept phase and turning your ideas into reality. Our designs are responsive and user-friendly, and we implement interactive features to engage your audience effectively.",
+        answer: (
+          <>
+            We approach website creation as a structured process, not a one off
+            build. Each project starts with understanding your goals, audience,
+            and requirements. From there, we design and develop a custom website
+            focused on usability, performance, and long term maintainability.
+            <br />
+            <br />
+            Websites are built to be responsive, scalable, and aligned with your
+            business needs, with careful attention to structure, content flow,
+            and technical foundations. You are involved at key stages to ensure
+            clarity and alignment before launch.
+          </>
+        ),
       },
       {
         question: "What should I do if I encounter issues with my website?",
-        answer:
-          "If you encounter website issues, our troubleshooting experts are here to help. We diagnose and resolve issues promptly, enhancing your website's performance and security. We also collaborate with in-house engineers to ensure seamless solutions.",
+        answer: (
+          <>
+            If you encounter an issue with your website, contact iServiceWeb
+            through the designated support or contact channel associated with
+            your plan. We will assess the issue, identify the cause, and provide
+            guidance or resolution within the scope of your services.
+            <br />
+            <br />
+            For active clients on maintenance or support plans, issues are
+            addressed directly. For others, we will review the situation and
+            outline next steps before any work begins so expectations are clear.
+          </>
+        ),
       },
       {
         question: "Can I get expert consultation for my website strategies?",
         answer:
-          "Certainly! We provide expert advice on website strategies tailored to your specific objectives. We work closely with you to assess your unique needs and recommend solutions to help you achieve your goals.",
+          "Yes. We offer expert consultation focused on strategy, structure, and performance. This includes guidance on website architecture, user experience, technical direction, and alignment with your business goals. Consultations are practical and recommendation driven, not generic advice, and are scoped based on your needs and selected services.",
       },
       {
-        question: "How does iServiceWeb provide client support?",
+        question: "What level of support is included with my plan?",
         answer:
-          "We maintain open communication channels with our clients and address their queries and concerns promptly. Our dedicated client support team is here to assist you and foster client-centric relationships.",
+          "Support is tailored to the plan you choose. All plans include reliable communication, timely assistance for website related issues, and guidance within the scope of your selected services. Higher tier plans may include ongoing updates, priority support, and proactive maintenance. Specific support details are outlined clearly during onboarding so you know exactly what is included.",
       },
       {
         question: "How can I get a price estimate for the services I need?",
@@ -296,20 +331,6 @@ const FAQ_Answers = [
         ),
       },
       {
-        question: "How can I contact iServiceWeb with a question?",
-        answer: (
-          <>
-            "To ask a general question, click the{" "}
-            <a href="#/connect" className="text-[#8A1DFF] hover:underline">
-              Contact Us{" "}
-            </a>{" "}
-            button on the website, then select “General Question” from the
-            service dropdown. Once your message is submitted, we’ll respond
-            promptly to address your inquiry or provide guidance as needed.",
-          </>
-        ),
-      },
-      {
         question: "How to book a Free Consultation",
         answer: (
           <>
@@ -329,79 +350,92 @@ const FAQ_Answers = [
           </>
         ),
       },
+      {
+        question: "How can I contact iServiceWeb with a question?",
+        answer: (
+          <>
+            "To ask a general question, click the{" "}
+            <a href="#/connect" className="text-[#8A1DFF] hover:underline">
+              Contact Us{" "}
+            </a>{" "}
+            button on the website, then select “General Question” from the
+            service dropdown. Once your message is submitted, we’ll respond
+            promptly to address your inquiry or provide guidance as needed.",
+          </>
+        ),
+      },
     ],
   },
 ];
 
 function FAQPage() {
-  const [expandedIndex, setExpandedIndex] = useState(-1);
+  const [expandedQuestion, setExpandedQuestion] = useState(null);
 
-  const toggleFAQ = (index) => {
-    if (expandedIndex === index) {
-      setExpandedIndex(-1);
-    } else {
-      setExpandedIndex(index);
-    }
+  const toggleFAQ = (questionText) => {
+    // 2. Logic: If clicking the same one, close it. Otherwise, open the new one.
+    setExpandedQuestion((prev) =>
+      prev === questionText ? null : questionText
+    );
   };
-  
 
   return (
     <>
       <div className="relative isolate overflow-hidden bg-[#FBFCFD] px-6c lg:overflow-visible mx-auto max-w-4xl py-20 sm:py-20 lg:py-44 px-6 pt-12 lg:px-2 ">
         <div className="mx-auto max-w-2xl py-20 sm:py-20 lg:py-44">
           <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] leading-normal tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900 ">
-            Welcome to iServiceWeb FAQ
+            Everything you need to know.
           </h1>
           <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
-            Explore our FAQ page to find answers to commonly asked questions
-            about iServiceWeb. Discover essential information about our
-            services, mission, and more. If you have inquiries about web
-            development, digital solutions, or any aspect of our business,
-            you'll likely find the answers here. We're here to help you navigate
-            the world of iServiceWeb with ease.
+            Find answers to common questions about our maintenance plans, web
+            development process, and how we keep your site secure. Can't find
+            what you're looking for?{" "}
+            <a href="#/connect" className="text-[#8A1DFF] hover:underline">
+              Reach out to us directly.
+            </a>{" "}
           </p>
         </div>
-        <div>
+        <div className="mt-12 ">
           {FAQ_Answers.map((section, sectionIndex) => (
-            <div key={sectionIndex} className="mb-8">
-              <h2 className="text-xl font-semibold mb-4">{section.title}</h2>
-              <hr />
+            <div key={sectionIndex} className="mb-12">
+              <h2 className="text-2xl font-bold mb-4 text-gray-900">
+                {section.title}
+              </h2>
+              <hr className="mb-6" />
               <ul>
-                {section.questions.map((faq, faqIndex) => (
-                  <li
-                    key={faqIndex}
-                    className={`mb-4 max-sm:text-sm  flex justify-between items-center ${
-                      expandedIndex === faqIndex
-                        ? " flex justify-between flex-wrap items-center "
-                        : ""
-                    }`}
-                  >
-                    <button
-                      onClick={() => toggleFAQ(faqIndex)}
-                      className={` mt-6 montserrat-font ${
-                        expandedIndex === faqIndex
-                          ? "text-[#6A1FCC]"
-                          : "text-[#8A1DFF]"
-                      } rounded-full px-4 py-2 font-semibold hover:bg-gray-200 focus:outline-none`}
+                {section.questions.map((faq, faqIndex) => {
+                  // 3. Create a helper boolean for clarity
+                  const isOpen = expandedQuestion === faq.question;
+
+                  return (
+                    <li
+                      key={faqIndex}
+                      className="border-b border-gray-100 last:border-0"
                     >
-                      {faq.question}
-                    </button>
-                    <span
-                      className={`text-2xl montserrat-font  ${
-                        expandedIndex === faqIndex
-                          ? "text-[#6A1FCC]"
-                          : "text-[#8A1DFF]"
-                      }`}
-                    >
-                      {expandedIndex === faqIndex ? "-" : "+"}
-                    </span>
-                    {expandedIndex === faqIndex && (
-                      <div className="mt-2 text-gray-800 montserrat-font">
-                        {faq.answer}
+                      <div className="flex flex-wrap items-center justify-between montserrat-font">
+                        <button
+                          onClick={() => toggleFAQ(faq.question)}
+                          className={`w-full flex justify-between items-center py-5 text-left transition-colors ${
+                            isOpen ? "text-[#6A1FCC]" : "text-gray-900"
+                          } hover:bg-gray-50 focus:outline-none`}
+                        >
+                          <span className="font-semibold text-lg max-sm:text-sm">
+                            {faq.question}
+                          </span>
+                          <span className="text-2xl ml-4">
+                            {isOpen ? "-" : "+"}
+                          </span>
+                        </button>
+
+                        {/* 4. The Answer Section */}
+                        {isOpen && (
+                          <div className="w-full pb-6 text-gray-700 montserrat-font leading-relaxed animate-fadeIn">
+                            {faq.answer}
+                          </div>
+                        )}
                       </div>
-                    )}
-                  </li>
-                ))}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}

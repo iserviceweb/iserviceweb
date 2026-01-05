@@ -582,7 +582,7 @@ function TermsAndServices() {
                 Contact Information
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
-                <p>iserviceweb </p>
+                <p>iServiceWeb </p>
                 <p>
                   <a
                     className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"

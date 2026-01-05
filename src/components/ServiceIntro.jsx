@@ -60,10 +60,12 @@ function ServiceIntro() {
               Our Services
             </h2>
             <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-300 montserrat-font">
-              At iServiceWeb, we specialize in keeping your website running
-              smoothly, up-to-date, and performing at its best. From routine
-              maintenance to feature updates and design enhancements, we make
-              sure your online presence stays fresh and effective.
+              We take the stress out of website management. iServiceWeb
+              specializes in keeping your online presence running at peak
+              performance through routine maintenance, security monitoring, and
+              functional updates. From design tweaks to backend optimization, we
+              ensure your website stays fresh, functional, and fully aligned
+              with your business goals.
             </p>
           </div>
           <div className="mx-auto max-w-2xl lg:mx-0 lg:max-w-none">

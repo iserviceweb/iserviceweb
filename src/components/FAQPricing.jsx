@@ -11,95 +11,150 @@ const PricingFAQs = [
   },
   {
     question: "Can iServiceWeb help with website updates?",
-    answer:
-      "Absolutely! We specialize in updating existing websites, ensuring that they remain current and functional. Our team ensures design integrity and responsiveness across all devices.",
+    answer: (
+      <>
+        Yes. Website updates are a core part of what we do. We handle content
+        updates, design adjustments, technical changes, performance
+        improvements, and platform related updates to keep your site accurate,
+        functional, and aligned with your goals.
+        <br />
+        <br />
+        Updates are completed within the scope of your plan, with care taken to
+        preserve design consistency, responsiveness, and site stability. For
+        larger or out of scope changes, we clearly outline options before any
+        work begins.
+      </>
+    ),
   },
   {
     question: "What services are included in domain transfers?",
-    answer:
-      "Our domain transfer services include connecting new domain names to your websites, setting up professional email addresses associated with those domains, and providing guidance on domain configurations.",
+    answer: (
+      <>
+        We guide you through transferring or connecting your domain and handle
+        the technical setup to ensure it works correctly with your website. This
+        includes configuring DNS records, connecting the domain to hosting, and
+        assisting with professional email setup when applicable.
+        <br />
+        <br />
+        Domain registration, renewal fees, and third party services are paid for
+        directly by the client. We do not resell domains or hosting, but we
+        manage the setup and configuration on your behalf to ensure everything
+        is set up correctly.
+      </>
+    ),
   },
   {
     question: "How does iServiceWeb handle website creation?",
-    answer:
-      "We develop custom websites from scratch, starting from the concept phase and turning your ideas into reality. Our designs are responsive and user-friendly, and we implement interactive features to engage your audience effectively.",
+    answer: (
+      <>
+        We approach website creation as a structured process, not a one off
+        build. Each project starts with understanding your goals, audience, and
+        requirements. From there, we design and develop a custom website focused
+        on usability, performance, and long term maintainability.
+        <br />
+        <br />
+        Websites are built to be responsive, scalable, and aligned with your
+        business needs, with careful attention to structure, content flow, and
+        technical foundations. You are involved at key stages to ensure clarity
+        and alignment before launch.
+      </>
+    ),
   },
   {
     question: "What should I do if I encounter issues with my website?",
-    answer:
-      "If you encounter website issues, our troubleshooting experts are here to help. We diagnose and resolve issues promptly, enhancing your website's performance and security. We also collaborate with in-house engineers to ensure seamless solutions.",
+    answer: (
+      <>
+        If you encounter an issue with your website, contact iServiceWeb through
+        the designated support or contact channel associated with your plan. We
+        will assess the issue, identify the cause, and provide guidance or
+        resolution within the scope of your services.
+        <br />
+        <br />
+        For active clients on maintenance or support plans, issues are addressed
+        directly. For others, we will review the situation and outline next
+        steps before any work begins so expectations are clear.
+      </>
+    ),
   },
   {
     question: "Can I get expert consultation for my website strategies?",
     answer:
-      "Certainly! We provide expert advice on website strategies tailored to your specific objectives. We work closely with you to assess your unique needs and recommend solutions to help you achieve your goals.",
+      "Yes. We offer expert consultation focused on strategy, structure, and performance. This includes guidance on website architecture, user experience, technical direction, and alignment with your business goals. Consultations are practical and recommendation driven, not generic advice, and are scoped based on your needs and selected services.",
   },
   {
-    question: "How does iServiceWeb provide client support?",
+    question: "What level of support is included with my plan?",
     answer:
-      "We maintain open communication channels with our clients and address their queries and concerns promptly. Our dedicated client support team is here to assist you and foster client-centric relationships.",
+      "Support is tailored to the plan you choose. All plans include reliable communication, timely assistance for website related issues, and guidance within the scope of your selected services. Higher tier plans may include ongoing updates, priority support, and proactive maintenance. Specific support details are outlined clearly during onboarding so you know exactly what is included.",
   },
   {
     question: "How can I get a price estimate for the services I need?",
-    answer:
-      "We offer subscription-based plans that are affordable to everyone. Choose from our Starter, Standard, and Premium plans. After the initial signup fee, we charge a reasonable monthly maintenance fee. Our team will work with you to create a custom website or update your current website, starting from the concept phase and turning your ideas into reality. Our designs are responsive and user-friendly, and we implement interactive features to engage your audience effectively.",
+    answer: (
+      <>
+        To get an accurate price estimate, start by scheduling a free
+        consultation or submitting a request through our{" "}
+        <a href="#/connect" className="text-[#8A1DFF] hover:underline">
+          contact form
+        </a>
+        . We review your goals, project scope, timeline, and any existing assets
+        before recommending the most appropriate plan.
+        <br />
+        <br />
+        Pricing is based on the level of work required, features needed, and
+        ongoing support. Once we understand your needs, we provide a clear
+        recommendation and outline the expected costs before any work begins.
+      </>
+    ),
   },
 ];
 
 const FAQPricing = () => {
-  const [expandedIndex, setExpandedIndex] = useState(-1);
+  // This state tracks which question is currently open
+  const [expandedQuestion, setExpandedQuestion] = useState(null);
 
-  const toggleFAQ = (faqIndex) => {
-    setExpandedIndex((prevIndex) => (prevIndex === faqIndex ? -1 : faqIndex));
+  const toggleFAQ = (question) => {
+    // If the clicked question is already open, close it (set to null).
+    // Otherwise, set it as the new expanded question.
+    setExpandedQuestion((prev) => (prev === question ? null : question));
   };
 
   return (
-    <div className="relative isolate overflow-hidden bg-[#FBFCFD] px-6c lg:overflow-visible mx-auto max-w-4xl py-20 px-8 max-sm:py-6">
+    <div className="relative isolate overflow-hidden bg-[#FBFCFD] mx-auto max-w-4xl py-20 px-8 max-sm:py-6">
       <div>
-        <h1 className="text-center py-10  tracking-tighter max-sm:text-[1.5rem] font-normal text-gray-900 lg:text-4xl md:text-3xl sm:text-[2rem] ">
+        <h1 className="text-center py-10 tracking-tighter max-sm:text-[1.5rem] font-normal text-gray-900 lg:text-4xl md:text-3xl sm:text-[2rem]">
           Frequently Asked Questions
           <hr className="mt-4" />
         </h1>
-        {PricingFAQs.map((faq, faqIndex) => (
-          <div key={faqIndex} className="mb-8 ">
-            <h2 className="text-xl max-sm:text-sm max-sm:text-left font-semibold mb-4">
-              {faq.question}
-            </h2>
-            <hr />
-            <div
-              className={`mb-4 max-sm:text-sm flex justify-between items-center ${
-                expandedIndex === faqIndex
-                  ? " flex justify-between flex-wrap items-center "
-                  : ""
-              }`}
-            >
+
+        {PricingFAQs.map((faq) => {
+          const isThisOneOpen = expandedQuestion === faq.question;
+
+          return (
+            <div key={faq.question} className="mb-4 border-b border-gray-200 montserrat-font">
               <button
-                onClick={() => toggleFAQ(faqIndex)}
-                className={` mt-6 montserrat-font  ${
-                  expandedIndex === faqIndex
-                    ? "text-indigo-600 "
-                    : "text-[#8a1dff]"
-                } max-sm:text-sm rounded-full px-4 max-sm:px-2  py-2 font-semibold hover:bg-gray-100 focus:outline-none`}
+                onClick={() => toggleFAQ(faq.question)}
+                className="w-full flex justify-between items-center py-4 text-left focus:outline-none hover:bg-gray-50 transition-colors"
               >
-                {faq.question}
+                <span
+                  className={`text-xl max-sm:text-sm font-semibold ${
+                    isThisOneOpen ? "text-[#8a1dff]" : "text-gray-900"
+                  }`}
+                >
+                  {faq.question}
+                </span>
+                <span className="text-2xl text-[#8a1dff] ml-4">
+                  {isThisOneOpen ? "-" : "+"}
+                </span>
               </button>
-              <span
-                className={`text-2xl montserrat-font  ${
-                  expandedIndex === faqIndex
-                    ? "text-indigo-600"
-                    : "text-[#8a1dff]"
-                }`}
-              >
-                {expandedIndex === faqIndex ? "-" : "+"}
-              </span>
-              {expandedIndex === faqIndex && (
-                <div className="mt-2 text-gray-800 montserrat-font">
+
+              {/* The Answer Section - Only shows if this specific question matches the state */}
+              {isThisOneOpen && (
+                <div className="pb-6 text-gray-800 montserrat-font animate-fadeIn">
                   {faq.answer}
                 </div>
               )}
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

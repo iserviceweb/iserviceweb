@@ -50,9 +50,8 @@ function Intro() {
               /> */}
               <p className="montserrat-font font-semibold">
                 ✨ Holiday Special through January 31, 2026. Limited time web
-                services promotion, for new clients!{" "}
+                deals for new clients! Start your project.{" "}
               </p>
-
               <Link
                 to="/connect"
                 className="font-normal text-yellow-400 max-sm:ml-0 ml-2 transform hover:scale-105 underline whitespace-nowrap"
@@ -79,11 +78,13 @@ function Intro() {
               {pageTitle}
             </h1>
             <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
-              Welcome to iserviceweb, your trusted partner in web services. We
-              specialize in creating, maintaining, and optimizing websites to
-              help businesses thrive in the digital world. Our commitment to
-              excellence and client-centric approach sets us apart.
+              Stop worrying about updates, security, and technical glitches. At
+              iServiceWeb, we build, maintain, and optimize your digital
+              presence so you can focus on what you do best—running your
+              business.
             </p>
+            <br></br>
+            <p>Expert care for the life of your website.</p>
             <div className="mt-10 flex items-center justify-center gap-x-6">
               <Link
                 to="/services"

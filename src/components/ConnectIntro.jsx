@@ -35,13 +35,13 @@ function ConnectIntro() {
       <div className=" max-sm:py-20 sm:py-20 lg:px-44 relative isolate ">
         <div className="mx-auto max-w-4xl  ">
           <h2 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900">
-            Contact Us
+            Start a Conversation
           </h2>
 
           <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
             {isSmallScreen
-              ? "Explore our inquiry form. Request a consultation, or ask a question. Fill in your info, and submit. Our team will respond promptly. We're here for you and excited to collaborate!"
-              : "Welcome to our inquiry form page! If you're ready to request a free consultation, or simply have a general question, you're in the right place. Complete the form below with your basic information. After submitting the form, our team will review your request promptly and get back to you. We're here to assist you in every aspect of your journey. Your success matters to us, and we can't wait to collaborate with you!"}
+              ? "Let’s connect. Request a free consultation or send us a question below. Once submitted, our team will review your details and respond promptly. We’re excited to collaborate and help your business grow."
+              : "We’re excited to help you take the next step in your digital journey. Use the form below to request a free consultation or send us a general inquiry. Once submitted, our team will promptly review your information to provide the best possible guidance for your project. We believe in building lasting partnerships, and we can’t wait to see what we can achieve together."}
           </p>
         </div>
       </div>

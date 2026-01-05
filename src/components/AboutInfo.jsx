@@ -47,33 +47,29 @@ function AboutInfo() {
                 About iServiceWeb
               </p>
               <h1 className="lg:text-6xl md:text-[3rem] sm:text-[rem]  max-sm:text-[1.72rem] font-normal text-gray-900 leading-tight">
-                Striving Excellence
+                Beyond the Launch
               </h1>
 
               <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
-                At iServiceWeb, we help individuals and businesses succeed
-                online. Today, it’s easier than ever to launch a website using
-                platforms like Wix, Squarespace, Shopify, or WordPress—but few
-                consider the ongoing updates, maintenance, and improvements
-                required to stay effective. That’s where we come in.
+                Most people can start a website, but few have the time to
+                maintain one. At iServiceWeb, we specialize in the ongoing
+                updates, security, and optimization that keep your brand
+                competitive.
               </p>
               <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
-                We combine professional web development with practical digital
-                products, ready-made templates, and curated recommended tools to
-                save you time and keep your site running smoothly.
+                By combining professional development with ready-made digital
+                products and expert tools, we ensure your online presence
+                remains seamless. Our collaborative team of developers brings
+                diverse expertise to every project, treating your business goals
+                as our own. With years of experience in the digital ecosystem,
+                we are dedicated to delivering solutions that help you stand out
+                and stay ahead.
               </p>
               <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
-                Our team of freelance and contract developers brings diverse
-                expertise to every project, ensuring high-quality, tailored
-                solutions. We approach each project with entrepreneurial
-                ownership, blending creativity and technical skill to help
-                clients thrive online.
-              </p>
-
-              <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
-                With years of experience and a profound understanding of the
-                digital ecosystem, we're dedicated to delivering exceptional
-                solutions that set you apart from the competition.
+                We are dedicated to delivering unmatched service and producing
+                results that truly matter. At iServiceWeb, we believe your
+                success is our success, and we’re proud to be a trusted partner
+                in your digital journey.
               </p>
             </div>
           </div>
@@ -131,25 +127,7 @@ function AboutInfo() {
                   </span>
                 </li>
               </ul>
-              {/* <h2 className="mt-16 text-2xl font-bold tracking-tight text-gray-900">
-                Our Story
-              </h2>
-              <p className="mt-8  montserrat-font">
-                Founded with a vision to simplify the digital experience,
-                iServiceWeb blends creativity with technical expertise. Over the
-                years, we’ve built a reputation for delivering top-notch,
-                reliable solutions that help clients stand out in the digital
-                world.
-              </p>
-              <h2 className="mt-16 text-2xl font-bold tracking-tight text-gray-900">
-                Our Commitment
-              </h2> */}
-              <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
-                At iServiceWeb, we’re dedicated to delivering unmatched service,
-                fostering collaboration, and producing results that truly
-                matter. Your success is our success, and we’re proud to be part
-                of your digital journey.
-              </p>
+              
             </div>
           </div>
         </div>

@@ -43,7 +43,7 @@ function Footer() {
               <ul className="text-gray-500 dark:text-gray-400 font-medium">
                 <li className="mb-4">
                   <Link to="/about" className="hover:underline">
-                    About
+                    Our Story
                   </Link>
                 </li>
 
@@ -54,7 +54,7 @@ function Footer() {
                 </li>
                 <li className="mb-4">
                   <Link to="/terms" className="hover:underline">
-                    {isMobile ? <p>Terms</p> : <p>Term & Services</p>}
+                    {isMobile ? <p>Terms</p> : <p>Term of Services</p>}
                   </Link>
                 </li>
               </ul>
@@ -66,12 +66,12 @@ function Footer() {
               <ul className="text-gray-500 dark:text-gray-400 font-medium">
                 <li className="mb-4">
                   <Link to="/services" className="hover:underline">
-                    Services
+                    Web Services
                   </Link>
                 </li>
                 <li className="mb-4">
                   <Link to="/pricing" className="hover:underline">
-                    Pricing
+                    Pricing Plans
                   </Link>
                 </li>
               </ul>
