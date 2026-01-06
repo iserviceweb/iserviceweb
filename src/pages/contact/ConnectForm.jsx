@@ -273,7 +273,7 @@ function ConnectForm({
                 )}
               </div> */}
 
-              {/* Budget Range */}
+              {/* Budget  */}
 
               {/* <div className="col-span-6 sm:col-span-3">
                 <div>
