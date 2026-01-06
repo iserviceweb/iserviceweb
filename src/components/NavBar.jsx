@@ -16,16 +16,15 @@ function NavBar() {
 
   const NAV_LINKS = [
     { name: "Home", to: "/" },
-    { name: "Our Story", to: "/about" },
     { name: "Services", to: "/services" },
-    { name: "Contact",to: "/connect" },
     { name: "Pricing", to: "/pricing" },
+    { name: "Our Story", to: "/about" },
+    { name: "Contact",to: "/connect" },
   ];
 
   return (
     <div>
       <header className="absolute inset-x-0 top-0 z-50">
-      
         <div
           className={` shadow-md flex items-center lg:flex-1 justify-center bg-opacity-50 backdrop-blur-xl drop-shadow-lg ${
             isServicesPage
@@ -72,16 +71,19 @@ function NavBar() {
               />
             </button>
           </div>
-          <div className="hidden lg:flex lg:gap-x-12 montserrat-font  ">
+          <div className="hidden lg:flex lg:gap-x-4 montserrat-font">
             {NAV_LINKS.map((item) => (
               <Link
                 key={item.name}
                 to={item.to}
-                className={`text-sm font-semibold leading-6 ${
-                  isServicesPage
-                    ? "text-white rounded-md p-1 hover:text-slate-300 hover:drop-shadow-lg hover:scale-105 shadow-white active:text-slate-400 focus:underline active underline-offset-2"
-                    : "text-gray-900 rounded-md p-1 hover:text-slate-600 hover:drop-shadow-lg hover:scale-105 shadow-black active:bg-transparent focus:underline active underline-offset-2"
-                }`}
+                className={`text-sm font-semibold leading-6 flex items-center px-3 py-1 rounded-md transition-all ${
+                  item.name === "Contact"
+                    ? "bg-[#8A1DFF] text-white rounded-md hover:bg-[#6A1FCC] hover:scale-105 shadow-lg transition-all"
+                    : isServicesPage
+                    ? "text-white hover:text-slate-300 hover:drop-shadow-lg hover:scale-105 shadow-white active:text-slate-400 focus:underline underline-offset-2"
+                    : "text-gray-900 hover:text-slate-600 hover:drop-shadow-lg hover:scale-105 shadow-black active:bg-transparent focus:underline underline-offset-2"
+                }
+      `}
               >
                 {item.name}
               </Link>

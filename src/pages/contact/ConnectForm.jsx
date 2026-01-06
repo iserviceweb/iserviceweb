@@ -8,7 +8,7 @@ const SERVICE_OPTIONS = [
   "*Premium ($60/Mo or $720/yr)",
   "Custom Website Build",
   "Website Maintenance",
-  "General Question?",
+  // "General Question?",
   "SEO Services",
   "Digital Marketing",
   "Other Services",
@@ -84,7 +84,7 @@ function ConnectForm({
                   autoComplete="off"
                   className="truncate mt-2 block w-full rounded-md border border-gray-300 border-1 pr-3.5 pl-3 py-2 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 montserrat-font bg-transparent bg-none max-sm:text-xs text-gray-900  montserrat-font "
                 >
-                  <option value="service-options">Service Options</option>
+                  <option value="service-options">General Question</option>
 
                   {SERVICE_OPTIONS.map((option, index) => (
                     <option key={index} value={option}>
@@ -131,7 +131,8 @@ function ConnectForm({
                     htmlFor="last-name"
                     className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-2"
                   >
-                    Last name
+                    Last name{" "}
+                    <span className="required-field text-red-700">*</span>
                   </label>
                   <input
                     value={last}
@@ -223,7 +224,7 @@ function ConnectForm({
 
               {/* Business Name */}
 
-              <label
+              {/* <label
                 htmlFor="company"
                 className="block text-sm max-sm:text-xs font-normal leading-6 text-gray-900 mt-3 "
               >
@@ -244,10 +245,10 @@ function ConnectForm({
                 <span className=" text-sm  error-color tracking-wider font-normal">
                   {errors.company}
                 </span>
-              )}
+              )} */}
 
               {/* Project Examples */}
-
+              {/* 
               <div className="col-span-6 sm:col-span-3">
                 <label
                   htmlFor="project-examples"
@@ -270,11 +271,11 @@ function ConnectForm({
                     {errors.examples}
                   </span>
                 )}
-              </div>
+              </div> */}
 
               {/* Budget Range */}
 
-              <div className="col-span-6 sm:col-span-3">
+              {/* <div className="col-span-6 sm:col-span-3">
                 <div>
                   <label
                     htmlFor="budget"
@@ -299,18 +300,18 @@ function ConnectForm({
                     </span>
                   )}
                 </div>
-              </div>
+              </div> */}
 
               {/* Project Timeline & Prefered contact start*/}
 
-              <div className="col-span-6 sm:col-span-3 grid grid-cols-2 gap-3">
+              {/* <div className="col-span-6 sm:col-span-3 grid grid-cols-2 gap-3">
                 <div>
                   <label
                     htmlFor="project-timeline"
                     className="truncate block text-sm max-sm:text-xs font-normal leading-6 text-gray-900 mt-3"
                   >
                     {isSmallScreen ? "Timeline" : "Project Timeline"}{" "}
-                    {/* <span className="required-field text-red-700">*</span> */}
+                   
                   </label>
                   <input
                     value={timeline}
@@ -351,7 +352,7 @@ function ConnectForm({
                     </span>
                   )}
                 </div>
-              </div>
+              </div> */}
 
               {/* Project Timeline & Prefered contact end*/}
 
@@ -421,7 +422,7 @@ function ConnectForm({
               onClick={handleSaveDraft}
               className="block w-4/6 mx-auto rounded-md px-3.5 py-2.5 text-center text-sm font-normal text-white shadow-sm bg-[#8A1DFF] hover:bg-[#6A1FCC]"
             >
-              Save Draft
+              Save
             </button>
           </div>
         </div>
