@@ -7,12 +7,12 @@ import { useState,useRef, useEffect} from "react";
 
 const info = [
   "Keep your website current with design tweaks, content updates, and feature improvements. We make sure your site stays fresh and effective",
-  "Diagnose and resolve website issues, enhance load times, and ensure smooth functionality across all devices.",
-  "Verify that your website performs flawlessly on desktops, tablets, and mobile devices, maintaining usability and design integrity.",
-  "Protect your website with regular CMS updates, plugin maintenance, and security checks.",
-  "Manage domain connections, transfers, and professional email setups. We also provide guidance on hosting configurations.",
-  "Evaluate your current website, identify areas for improvement, and develop tailored strategies to enhance performance and user experience.",
-  "Maintain open communication, answer your questions, and guide you through updates or website improvements.",
+  "Diagnose and resolve website issues, enhance load times, and ensure smooth functionality across all devices",
+  "Verify that your website performs flawlessly on desktops, tablets, and mobile devices, maintaining usability and design integrity",
+  "Protect your website with regular CMS updates, plugin maintenance, and security checks",
+  "Manage domain connections, transfers, and professional email setups We also provide guidance on hosting configurations",
+  "Evaluate your current website, identify areas for improvement, and develop tailored strategies to enhance performance and user experience",
+  "Maintain open communication, answer your questions, and guide you through updates or website improvements",
 ];
 
 const product = {
@@ -142,16 +142,11 @@ useEffect(() => {
             </h1>
           </div>
 
-          {/* project title */}
           <div className="mt-4 lg:row-span-3 lg:mt-0">
-            {/* Reviews */}
             <div className="mt-6">
               <div className="mt-4 space-y-6 montserrat-font">
-                <p className="text-sm text-gray-600">{product.details}</p>
-                <p>
-                  Estimated Service Cost: $50–$300 per update
-                  <br />
-                  (Pricing varies based on complexity)
+                <p className="text-sm text-gray-600 font-thin">
+                  {product.details}
                 </p>
               </div>
             </div>
@@ -170,8 +165,12 @@ useEffect(() => {
             {/* Description  */}
 
             <div className="space-y-6">
-              <p className="text-base text-gray-900 montserrat-font">
-                {product.description}
+              <p className="font-normal text-gray-500 montserrat-font">
+                Need a new website? We can help with that too —{" "}
+                <Link to="/connect" className="text-[#8a1dff] hover:underline">
+                  contact us
+                </Link>{" "}
+                for a personalized plan.
               </p>
             </div>
 
@@ -188,15 +187,13 @@ useEffect(() => {
                       key={service}
                       className="text-gray-400 flex justify-between items-center relative"
                     >
-                      <span className="text-gray-600">{service}.</span>
+                      <span className="text-gray-600">{service}</span>
 
                       <InformationCircleIcon
                         className="ml-2 h-5 w-5 flex-shrink-0  text-[#8A1DFF] hover:text-[#6A1FCC]"
                         onClick={() =>
                           setHoverService(hoverService === index ? null : index)
                         }
-                        // onMouseEnter={() => setHoverService(index)}
-                        // onMouseLeave={() => setHoverService(null)}
                       />
                       {hoverService === index && (
                         <div

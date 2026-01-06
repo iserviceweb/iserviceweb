@@ -4,20 +4,19 @@ import {
   ServerIcon,
 } from "@heroicons/react/20/solid";
 import ui_work from "../assets/brand_ui.png";
-import { Link } from "react-router-dom";
 
 const features = [
-  {
-    name: "Website Creation.",
-    description:
-      "Unlock your online potential. We create custom websites with user-friendly designs.",
-    icon: GlobeAltIcon,
-  },
   {
     name: "Website maintenance.",
     description:
       " Keep your website fresh and functional. We ensure it's always up-to-date and responsive.",
     icon: CloudArrowUpIcon,
+  },
+  {
+    name: "Website Creation.",
+    description:
+      "Unlock your online potential. We create custom websites with user-friendly designs.",
+    icon: GlobeAltIcon,
   },
   {
     name: "Domain Transfer.",
@@ -34,9 +33,7 @@ function FeatureService() {
         <div className="mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-2">
           <div className="lg:pr-8 lg:pt-4">
             <div className="lg:max-w-lg ">
-              <h2 className="text-base font-semibold leading-7 montserrat-font">
-                work smarter
-              </h2>
+             
               <p className="mt-2 max-sm:text-[1.72rem] font-normal tracking-tighter text-gray-900 sm:text-3xl">
                 <span className="text-[#8A1DFF]">Top Rated</span> Services
               </p>
@@ -44,12 +41,6 @@ function FeatureService() {
                 Is your websites up to date? Our experts ensure design
                 integrity, responsiveness, and flawless functionality. Keep your
                 online presence fresh and engaging.{" "}
-                {/* <Link
-                  to="/services"
-                  className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline font-medium"
-                >
-                  Learn more <span aria-hidden="true">→</span>
-                </Link> */}
               </p>
               <dl className="mt-10 max-w-xl space-y-8 text-base leading-7 text-gray-600 lg:max-w-none">
                 {features.map((feature) => (

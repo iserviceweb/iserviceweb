@@ -8,16 +8,22 @@ import {
 
 
 const stats = [
-  { name: "Experienced Web Support", icon: <UsersIcon className="w-7 h-7" /> },
   {
-    name: "Remote Support & Guidance",
-    icon: <GlobeAltIcon className="w-7 h-7" />,
+    name: "Hands-On Web Support",
+    icon: <UsersIcon className="w-7 h-7 text-[#8a1dff]/70" />,
   },
   {
-    name: "Reliable Ongoing Support",
-    icon: <CheckCircleIcon className="w-7 h-7" />,
+    name: "Remote Expert Help",
+    icon: <GlobeAltIcon className="w-7 h-7 text-[#8a1dff]/70" />,
   },
-  { name: "Flexible Support Anywhere", icon: <WifiIcon className="w-7 h-7" /> },
+  {
+    name: "Ongoing Maintenance",
+    icon: <CheckCircleIcon className="w-7 h-7 text-[#8a1dff]/70" />,
+  },
+  {
+    name: "Support When You Need It",
+    icon: <WifiIcon className="w-7 h-7 text-[#8a1dff]/70" />,
+  },
 ];
 
 function ServiceIntro() {
@@ -69,7 +75,7 @@ function ServiceIntro() {
             </p>
           </div>
           <div className="mx-auto max-w-2xl lg:mx-0 lg:max-w-none">
-            <div className="mt-8 flex  max-sm:flex-col gap-8 sm:mt-20">
+            <div className="mt-8 flex  max-sm:flex-col gap-8 sm:mt-20 ">
               {stats.map((stat) => (
                 <div key={stat.name} className="flex  items-center">
                   <p className="mr-2 text-gray-300 ">{stat.icon}</p>
