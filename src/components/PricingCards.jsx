@@ -328,8 +328,8 @@ export const PRICING_DATA = [
       // }
     ],
     signUpFee: 100,
-    monthlyPrice: 15,
-    yearlyPrice: 180,
+    monthlyPrice: 50,
+    yearlyPrice: 650,
   },
   {
     name: "Standard Maintenance",
@@ -343,9 +343,9 @@ export const PRICING_DATA = [
       //   info: "Already have a website? Choosing this plan will provide benefits for maintaining and updating your existing site. If you need a new website, these benefits will be applied as followed.",
       },
     ],
-    signUpFee: 150,
-    monthlyPrice: 30,
-    yearlyPrice: 360,
+    signUpFee: 100,
+    monthlyPrice: 100,
+    yearlyPrice: 1250,
   },
   {
     name: "Premium Maintenance",
@@ -360,9 +360,9 @@ export const PRICING_DATA = [
       // //   info: "Already have a website? Choosing this plan will provide benefits for maintaining and updating your existing site. If you need a new website, these benefits will be applied as followed.",
       // },
     ],
-    signUpFee: 200,
-    monthlyPrice: 45,
-    yearlyPrice: 540,
+    signUpFee: 100,
+    monthlyPrice: 200,
+    yearlyPrice: 2450,
   },
 ];
 

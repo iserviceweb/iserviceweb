@@ -74,6 +74,11 @@ function Footer() {
                     Pricing Plans
                   </Link>
                 </li>
+                <li className="mb-4">
+                  <Link to="/service-scope" className="hover:underline truncate">
+                    Service Scope
+                  </Link>
+                </li>
               </ul>
             </div>
 
