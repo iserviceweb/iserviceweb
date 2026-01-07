@@ -41,8 +41,20 @@ const product = {
     "Consultation & Strategy",
     "Client Support",
   ],
-  details:
-    "Interested in keeping your website running smoothly and up-to-date? We specialize in maintaining, updating, and improving existing websites to ensure they stay functional, secure, and optimized. Check out our services or contact us for a personalized plan tailored to your website’s needs.",
+  details: (
+    <p>
+      Interested in keeping your website running smoothly and up-to-date? We
+      specialize in maintaining, updating, and improving existing websites to
+      ensure they stay functional, secure, and optimized.{" "}
+      <a
+        href="#/service-scope"
+        className="text-[#8A1DFF] hover:text-[#6A1FCC] font-semibold"
+      >
+        See our full service scope
+      </a>{" "}
+      or contact us for a personalized plan tailored to your website’s needs.
+    </p>
+  ),
 };
 
 
