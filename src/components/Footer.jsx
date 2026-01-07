@@ -75,7 +75,7 @@ function Footer() {
                   </Link>
                 </li>
                 <li className="mb-4">
-                  <Link to="/service-scope" className="hover:underline truncate">
+                  <Link to="/service-scope" className="hover:underline text-[#8A1DFF]">
                     Service Scope
                   </Link>
                 </li>
