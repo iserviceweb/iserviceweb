@@ -31,7 +31,7 @@ function ServiceScope() {
         </svg>
       </div>
 
-      <div className="flex justify-between px-4 mx-auto max-w-screen-xl lg:max-w-4xl md:max-w-2xl relative isolate  pt-12  lg:px-2 ">
+      <div className="flex justify-between max-sm:px-0 px-4 mx-auto max-w-screen-xl lg:max-w-4xl md:max-w-2xl relative isolate  pt-12 lg:px-2 ">
         <article className="mx-auto w-full format format-sm sm:format-base lg:format-lg format-blue dark:format-invert">
           <header className="mb-4 lg:mb-6 not-format">
             <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] leading-normal tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900">
@@ -91,7 +91,7 @@ function ServiceScope() {
               <p>
                 We also offer fully custom website build for clients with unique
                 requirements. Pricing varies based on the complexity and scope
-                of the project, ranging from <strong>$300 to $10,000+</strong>.
+                of the project.
               </p>
               <p className="mt-2">
                 If you’re interested, please{" "}
