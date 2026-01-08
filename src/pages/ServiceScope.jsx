@@ -21,7 +21,7 @@ function ServiceScope() {
               <path d="M200 0 V350 M0 200 H350" strokeWidth={1} fill="none" />
             </pattern>
           </defs>
-         
+
           <rect
             fill="url(#service-scope-pattern)"
             width="100%"
@@ -202,10 +202,45 @@ function ServiceScope() {
               Billing & Renewal
             </h2>
             <ul className="list-disc list-inside mt-2">
-              <li>Subscriptions are billed monthly through Stripe</li>
-              <li>Plans renew automatically</li>
-              <li>Clients may cancel anytime</li>
+              <ul className="list-disc list-inside mt-2">
+                <li>
+                  Subscriptions are billed monthly or yearly through Stripe
+                </li>
+                <li>
+                  Yearly plans include a $50 savings compared to monthly billing
+                </li>
+                <li>Plans renew automatically unless canceled</li>
+                <li>
+                  Clients may manage their subscription at any time—update
+                  payment methods, upgrade, downgrade, or cancel
+                </li>
+              </ul>
             </ul>
+          </section>
+          <section className="mt-12 mb-12 montserrat-font">
+            <h2 className="text-2xl font-semibold text-gray-900 mb-4">
+              Manage Your Subscription
+            </h2>
+
+            <p>
+              To update your plan, change your payment method, or cancel your
+              subscription, please use our secure billing portal. Log in with
+              the email used at purchase:{" "}
+              <a
+                className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
+                href="https://billing.stripe.com/p/login/bJe14m8n65oh64bbSC5Ne00"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <strong>Manage Your Subscription</strong>
+              </a>
+            </p>
+
+            <p className="mt-2 text-sm text-gray-700">
+              <strong>Quick steps:</strong>
+              1) Click the link above, 2) Log in with your purchase email, 3)
+              Select the plan or billing option you want to change.
+            </p>
           </section>
           {/* Add the rest of the content here, replacing class -> className and closing tags */}
         </article>

@@ -3,15 +3,15 @@ import { Link } from "react-router-dom";
 
 const SERVICE_OPTIONS = [
   "Free Consultation",
-  "*Starter ($20/Mo or $240/yr)",
-  "*Standard ($40/Mo or $480/yr)",
-  "*Premium ($60/Mo or $720/yr)",
+  "*Starter ($50/Mo or $650/yr)",
+  "*Standard ($100/Mo or $1250/yr)",
+  "*Premium ($200/Mo or $2450/yr)",
   "Custom Website Build",
   "Website Maintenance",
-  // "General Question?",
   "SEO Services",
   "Digital Marketing",
   "Other Services",
+  "Cancel/Change Maintenance Plan",
   "Holiday Special Offer. Expires: January 31, 2026",
 ];
 

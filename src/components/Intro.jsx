@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
-import christmasTree from "../assets/christmas-tree.png";
 
 function Intro() {
    const [pageTitle, setPageTitle] = useState("");
@@ -49,11 +48,13 @@ function Intro() {
                 className="inline-block max-sm:mr-0 mr-3  w-8 h-8 align-middle rotate-x-15 -rotate-y-30 animate-pulse "
               /> */}
               <p className="montserrat-font font-semibold">
-                ✨ Holiday Special through January 31, 2026. Limited time web
-                deals for new clients! Start your project.{" "}
+                ✨ Use code {" "}
+                <span className="font-semibold text-yellow-400">2026PROMO</span>{" "}
+                for 20% off – Limited time offer through
+                January 31, 2026{" "}
               </p>
               <Link
-                to="/connect"
+                to="/pricing"
                 className="font-normal text-yellow-400 max-sm:ml-0 ml-2 transform hover:scale-105 underline whitespace-nowrap"
               >
                 <span

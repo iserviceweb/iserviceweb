@@ -91,8 +91,11 @@ function PricingCards({ monthlyPrice }) {
                     </div>
 
                     <div>
-                      <Link
-                        to="/connect"
+                      <a
+                        // href={data.url}
+                        href={!monthlyPrice ? data.yearlyUrl : data.monthlyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         // to="/Subscribe"
                         // state= {
                         //   {
@@ -102,8 +105,8 @@ function PricingCards({ monthlyPrice }) {
                         // }
                         className="zen-dots-font max-sm:mt-4  mt-6 flex w-full px-4 py-3  bg-[#F2E9FF] text-[#b41dff] group-hover:text-white group-hover:bg-[#8a1dff] font-semibold text-xl justify-center rounded-md max-xs:text-[1rem] shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 max-sm:text-[1rem]"
                       >
-                        Request a Plan
-                      </Link>
+                        Subscribe
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -330,6 +333,8 @@ export const PRICING_DATA = [
     signUpFee: 100,
     monthlyPrice: 50,
     yearlyPrice: 650,
+    monthlyUrl: "https://buy.stripe.com/bJe14m8n65oh64bbSC5Ne00",
+    yearlyUrl: "https://buy.stripe.com/8x214m9ra8AteAH7Cm5Ne03",
   },
   {
     name: "Standard Maintenance",
@@ -340,12 +345,14 @@ export const PRICING_DATA = [
       "Responsive Checks",
       {
         text: "Security & performance check.",
-      //   info: "Already have a website? Choosing this plan will provide benefits for maintaining and updating your existing site. If you need a new website, these benefits will be applied as followed.",
+        //   info: "Already have a website? Choosing this plan will provide benefits for maintaining and updating your existing site. If you need a new website, these benefits will be applied as followed.",
       },
     ],
     signUpFee: 100,
     monthlyPrice: 100,
     yearlyPrice: 1250,
+    monthlyUrl: "https://buy.stripe.com/dRmcN446QaIB78ff4O5Ne01",
+    yearlyUrl: "https://buy.stripe.com/14A8wO5aUg2V9gng8S5Ne04",
   },
   {
     name: "Premium Maintenance",
@@ -363,6 +370,8 @@ export const PRICING_DATA = [
     signUpFee: 100,
     monthlyPrice: 200,
     yearlyPrice: 2450,
+    monthlyUrl: "https://buy.stripe.com/5kQ8wObzi9Exbov5ue5Ne02",
+    yearlyUrl: "https://buy.stripe.com/4gM00i5aU18164b6yi5Ne05",
   },
 ];
 
