@@ -5,19 +5,20 @@ const EFFECTIVE_DATE = new Date("2026-01-09").toLocaleDateString("en-US", {
   month: "2-digit",
   day: "2-digit",
 });
+const VERSION = "1.02";
 
 
-function TermsAndServices() {
+function TermsOfServices() {
   return (
     <div>
       <div className="relative isolate overflow-hidden bg-[#FBFCFD] px-6c lg:overflow-visible mx-auto max-w-2xl py-20 sm:py-20 lg:py-44 px-6 pt-12 lg:px-8 ">
         <div className="mx-auto max-w-2xl py-20 sm:py-20 lg:py-44">
           <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] leading-normal tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900 ">
-            Terms and Services
+            Terms of Services
           </h1>
           <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
-            Please read our Terms and Services carefully before using our
-            website and services.
+            Please read our Terms of Services carefully before using our website
+            and services.
           </p>
         </div>
         <div className=" border-t border-gray-100 ">
@@ -53,17 +54,13 @@ function TermsAndServices() {
                 Description of Company
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
-                Welcome to iServiceWeb, your one-stop destination for top-notch
-                web development and digital solutions. At iServiceWeb, we're
-                passionate about innovation and committed to excellence in the
-                digital realm. Our mission is to empower individuals and
-                businesses to succeed in the ever-evolving online landscape.
-                Whether you need website updates, domain and email solutions,
-                troubleshooting, expert consultation, or dedicated client
-                support, iServiceWeb has got you covered. Explore our range of
-                services and let us help you confidently navigate the digital
-                world. Your success is our priority, and we're excited to be
-                part of your digital journey.
+                iServiceWeb provides professional web development, maintenance,
+                and digital support services for individuals and businesses. Our
+                services include website updates, domain and email solutions,
+                troubleshooting, technical consulting, and ongoing client
+                support. We focus on delivering reliable, practical solutions
+                that help clients operate and grow their online presence
+                efficiently.
               </dd>
             </div>
             <div className="py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
@@ -71,7 +68,9 @@ function TermsAndServices() {
                 Services Offered
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
-                For personal and internal business purposes.
+                Our services are provided solely for lawful personal and
+                internal business purposes. You may not use our services for any
+                illegal, unauthorized, or prohibited activities.
               </dd>
             </div>
             <div className="py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
@@ -79,8 +78,11 @@ function TermsAndServices() {
                 User Age
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
-                Users under 13 and 18 can use the website, but they need
-                parental guidance and consent when requesting a service.
+                Our services are not intended for children under the age of 13.
+                Users under 18 years of age may request services only with the
+                involvement and consent of a parent or legal guardian. By using
+                our services, you represent that you meet these age requirements
+                or have obtained the required consent.
               </dd>
             </div>
             <div className="py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
@@ -91,7 +93,8 @@ function TermsAndServices() {
                 Users cannot create accounts or upload content directly on our
                 website. Personal information is collected only as necessary for
                 service delivery, subscription management, and payment
-                processing.
+                processing. Customer accounts and billing profiles are managed
+                through Stripe, not directly on our website.
                 <br />
                 <br />
                 We accept online payments securely through Stripe.
@@ -102,7 +105,7 @@ function TermsAndServices() {
                 <br />
                 All subscription billing, cancellations, and updates are managed
                 through Stripe. Users may cancel subscriptions according to the
-                refund Policy and the terms outlined for subscription services.
+                refund policy and the terms outlined for subscription services.
               </dd>
             </div>
 
@@ -121,8 +124,12 @@ function TermsAndServices() {
                 Recurring Charges
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
-                We use one estimate quote based on the service and other
-                factors; there are no subscription-based charges.
+                We provide service quotes based on your selected plan and
+                project requirements. Subscription-based charges and recurring
+                payments are processed securely through Stripe. All billing,
+                cancellations, and updates are managed through Stripe, and
+                iServiceWeb does not store full credit or debit card details.
+                Clients may cancel subscriptions according to the refund policy.
               </dd>
             </div>
 
@@ -142,13 +149,14 @@ function TermsAndServices() {
                   iServiceWeb offers a limited refund window for new
                   subscriptions.
                 </p>
-
+                <br />
                 <p>
                   New subscriptions are eligible for a full refund within 7 days
                   of the original purchase date, provided that no substantial
                   work has begun. Once service activity starts, the subscription
                   is considered active and no refund will be issued.
                 </p>
+                <br />
                 <p>
                   After the 7 day period, all payments are non-refundable.
                   Cancellations made after this window will prevent future
@@ -317,12 +325,12 @@ function TermsAndServices() {
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
                 <p>
                   iServiceWeb reserves the right to investigate and take
-                  appropriate action against any user found to violate these
-                  prohibitions. This may include account suspension, content
-                  removal, or legal action as deemed necessary. By using our
-                  platform, you agree to abide by these prohibitions and
-                  understand that violating them may result in consequences as
-                  outlined in this policy.
+                  appropriate action against any user who violates these Terms
+                  or engages in prohibited activities. Such actions may include
+                  suspension or termination of service access, removal of
+                  content where applicable, and legal action as permitted by
+                  law. By using our services, you acknowledge and agree that
+                  violations may result in these consequences.
                 </p>
               </dd>
             </div>
@@ -336,72 +344,85 @@ function TermsAndServices() {
                 No
               </dd>
             </div>
-
+            <div className="py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
+              <dt className="text-sm font-medium leading-6 text-gray-900">
+                Cookie & Analytics Opt-Out
+              </dt>
+              <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
+                <p>
+                  We use cookies and analytics tools to improve your experience
+                  on our website. When you first visit our site, a cookie
+                  consent popup will appear. You may opt out of non-essential
+                  cookies and analytics tracking by declining in this popup.
+                </p>
+                <br />
+                <p>
+                  Essential cookies required for website functionality will
+                  still be used, but no non-essential cookies or analytics data
+                  will be collected if you choose to decline. You can also
+                  manage your preferences at any time through your browser
+                  settings.
+                </p>
+              </dd>
+            </div>
             {/* Start */}
             {/* Informal Negotiations, then Arbitration (United States) */}
             <div className="py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
               <dt className="text-sm font-medium leading-6 text-gray-900">
-                Informal Negotiations, then Arbitration (United States)
+                Dispute Resolution & Arbitration (United States)
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
-                <p>
-                  At iServiceWeb, we are committed to providing a fair and
-                  efficient process for resolving any disputes arising during
-                  our services. If a dispute arises between you and iServiceWeb,
-                  we encourage you to initiate informal negotiations to seek an
-                  amicable resolution.
-                </p>
-                <h4 className="text-md font-semibold mt-4">
-                  Informal Negotiations
-                </h4>
-                <p>
-                  We believe in open communication and working collaboratively
-                  to address concerns. To initiate informal negotiations, please
-                  contact our customer support team at{" "}
-                  <a
-                    className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
-                    href="mailto:contact@iserviceweb.io"
-                  >
-                    contact@iserviceweb.io
-                  </a>{". "}
-                  When contacting us, be prepared to describe your dispute in
-                  detail to help us understand the issue better.
-                </p>
-                <h4 className="text-md font-semibold mt-4">Mediation Period</h4>
-                <p>
-                  Parties involved in a dispute must engage in informal
-                  negotiations for at least 30 days before initiating
-                  arbitration proceedings. This mediation period allows both
-                  parties to explore potential solutions and attempt to resolve
-                  the dispute amicably.
-                </p>
-                <h4 className="text-md font-semibold mt-4">Arbitration</h4>
-                <p>
-                  If, after the 30-day mediation period, a resolution cannot be
-                  reached through informal negotiations, the dispute will be
-                  submitted to arbitration. The arbitration will take place in
-                  New York, United States, according to applicable laws and
-                  regulations.
-                </p>
-                <h4 className="text-md font-semibold mt-4">Arbitration Fees</h4>
-                <p>
-                  Please note that iServiceWeb will not cover arbitration fees
-                  if they are deemed excessive. Each party is responsible for
-                  their respective arbitration fees.
-                </p>
-                <h4 className="text-md font-semibold mt-4">
-                  Timeframe for Filing Claims
-                </h4>
-                <p>
-                  Users must bring a claim within six months after the incident.
-                </p>
-                <p>
-                  We aim to address your concerns promptly and professionally,
-                  whether through informal negotiations or arbitration. We are
-                  committed to a fair and transparent dispute resolution
-                  process. Thank you for choosing iServiceWeb as your trusted
-                  partner for your web development needs.
-                </p>
+                At iServiceWeb, we are committed to providing a fair and
+                efficient process for resolving any disputes arising during our
+                services. If a dispute arises between you and iServiceWeb, we
+                encourage you to initiate informal negotiations to seek an
+                amicable resolution.
+                <br />
+                <br />
+                <strong>Informal Negotiations:</strong> We believe in open
+                communication and working collaboratively to address concerns.
+                To initiate informal negotiations, please contact our customer
+                support team at{" "}
+                <a
+                  className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
+                  href="mailto:contact@iserviceweb.io"
+                >
+                  contact@iserviceweb.io
+                </a>
+                {". "}When contacting us, be prepared to describe your dispute
+                in detail to help us understand the issue better.
+                <br />
+                <br />
+                <strong>Mediation Period:</strong> Parties involved in a dispute
+                must engage in informal negotiations for at least 30 days before
+                initiating arbitration proceedings. This period allows both
+                parties to explore potential solutions and attempt to resolve
+                the dispute amicably.
+                <br />
+                <br />
+                <strong>Arbitration:</strong> If, after the 30-day mediation
+                period, a resolution cannot be reached through informal
+                negotiations, the dispute will be submitted to binding
+                arbitration. The arbitration will take place in New York, United
+                States, in accordance with applicable laws and regulations.
+                <br />
+                <br />
+                <strong>Arbitration Fees:</strong> Each party is responsible for
+                their respective arbitration fees. iServiceWeb will not cover
+                arbitration fees if they are deemed excessive.
+                <br />
+                <br />
+                <strong>Timeframe for Filing Claims:</strong> Users must bring a
+                claim within six months after the incident. Subscription and
+                refund-related disputes are governed by our{" "}
+                <a href="#return">Refund Policy</a>, including the 7-day refund
+                window and the definition of “substantial work.”
+                <br />
+                <br />
+                We aim to address concerns promptly and professionally, whether
+                through informal negotiations or arbitration. By using our
+                services, you agree that all unresolved disputes will be handled
+                in accordance with this policy and applicable governing law.
               </dd>
             </div>
 
@@ -415,16 +436,18 @@ function TermsAndServices() {
                   Contact Customer Support:
                 </h4>
                 <p>
-                  If you encounter a dispute or have concerns about our
-                  services, we encourage you to contact our customer support
-                  team first. You can reach our dedicated support team by
-                  emailing{" "}
+                  To initiate informal negotiations regarding any dispute or
+                  concern related to our services, users must first contact
+                  iServiceWeb customer support. All inquiries should be
+                  submitted by email to{" "}
                   <a
                     className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
                     href="mailto:contact@iserviceweb.io"
                   >
                     contact@iserviceweb.io
-                  </a>
+                  </a>{" "}
+                  and include sufficient detail to allow for proper review and
+                  response.
                 </p>
               </dd>
             </div>
@@ -435,30 +458,10 @@ function TermsAndServices() {
                 Describe Your Concern
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
-                <h4 className="text-md font-semibold mt-4">
-                  {" "}
-                  Describe Your Concern:
-                </h4>
                 <p>
-                  When reaching out to our customer support team, please be
-                  prepared to describe your concern or dispute in detail.
-                  Providing specific information will help us better understand
-                  the issue and work toward a resolution.
-                </p>
-              </dd>
-            </div>
-
-            {/* Collaborative Resolution */}
-            <div className="py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
-              <dt className="text-sm font-medium leading-6 text-gray-900">
-                Collaborative Resolution
-              </dt>
-              <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
-                <p>
-                  Collaborative Resolution: Our customer support team will
-                  diligently investigate your concern and collaborate with you
-                  to find a mutually satisfactory solution. We aim to address
-                  your concerns promptly and professionally.
+                  When initiating informal negotiations, users must provide a
+                  clear and detailed description of the concern or dispute to
+                  allow for proper review and resolution.
                 </p>
               </dd>
             </div>
@@ -475,8 +478,9 @@ function TermsAndServices() {
                   Liability Amount:
                 </h4>
                 <p>
-                  We offer the option to limit your liability for any claims
-                  against your platform to a maximum of $10,000.00 USD.
+                  Liability is limited to the lesser of $10,000 USD or the total
+                  amount paid by the client for the services giving rise to the
+                  claim.
                 </p>
               </dd>
             </div>
@@ -561,7 +565,7 @@ function TermsAndServices() {
                   <br />
                   <br />
                   Refunds for subscriptions are governed by our{" "}
-                  <a href="#return">Refund Policy</a>. Clients may request a
+                  <a href="#return">refund policy</a>. Clients may request a
                   full refund within 7 days of purchase, provided that no
                   substantial work has begun. Once service activity commences,
                   the subscription is considered active, and no refund will be
@@ -576,35 +580,7 @@ function TermsAndServices() {
               </dd>
             </div>
 
-            <div className="py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
-              <dt className="text-sm font-medium leading-6 text-gray-900">
-                Dispute Resolution:
-              </dt>
-              <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
-                <h4 className="text-md font-semibold mt-4">
-                  Resolution Process:
-                </h4>
-                <p>
-                  We encourage all disputes to be resolved through informal
-                  negotiations first. If informal negotiations do not resolve
-                  the issue, disputes may be submitted to arbitration, in
-                  accordance with the rules set forth in our Terms of Service.
-                  <br />
-                  <br />
-                  Refunds and subscription-related disputes are governed by our{" "}
-                  Refund Policy, including the provisions regarding “substantial
-                  work” and the 7-day refund window.
-                  <br />
-                  <br />
-                  All disputes arising from or related to the use of our
-                  services are governed by the laws of the United States,
-                  specifically the state of New York. By using our services, you
-                  agree that any unresolved disputes will be handled in
-                  accordance with these laws and through the arbitration process
-                  described above.
-                </p>
-              </dd>
-            </div>
+           
 
             <div className="py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
               <dt className="text-sm font-medium leading-6 text-gray-900">
@@ -633,7 +609,15 @@ function TermsAndServices() {
                 Contact Information
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
-                <p>iServiceWeb </p>
+                <p>
+                  If you have questions about these Terms, our services,
+                  billing, refunds, privacy practices, or need to initiate a
+                  dispute or request, you may contact us using the information
+                  below.
+                </p>
+
+                <p className="mt-2 font-medium">iServiceWeb</p>
+
                 <p>
                   <a
                     className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
@@ -642,7 +626,8 @@ function TermsAndServices() {
                     contact@iserviceweb.io
                   </a>
                 </p>
-                <p>New York, NY</p>
+
+                <p>New York, NY, United States</p>
               </dd>
             </div>
 
@@ -654,7 +639,8 @@ function TermsAndServices() {
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
                 <h4 className="text-md font-semibold mt-4">Notification:</h4>
                 <p>
-                  We will notify users of updates to our legal terms via email.
+                  We may notify users of material updates via email or by
+                  posting updates on our website.
                 </p>
               </dd>
             </div>
@@ -665,7 +651,9 @@ function TermsAndServices() {
                 Effective Date
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
-                <p>{EFFECTIVE_DATE}</p>
+                <p>
+                  Version {VERSION}, {EFFECTIVE_DATE}
+                </p>
               </dd>
             </div>
           </dl>
@@ -675,4 +663,4 @@ function TermsAndServices() {
   );
 }
 
-export default TermsAndServices;
+export default TermsOfServices;

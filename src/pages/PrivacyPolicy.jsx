@@ -41,17 +41,26 @@ function PrivacyPolicy() {
                 Information We Collect
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
-                We do not allow users to create accounts on our website. We
-                target users under 18 and collect the following minimal
-                information when you decide to do business with us:
+                <p>
+                  we do not allow users under 13 to use our services. Users aged
+                  13–17 may only provide personal information and request
+                  services with the involvement and consent of a parent or legal
+                  guardian. The minimal information we collect for service
+                  purposes includes:
+                </p>
+
                 <ul className="list-disc ml-6">
                   <li>Names</li>
                   <li>Phone numbers</li>
                   <li>Email addresses</li>
                 </ul>
-                In the future, when we incorporate online payments, we may
-                collect debit/credit card information to complete invoice
-                transactions. We do not collect sensitive information.
+                <p>
+                  Payment and subscription information is processed securely
+                  through Stripe. iServiceWeb does not store full credit or
+                  debit card details. Personal information is used solely to
+                  provide services, manage subscriptions, and process payments.
+                  We do not collect other sensitive information.
+                </p>
               </dd>
             </div>
             <div className="py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
@@ -133,23 +142,14 @@ function PrivacyPolicy() {
                 connection with our services.
               </dd>
             </div>
-            <div className=" py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
-              <dt className="text-sm font-medium leading-6 text-gray-900">
-                Information Sharing
-              </dt>
-              <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
-                We do not sell your information to third parties. We may share
-                your data for legal reasons, such as EU/UK bases for processing
-                or as required by applicable law.
-              </dd>
-            </div>
+
             <div className=" py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
               <dt className="text-sm font-medium leading-6 text-gray-900">
                 Marketing and Promotional Communications
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
-                We may send marketing and promotional communications to users in
-                the future, but we will obtain your consent before doing so.
+                We will only send marketing and promotional communications to
+                users who have provided their consent.
               </dd>
             </div>
             <div className=" py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
@@ -162,22 +162,15 @@ function PrivacyPolicy() {
                 directly by Stripe and is never stored by iServiceWeb.
               </dd>
             </div>
+
             <div className=" py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
               <dt className="text-sm font-medium leading-6 text-gray-900">
-                User-Generated Content
+                Third-Party Sharing
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
-                Users cannot upload or post content to our website.
-              </dd>
-            </div>
-            <div className=" py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
-              <dt className="text-sm font-medium leading-6 text-gray-900">
-                Third-Party Advertisers
-              </dt>
-              <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
-                We do not allow third-party advertisers on our website, and we
-                do not disclose your personal information to business associates
-                or partners except as required by law or to comply with legal
+                We do not allow third-party advertisers on our website. We will
+                not disclose your personal information to business associates or
+                partners except as required by law or to comply with legal
                 obligations. Your information is used solely for providing our
                 services, managing subscriptions, and processing payments
                 through Stripe.
@@ -233,9 +226,8 @@ function PrivacyPolicy() {
                 Data Protection Officer
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
-                As of now, we do not have a Data Protection Officer. However, as
-                our company grows, we may appoint one to ensure the best
-                protective measures for your data.
+                We do not currently have a DPO. As the company grows, one may be
+                appointed to ensure compliance with applicable privacy laws.
               </dd>
             </div>
             <div className=" py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
@@ -267,6 +259,10 @@ function PrivacyPolicy() {
                 Federal Act on Data Protection (FADP) for Switzerland, as well
                 as other relevant privacy laws such as POPIA (South Africa),
                 Privacy Act (Australia), and The Privacy Act 2020 (New Zealand).
+                <br />
+                <br />
+                Users accessing our services from other regions are subject to
+                their local data protection and privacy laws.
               </dd>
             </div>
             <div className=" py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
@@ -287,20 +283,18 @@ function PrivacyPolicy() {
                 If you have any questions or concerns regarding your privacy or
                 this policy, please contact us at:
                 <ul className="list-disc ml-6">
-                  <li>Company Name: iServiceWeb</li>
-                  <li>
-                    <p>
-                      Email:{" "}
-                      <a
-                        className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
-                        href="mailto:contact@iserviceweb.io"
-                      >
-                        contact@iserviceweb.io
-                      </a>
-                    </p>
-                  </li>
-                  <li>Phone: (646)-535-8422 .est</li>
-                  <li>Location: New York, NY, United States</li>
+                  <p className="mt-2 font-medium">iServiceWeb</p>
+
+                  <p>
+                    <a
+                      className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
+                      href="mailto:contact@iserviceweb.io"
+                    >
+                      contact@iserviceweb.io
+                    </a>
+                  </p>
+
+                  <p>New York, NY, United States</p>
                 </ul>
               </dd>
             </div>
