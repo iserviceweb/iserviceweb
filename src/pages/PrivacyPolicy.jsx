@@ -1,4 +1,11 @@
 function PrivacyPolicy() {
+
+  const EFFECTIVE_DATE = new Date("2026-01-09").toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  });
+  
   return (
     <div>
       <div className="relative isolate overflow-hidden bg-[#FBFCFD] px-6c lg:overflow-visible mx-auto max-w-2xl py-20 sm:py-20 lg:py-44 px-6 pt-12 lg:px-8 ">
@@ -21,7 +28,12 @@ function PrivacyPolicy() {
                 This Privacy Policy applies to users from the United States, the
                 European Union (EU), the United Kingdom (UK), Switzerland,
                 Iceland, Liechtenstein, Norway, and Canada who visit{" "}
-                https://iserviceweb.io
+                <a
+                  className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
+                  href="https://iserviceweb.io"
+                >
+                  https://iserviceweb.io
+                </a>
               </dd>
             </div>
             <div className=" py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
@@ -48,37 +60,39 @@ function PrivacyPolicy() {
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
                 We use cookies on our website to enhance your experience and for
-                various purposes. Cookies are small text files that are stored
-                on your device when you visit a website. By using our website,
-                you consent to the use of cookies in accordance with this
-                Privacy Policy.
-                <ul className="list-disc ml-6">
-                  <li>
-                    <strong>Essential Cookies:</strong> These cookies are
-                    necessary for the website to function properly.
-                  </li>
-                  <li>
-                    <strong>Analytics Cookies:</strong> We use analytics cookies
-                    to analyze and improve the performance of our website.
-                  </li>
-                  <li>
-                    <strong>Marketing Cookies:</strong> In the future, we may
-                    use marketing cookies to personalize content and
-                    advertisements.
-                  </li>
-                </ul>
-                If you prefer not to have cookies stored on your device, you can
-                decline them by clicking the "Decline" button in the cookie
-                banner.
+                various purposes.
+                <br />
+                <br />
+                <strong>Essential Cookies:</strong> These cookies are necessary
+                for the website to function properly.
+                <br />
+                <br />
+                <strong>Analytics Cookies:</strong> We use analytics cookies to
+                analyze and improve the performance of our website.
+                <br />
+                <br />
+                <strong>Marketing Cookies:</strong> We may use marketing cookies
+                to personalize content, advertising, or email campaigns. Users
+                may opt out of non-essential cookies at any time through their
+                browser settings or by interacting with the cookie banner.
               </dd>
             </div>
             <div className=" py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
               <dt className="text-sm font-medium leading-6 text-gray-900">
-                Account Creation
+                User-Generated Content & Account Creation
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
-                Users cannot create accounts on our website using third-party
-                services like Facebook or Google.
+                Users cannot create accounts or upload content on our website.
+                We do not collect personal login credentials, usernames, or
+                passwords, and we do not track user activity outside of what is
+                necessary to manage subscriptions and payments through Stripe.
+                <br />
+                <br />
+                Any information you provide during a transaction is used solely
+                for processing payments, managing your subscription, and
+                delivering our services. We do not share or store login
+                credentials, and no persistent user tracking is performed
+                outside of these purposes.
               </dd>
             </div>
             <div className=" py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
@@ -86,9 +100,37 @@ function PrivacyPolicy() {
                 Data Usage
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
-                We only collect and use your information to fulfill contractual
-                obligations on invoice notices. Your data will not be used for
-                any other purpose without your explicit consent.
+                We collect and use personal information solely for the purpose
+                of providing our services, communicating with clients, managing
+                subscriptions, processing payments through Stripe, issuing
+                invoices, and fulfilling contractual obligations. iServiceWeb
+                does not store or have direct access to full credit or debit
+                card details.
+                <br />
+                <br />
+                Personal information is used only as necessary to deliver
+                services and operate our business. We do not use personal data
+                for unrelated purposes and do not sell or rent personal
+                information to third parties. Data is retained only as long as
+                necessary to provide services, comply with legal obligations, or
+                resolve disputes.
+                <br />
+                <br />
+                Users may request access, correction, or deletion of their
+                personal information where permitted by applicable law. Requests
+                can be submitted via email to{" "}
+                <a
+                  className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
+                  href="mailto:contact@iserviceweb.io"
+                >
+                  contact@iserviceweb.io
+                </a>
+                .
+                <br />
+                <br />
+                Access to personal data is limited to authorized personnel and
+                service providers who require it to perform their duties in
+                connection with our services.
               </dd>
             </div>
             <div className=" py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
@@ -115,8 +157,9 @@ function PrivacyPolicy() {
                 Online Payments
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
-                Currently, we do not accept online payments on our website, but
-                we plan to incorporate this feature in the future.
+                We accept online payments securely through our third-party
+                payment processor, Stripe. All payment information is handled
+                directly by Stripe and is never stored by iServiceWeb.
               </dd>
             </div>
             <div className=" py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
@@ -132,7 +175,12 @@ function PrivacyPolicy() {
                 Third-Party Advertisers
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
-                We do not allow third-party advertisers on our website.
+                We do not allow third-party advertisers on our website, and we
+                do not disclose your personal information to business associates
+                or partners except as required by law or to comply with legal
+                obligations. Your information is used solely for providing our
+                services, managing subscriptions, and processing payments
+                through Stripe.
               </dd>
             </div>
             <div className=" py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
@@ -159,8 +207,10 @@ function PrivacyPolicy() {
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
                 In the event of a data breach, if your information is
-                compromised, we will contact the appropriate authorities within
-                72 hours.
+                compromised, we will notify the appropriate authorities within
+                72 hours in accordance with applicable law. Additionally,
+                affected users will be informed promptly about the breach and
+                any steps they should take to protect their information.
               </dd>
             </div>
             <div className=" py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
@@ -168,8 +218,14 @@ function PrivacyPolicy() {
                 Tracking Technologies
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
-                We do not currently use tracking technologies on our website and
-                have no plans to implement them in the future.
+                We use analytics tools to monitor and improve the performance of
+                our website and services. These tools may collect anonymized
+                data such as page views, time on site, and general usage
+                patterns. Personal information collected for service delivery,
+                subscriptions, or payments is not tracked through analytics.
+                Users may opt out of non-essential analytics tracking via their
+                browser settings or opt-out tools provided by the analytics
+                provider.
               </dd>
             </div>
             <div className=" py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
@@ -187,8 +243,18 @@ function PrivacyPolicy() {
                 User Rights
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
-                You may request access to your personal information if your
-                country's privacy laws grant you this right.
+                Users may request access, correction, or deletion of their
+                personal information where permitted by applicable privacy laws,
+                including GDPR, CCPA, and other relevant frameworks. Requests
+                can be submitted via email to{" "}
+                <a
+                  className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
+                  href="mailto:contact@iserviceweb.io"
+                >
+                  contact@iserviceweb.io
+                </a>
+                . We will respond to all requests in accordance with applicable
+                legal requirements and within the timeframes mandated by law.
               </dd>
             </div>
             <div className=" py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
@@ -243,8 +309,7 @@ function PrivacyPolicy() {
                 Version and Effective Date
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
-                This is version 1.01 of our Privacy Policy, last updated on
-                1/08/2024.
+                <p>Version 1.02, Effective Date: {EFFECTIVE_DATE}</p>
               </dd>
             </div>
           </dl>

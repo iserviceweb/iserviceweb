@@ -201,22 +201,21 @@ const FAQ_Answers = [
           "Support is tailored to the plan you choose. All plans include reliable communication, timely assistance for website related issues, and guidance within the scope of your selected services. Higher tier plans may include ongoing updates, priority support, and proactive maintenance. Specific support details are outlined clearly during onboarding so you know exactly what is included.",
       },
       {
-        question: "How can I get a price estimate for the services I need?",
+        question: "How can I get a price estimate for a custom website build?",
         answer: (
           <>
-            To get an accurate price estimate, start by scheduling a free
-            consultation or submitting a request through our{" "}
+            Pricing for custom websites depends on your specific requirements.
+            To receive a personalized quote, fill out our{" "}
             <a href="#/connect" className="text-[#8A1DFF] hover:underline">
-              contact form
+              service request form{" "}
             </a>
-            . We review your goals, project scope, timeline, and any existing
-            assets before recommending the most appropriate plan.
+            with details about your project. Our team will review your goals,
+            project scope, timeline, and any existing assets before recommending
+            the most appropriate estimate.
             <br />
             <br />
-            Pricing is based on the level of work required, features needed, and
-            ongoing support. Once we understand your needs, we provide a clear
-            recommendation and outline the expected costs before any work
-            begins.
+            Once we understand your needs, we provide a clear recommendation and
+            outline the expected costs before any work begins.
           </>
         ),
       },
@@ -229,58 +228,49 @@ const FAQ_Answers = [
         question: "What is iServiceWeb's Refund Policy?",
         answer: (
           <>
-            At iServiceWeb, we are committed to providing you with high-quality
-            services. If you ever find yourself dissatisfied with our services
-            or have concerns about the quality of work performed, you may
-            request a refund. We offer partial refunds, determined case-by-case,
-            for services that do not meet your expectations.
+            New subscriptions are eligible for a full refund within 7 days of
+            purchase, provided no substantial work has begun. Once service
+            activity starts, all payments are non refundable. For full details,
+            see our{" "}
+            <Link
+              to="/terms"
+              className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
+            >
+              Terms and Service
+            </Link>{" "}
             <br />
             <br />
-            To be eligible for a partial refund, you must:
-            <ul className="list-disc ml-6">
-              <li>
-                Contact iServiceWeb within seven days of service completion.
-              </li>
-              <li>
-                Clearly outline your concerns and reasons for requesting a
-                refund.
-              </li>
-              <li>
-                Provide any necessary documentation or evidence to support your
-                claim.
-              </li>
-            </ul>
-            <br />
-            Once we receive your refund request, we will review it thoroughly.
-            We may ask for additional information or clarification if necessary.
-            Our team will assess the work completed and determine the
-            appropriate refund amount, considering the portion of the service
-            already completed and any applicable fees or costs.
+            We offer a limited refund window for new subscriptions.
             <br />
             <br />
-            We believe in open and transparent communication. We encourage you
-            to communicate any concerns or issues with our services promptly.
-            Many issues can be resolved through discussion and adjustments.
+            If you subscribe to one of our services and change your mind, you
+            may request a full refund within 7 days of the original purchase
+            date, provided that no substantial work has begun.
             <br />
             <br />
-            If you wish to request a refund or discuss any concerns related to
-            our services, please get in touch with us at:
+            After the 7 day period, all subscription payments are non refundable.
+            Cancellations made after this window will stop future billing but
+            will not result in a refund for charges already processed.
             <br />
             <br />
-            Email:{" "}
+            All subscription management, including cancellations and payment
+            updates, is handled securely through the Stripe customer portal
+            using the email address associated with your purchase.
+            <br />
+            <br />
+            To request a refund within the eligible window, contact us at{" "}
             <a
               href="mailto:contact@iserviceweb.io"
               className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
             >
               contact@iserviceweb.io
-            </a>
+            </a>{" "}
+            Refunds, when approved, are issued to the original payment method
+            and processed according to Stripe’s billing timelines.
             <br />
             <br />
-            iServiceWeb reserves the right to modify or update this refund
-            policy at any time. Changes will be effective immediately upon
-            posting on our website. It is your responsibility to review this
-            policy periodically for updates. For more detailed information,
-            including specific terms and conditions, please refer to our{" "}
+            We reserve the right to deny refund requests that fall outside of
+            this policy or where services have already been delivered.{" "}
             <Link
               to="/terms"
               className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
@@ -288,6 +278,108 @@ const FAQ_Answers = [
               Terms and Service
             </Link>{" "}
             page.
+          </>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Billing & Subscription Management",
+    questions: [
+      {
+        question: "How can I manage my subscription, payment method, or plan?",
+        answer: (
+          <>
+            All subscription management is handled securely through the Stripe
+            customer portal. Customers can log in with the email used at
+            purchase to:
+            <ul className="list-disc list-inside mt-2">
+              <li>Update their payment method</li>
+              <li>Upgrade or downgrade their plan</li>
+              <li>Cancel their subscription</li>
+            </ul>
+            Access the portal here:{" "}
+            <a
+              className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
+              href="https://billing.stripe.com/p/login/bJe14m8n65oh64bbSC5Ne00"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Manage Your Subscription
+            </a>
+          </>
+        ),
+      },
+      {
+        question: "How do I upgrade or downgrade my plan?",
+        answer: (
+          <>
+            All plan changes are handled through the Stripe customer portal. Log
+            in with the email used at purchase to upgrade, downgrade, or change
+            your billing frequency.{" "}
+            <a
+              className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
+              href="https://billing.stripe.com/p/login/bJe14m8n65oh64bbSC5Ne00"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Manage Your Subscription
+            </a>
+          </>
+        ),
+      },
+      {
+        question: "Can I switch from monthly to yearly billing?",
+        answer: (
+          <>
+            Yes. You can switch your subscription from monthly to yearly via the
+            Stripe portal. Yearly plans include a $50 savings compared to
+            monthly billing. Log in with the email used at purchase:{" "}
+            <a
+              className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
+              href="https://billing.stripe.com/p/login/bJe14m8n65oh64bbSC5Ne00"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Manage Your Subscription
+            </a>
+          </>
+        ),
+      },
+      {
+        question: "How do I update my credit card or payment method?",
+        answer: (
+          <>
+            Payment updates are self-service through the Stripe portal. Log in
+            using your purchase email to update your card or billing information
+            securely.{" "}
+            <a
+              className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
+              href="https://billing.stripe.com/p/login/bJe14m8n65oh64bbSC5Ne00"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Manage Your Subscription
+            </a>
+          </>
+        ),
+      },
+      {
+        question: "Can I cancel my subscription?",
+        answer: (
+          <>
+            Yes. Cancellation is handled entirely through the Stripe portal. You
+            can cancel at any time, and the subscription will remain active
+            until the end of the current billing period. Log in with your
+            purchase email:{" "}
+            <a
+              className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
+              href="https://billing.stripe.com/p/login/bJe14m8n65oh64bbSC5Ne00"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Manage Your Subscription
+            </a>
           </>
         ),
       },

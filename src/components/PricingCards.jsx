@@ -103,7 +103,7 @@ function PricingCards({ monthlyPrice }) {
                         //     SelectedServiceName: data.name
                         //   }
                         // }
-                        className="zen-dots-font max-sm:mt-4  mt-6 flex w-full px-4 py-3  bg-[#F2E9FF] text-[#b41dff] group-hover:text-white group-hover:bg-[#8a1dff] font-semibold text-xl justify-center rounded-md max-xs:text-[1rem] shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 max-sm:text-[1rem]"
+                        className="zen-dots-font max-sm:mt-4  mt-6 flex w-full px-4 py-3  bg-[#F2E9FF] text-[#6A1FCC] group-hover:text-white group-hover:bg-[#8A1DFF] font-semibold text-xl justify-center rounded-md max-xs:text-[1rem] shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 max-sm:text-[1rem]"
                       >
                         Subscribe
                       </a>
@@ -261,8 +261,12 @@ function PricingCards({ monthlyPrice }) {
                           </div>
 
                           <div>
-                            <Link
-                              to="/connect"
+                            <a
+                              href={
+                                !monthlyPrice ? data.yearlyUrl : data.monthlyUrl
+                              }
+                              target="_blank"
+                              rel="noopener noreferrer"
                               // to="/Subscribe"
                               // state= {
                               //   {
@@ -272,8 +276,8 @@ function PricingCards({ monthlyPrice }) {
                               // }
                               className="zen-dots-font max-sm:mt-4 mt-6 flex w-full px-4 py-3 bg-[#F2E9FF] text-[#6A1FCC] group-hover:text-white group-hover:bg-[#8A1DFF] font-semibold text-xl justify-center rounded-md max-xs:text-[1rem] shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 max-sm:text-[1rem]"
                             >
-                              Request a Plan
-                            </Link>
+                              Subscribe
+                            </a>
                           </div>
                         </div>
                       </div>

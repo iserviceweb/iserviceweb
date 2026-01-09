@@ -1,5 +1,12 @@
 import { Link } from "react-router-dom";
 
+const EFFECTIVE_DATE = new Date("2026-01-09").toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
+
 function TermsAndServices() {
   return (
     <div>
@@ -78,29 +85,29 @@ function TermsAndServices() {
             </div>
             <div className="py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
               <dt className="text-sm font-medium leading-6 text-gray-900">
-                User Accounts
+                User Accounts & Payments
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
-                Users cannot create an account.
+                Users cannot create accounts or upload content directly on our
+                website. Personal information is collected only as necessary for
+                service delivery, subscription management, and payment
+                processing.
+                <br />
+                <br />
+                We accept online payments securely through Stripe.
+                Subscriptions, recurring charges, and one-time service payments
+                are handled through Stripe’s platform, and iServiceWeb does not
+                store full credit or debit card details.
+                <br />
+                <br />
+                All subscription billing, cancellations, and updates are managed
+                through Stripe. Users may cancel subscriptions according to the
+                refund Policy and the terms outlined for subscription services.
               </dd>
             </div>
 
             {/* Accepted Payment Methods, Currency, Recurring Charges */}
-            <div className="py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
-              <dt className="text-sm font-medium leading-6 text-gray-900">
-                Accepted Payment Methods
-              </dt>
-              <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
-                - Visa
-                <br />
-                - Mastercard
-                <br />
-                - American Express
-                <br />
-                - Discover
-                <br />- PayPal
-              </dd>
-            </div>
+
             <div className="py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
               <dt className="text-sm font-medium leading-6 text-gray-900">
                 Currency
@@ -127,74 +134,86 @@ function TermsAndServices() {
                 Return Policy
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
-                <p>Effective Date: 10/02/2023</p>
+                <p>Effective Date: {EFFECTIVE_DATE}</p>
                 <h4 className="text-md font-semibold mt-4">
-                  Refund and Return Eligibility
+                  Refund Eligibility
                 </h4>
                 <p>
-                  At iServiceWeb, we are committed to providing you with
-                  high-quality services. However, there may be circumstances
-                  where you may not be satisfied with the services received.
-                  Please review our return policy to understand your options.
+                  iServiceWeb offers a limited refund window for new
+                  subscriptions.
                 </p>
-                <h4 className="text-md font-semibold mt-4">Refund Requests</h4>
+
                 <p>
-                  If you are dissatisfied with our services or have concerns
-                  about the quality of work performed, you may request a refund.
-                  We offer partial refunds, determined case-by-case, for
-                  services that do not meet your expectations.
+                  New subscriptions are eligible for a full refund within 7 days
+                  of the original purchase date, provided that no substantial
+                  work has begun. Once service activity starts, the subscription
+                  is considered active and no refund will be issued.
                 </p>
-                <h4 className="text-md font-semibold mt-4">
-                  Eligibility for Partial Refunds
-                </h4>
-                <p>To be eligible for a partial refund, you must:</p>
-                <ul className="list-disc ml-6">
-                  <li>
-                    Contact iServiceWeb within seven days of service completion.
-                  </li>
-                  <li>
-                    Clearly outline your concerns and reasons for requesting a
-                    refund.
-                  </li>
-                  <li>
-                    Provide any necessary documentation or evidence to support
-                    your claim.
-                  </li>
-                </ul>
-                <h4 className="text-md font-semibold mt-4">Refund Process</h4>
                 <p>
-                  Once we receive your refund request, we will review it
-                  thoroughly. We may ask for additional information or
-                  clarification if necessary. Our team will assess the work
-                  completed and determine the appropriate refund amount,
-                  considering the portion of the service already completed and
-                  any applicable fees or costs.
-                </p>
-                <h4 className="text-md font-semibold mt-4">Communication</h4>
-                <p>
-                  We believe in open and transparent communication. We encourage
-                  you to communicate any concerns or issues with our services
-                  promptly. Many issues can be resolved through discussion and
-                  adjustments.
+                  After the 7 day period, all payments are non-refundable.
+                  Cancellations made after this window will prevent future
+                  billing but will not result in a refund for charges already
+                  processed.
                 </p>
                 <h4 className="text-md font-semibold mt-4">
-                  Contact Information
+                  Definition of Substantial Work
                 </h4>
                 <p>
-                  If you wish to request a refund or discuss any concerns
-                  related to our services, please get in touch with us at:
+                  For the purposes of this policy, “substantial work” includes,
+                  but is not limited to, any of the following:
                 </p>
                 <ul className="list-disc ml-6">
-                  <li>Email: contact@iserviceweb.io</li>
+                  <li>Client onboarding or intake has begun</li>
+                  <li>
+                    Access has been granted to websites, hosting providers,
+                    domains, or third party services
+                  </li>
+                  <li>
+                    An initial review, audit, or technical assessment has been
+                    completed
+                  </li>
+                  <li>
+                    A strategy, kickoff, or onboarding call has taken place
+                  </li>
+                  <li>
+                    Any setup, configuration, maintenance, or development work
+                    has started
+                  </li>
+                  <li>
+                    Time has been allocated and work has been scheduled
+                    specifically for the client
+                  </li>
                 </ul>
+
                 <h4 className="text-md font-semibold mt-4">
-                  Changes to This Policy
+                  Refund Requests and Processing
                 </h4>
                 <p>
-                  iServiceWeb reserves the right to modify or update this return
-                  policy at any time. Changes will be effective immediately upon
-                  posting on our website. It is your responsibility to review
-                  this policy periodically for updates.
+                  Refund requests within the eligible window must be submitted
+                  by contacting us.{" "}
+                  <ul className="list-disc ml-6">
+                    <li>
+                      {" "}
+                      <a
+                        className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
+                        href="mailto:contact@iserviceweb.io"
+                      >
+                        Email: contact@iserviceweb.io
+                      </a>
+                    </li>
+                  </ul>{" "}
+                  Approved refunds are issued to the original payment method and
+                  processed according to Stripe’s billing timelines. All
+                  subscription payments, cancellations, and billing updates are
+                  handled securely through Stripe.
+                </p>
+
+                <h4 className="text-md font-semibold mt-4">Policy Changes</h4>
+                <p>
+                  iServiceWeb reserves the right to modify or update this refund
+                  policy at any time. Changes take effect immediately upon
+                  posting on our website. Continued use of our services
+                  constitutes acceptance of the updated policy.
                 </p>
               </dd>
             </div>
@@ -338,9 +357,15 @@ function TermsAndServices() {
                 <p>
                   We believe in open communication and working collaboratively
                   to address concerns. To initiate informal negotiations, please
-                  contact our customer support team at text-[#8A1DFF] When
-                  contacting us, be prepared to describe your dispute in detail
-                  to help us understand the issue better.
+                  contact our customer support team at{" "}
+                  <a
+                    className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
+                    href="mailto:contact@iserviceweb.io"
+                  >
+                    contact@iserviceweb.io
+                  </a>{". "}
+                  When contacting us, be prepared to describe your dispute in
+                  detail to help us understand the issue better.
                 </p>
                 <h4 className="text-md font-semibold mt-4">Mediation Period</h4>
                 <p>
@@ -496,11 +521,15 @@ function TermsAndServices() {
                   Accessibility Statement:
                 </h4>
                 <p>
-                  We strive to make our websites and services accessible to all
-                  users, including those with disabilities. If you encounter any
-                  accessibility issues or require assistance, please contact us,
-                  and we will make every effort to ensure a seamless experience
-                  for all users.
+                  If you encounter accessibility issues, contact us at{" "}
+                  <a
+                    className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
+                    href="mailto:contact@iserviceweb.io"
+                  >
+                    contact@iserviceweb.io
+                  </a>
+                  , and we will make reasonable efforts to ensure a seamless
+                  experience.
                 </p>
                 <h4 className="text-md font-semibold mt-4">
                   Intellectual Property and Copyright:
@@ -509,30 +538,40 @@ function TermsAndServices() {
                   All content, design, and intellectual property displayed on
                   our websites are protected by copyright laws. You may not
                   reproduce, distribute, or use our content without express
-                  permission. Please contact us immediately if you believe your
-                  intellectual property rights have been infringed upon on our
-                  platform.
+                  permission. If you believe your intellectual property rights
+                  have been infringed upon on our platform, please contact us.
                 </p>
                 <h4 className="text-md font-semibold mt-4">
                   E-commerce Terms:
                 </h4>
                 <p>
-                  We are not an e-commerce platform, but if we incorporate
-                  e-commerce abilities in the future, we ask that, you agree to
-                  abide by our e-commerce terms, which govern online sales,
-                  payment processing, shipping, and return policies. We
-                  prioritize the security of online transactions and the
-                  satisfaction of our customers.
+                  We accept online payments securely through Stripe for service
+                  purchases. Any future expansion to e-commerce functionality
+                  will follow these terms.
                 </p>
                 <h4 className="text-md font-semibold mt-4">
                   Liability Limitations:
                 </h4>
                 <p>
-                  While we strive to provide quality web development and online
-                  services, we cannot guarantee specific outcomes or results. We
-                  limit our liability to the extent permitted by law and do not
-                  assume responsibility for any third-party services or content
-                  linked to our platform.
+                  While we strive to provide high-quality web development and
+                  digital services, iServiceWeb cannot guarantee specific
+                  outcomes or results. Our liability for any claims, damages, or
+                  losses arising from the use of our services is limited to the
+                  maximum amount paid by the client for the service in question.
+                  <br />
+                  <br />
+                  Refunds for subscriptions are governed by our{" "}
+                  <a href="#return">Refund Policy</a>. Clients may request a
+                  full refund within 7 days of purchase, provided that no
+                  substantial work has begun. Once service activity commences,
+                  the subscription is considered active, and no refund will be
+                  issued for work already performed or scheduled.
+                  <br />
+                  <br />
+                  iServiceWeb is not responsible for any indirect, incidental,
+                  or consequential damages, including loss of revenue, data, or
+                  business opportunities, arising from the use of our platform,
+                  services, or any linked third-party content.
                 </p>
               </dd>
             </div>
@@ -546,11 +585,23 @@ function TermsAndServices() {
                   Resolution Process:
                 </h4>
                 <p>
-                  We encourage informal negotiations and mediation as the
-                  primary means of dispute resolution. If informal negotiations
-                  fail to resolve the dispute, both parties agree to engage in
-                  arbitration following the rules set forth by iServiceWeb, with
-                  arbitration taking place in the State of New York.
+                  We encourage all disputes to be resolved through informal
+                  negotiations first. If informal negotiations do not resolve
+                  the issue, disputes may be submitted to arbitration, in
+                  accordance with the rules set forth in our Terms of Service.
+                  <br />
+                  <br />
+                  Refunds and subscription-related disputes are governed by our{" "}
+                  Refund Policy, including the provisions regarding “substantial
+                  work” and the 7-day refund window.
+                  <br />
+                  <br />
+                  All disputes arising from or related to the use of our
+                  services are governed by the laws of the United States,
+                  specifically the state of New York. By using our services, you
+                  agree that any unresolved disputes will be handled in
+                  accordance with these laws and through the arbitration process
+                  described above.
                 </p>
               </dd>
             </div>
@@ -614,7 +665,7 @@ function TermsAndServices() {
                 Effective Date
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
-                <p>10/02/2023</p>
+                <p>{EFFECTIVE_DATE}</p>
               </dd>
             </div>
           </dl>
