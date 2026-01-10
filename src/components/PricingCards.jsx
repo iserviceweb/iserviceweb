@@ -1,5 +1,5 @@
 // import { CardElement, useStripe, useElements } from "@stripe/react-stripe-js";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { GiOverkill } from "react-icons/gi";
 import { GiSamusHelmet } from "react-icons/gi";
@@ -13,6 +13,23 @@ function PricingCards({ monthlyPrice }) {
   // const interval = monthlyPrice ? "month" : "year";
   const [isHover, setIsHover] = useState(false);
 
+  useEffect(() => {
+    const handleClose = () => setHoverService(null);
+
+    // Close when the user scrolls
+    window.addEventListener("scroll", handleClose);
+    // Close when the user clicks anywhere else
+    window.addEventListener("click", (e) => {
+      if (!e.target.closest(".info-popup-container")) {
+        handleClose();
+      }
+    });
+
+    return () => {
+      window.removeEventListener("scroll", handleClose);
+      window.removeEventListener("click", handleClose);
+    };
+  }, []);
   
 
   return (
@@ -54,7 +71,7 @@ function PricingCards({ monthlyPrice }) {
                     {benefit.info && (
                       <BsInfoCircleFill
                         className="ml-auto h-auto w-4 max-sm:w-4 cursor-pointer text-[#8A1DFF] hover:text-[#6A1FCC]"
-                        onClick={() =>
+                        onMouseEnter={() =>
                           setHoverService({
                             name: data.name,
                             info: benefit.info,
@@ -79,9 +96,7 @@ function PricingCards({ monthlyPrice }) {
                 <div className="h-36">
                   <div className="bottom-6 left-6 right-6 absolute">
                     <div className=" max-sm:flex-col leading-9 flex justify-center items-center">
-                      <div className="flex items-center text-[2.2rem] font-bold mb-1 max-sm:text-[1.75rem]">
-                       
-                      </div>
+                      <div className="flex items-center text-[2.2rem] font-bold mb-1 max-sm:text-[1.75rem]"></div>
                       <div className="flex items-center justify-center text-[3.8rem] font-bold max-sm:text-[2.8rem]">
                         ${monthlyPrice ? data.monthlyPrice : data.yearlyPrice}
                         <p className="ml-2 text-xs font-normal">
@@ -207,26 +222,24 @@ function PricingCards({ monthlyPrice }) {
                           </span>
                           {benefit.info && (
                             <BsInfoCircleFill
-                              className="ml-auto h-auto w-4 max-sm:w-4 cursor-pointer text-[#8A1DFF] hover:text-[#6A1FCC]"
-                              onClick={() =>
-                                setHoverService({
-                                  name: data.name,
-                                  info: benefit.info,
-                                })
-                              }
-                              // onMouseLeave={() => setHoverService(null)}
+                              className="info-popup-container ml-auto h-auto w-4 cursor-pointer text-[#8A1DFF]"
+                              onClick={(e) => {
+                                e.stopPropagation(); // Prevents the 'window' click listener from firing immediately
+                                setHoverService(
+                                  hoverService?.info === benefit.info
+                                    ? null
+                                    : { name: data.name, info: benefit.info }
+                                );
+                              }}
                             />
                           )}
                           {hoverService &&
-                            hoverService.name === data.name &&
-                            index === data.benefits.length - 1 && (
-                              <div className="absolute opacity-95 bg-[#F2E9FF] p-2 text-sm rounded shadow-md max-w-xs text-[#1C1C1E] z-10 border-l-2 border-[#8A1DFF]">
-                                <p className="font-semibold">
+                            hoverService.info === benefit.info && (
+                              <div className="info-popup-container absolute opacity-95 bg-[#F2E9FF] p-3 text-sm rounded shadow-lg max-w-xs text-[#1C1C1E] z-10 border-l-4 border-[#8A1DFF]">
+                                <p className="font-bold mb-1">
                                   {hoverService.name}
-                                </p>{" "}
-                                {hoverService.info && (
-                                  <div>{hoverService.info}</div>
-                                )}
+                                </p>
+                                <div>{hoverService.info}</div>
                               </div>
                             )}
                         </div>
