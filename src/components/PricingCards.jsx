@@ -121,7 +121,7 @@ function PricingCards({ monthlyPrice }) {
                   color={isHover ? "white" : "black"}
                   size="xl"
                   onClick={handlePrev}
-                  className="!absolute top-[70%] left-6 -translate-y-1/2 text-black bg-slate-300/50 hover:bg-slate-400/70 rounded-full p-1 backdrop-blur-lg  shadow-lg"
+                  className="!absolute top-[73%] left-6 -translate-y-1/2 text-black bg-slate-300/50 hover:bg-slate-400/70 rounded-full p-1 backdrop-blur-lg  shadow-lg"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -145,7 +145,7 @@ function PricingCards({ monthlyPrice }) {
                   color={isHover ? "white" : "black"}
                   size="xl"
                   onClick={handleNext}
-                  className="!absolute top-[70%] right-6 -translate-y-1/2 text-black bg-slate-300/50 hover:bg-slate-400/70 rounded-full p-1 backdrop-blur-lg shadow-lg"
+                  className="!absolute top-[73%] right-6 -translate-y-1/2 text-black bg-slate-300/50 hover:bg-slate-400/70 rounded-full p-1 backdrop-blur-lg shadow-lg"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -214,7 +214,7 @@ function PricingCards({ monthlyPrice }) {
                                   info: benefit.info,
                                 })
                               }
-                              onMouseLeave={() => setHoverService(null)}
+                              // onMouseLeave={() => setHoverService(null)}
                             />
                           )}
                           {hoverService &&
