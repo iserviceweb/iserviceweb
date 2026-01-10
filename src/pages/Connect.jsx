@@ -78,12 +78,12 @@ function Connect() {
     if (name === "") {
       inputErrors.name = "required";
     }
-    // if (last === "") {
-    //   inputErrors.last = "Please enter your last name.";
-    // }
-    // if (phone === "") {
-    //   inputErrors.phone = "enter a phone number.";
-    // }
+    if (last === "") {
+      inputErrors.last = "required";
+    }
+    if (phone === "") {
+      inputErrors.phone = "required";
+    }
     if (email === "") {
       inputErrors.email = "required";
     } else if (!/\S+@\S+\.\S+/.test(email)) {

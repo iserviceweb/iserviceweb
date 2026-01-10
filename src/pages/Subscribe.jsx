@@ -2,7 +2,7 @@
 
 // ! START OF FORM TRANSFER BELOW HERE !
 
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 // stripe
 import { useElements, useStripe, CardElement } from "@stripe/react-stripe-js";
@@ -17,18 +17,18 @@ import ConnectIntro from "../components/ConnectIntro";
 import BookConsultation from "../components/BookConsultation";
 
 const PRICING_OPTIONS = [
-  "Starter($20/Mo or $240/yr)",
+  "Essential($20/Mo or $240/yr)",
   "Standard ($40/Mo or $480/yr)",
   "Premium ($60/Mo or $720/yr)",
 ];
 
 const MAP_PRICING  = {
-    "Starter": "Starter($20/Mo or $240/yr)",
+    "Essential": "Essential($20/Mo or $240/yr)",
     "Standard": "Standard ($40/Mo or $480/yr)",
     "Premium": "Premium ($60/Mo or $720/yr)"
 }
 const PRICING_VALUES = {
-  "Starter($20/Mo or $240/yr)": [
+  "Essential($20/Mo or $240/yr)": [
     "price_1OSQa5JIuFCCTBU9Ss0BnzNy",
     "price_1OfTOXJIuFCCTBU9RL3Kc7m1",
   ],
@@ -366,7 +366,7 @@ function Pricing() {
                       className="truncate block text-sm max-sm:text-xs font-normal leading-6 text-gray-900 "
                     >
                       Service Options{" "}
-                      <span className="required-field text-red-500">*</span>
+                      {/* <span className="required-field text-red-500">*</span> */}
                     </label>
                     <select
                       value={selectedService}

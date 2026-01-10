@@ -3,9 +3,9 @@ import { Link } from "react-router-dom";
 
 const SERVICE_OPTIONS = [
   "Free Consultation",
-  "*Starter ($50/Mo or $650/yr)",
-  "*Standard ($100/Mo or $1250/yr)",
-  "*Premium ($200/Mo or $2450/yr)",
+  "*Essential ($100/Mo or $1150/yr)",
+  "*Standard ($100/Mo or $2650/yr)",
+  "*Premium ($225/Mo or $5350/yr)",
   "Custom Website Build",
   "Website Maintenance",
   "SEO Services",
@@ -74,7 +74,7 @@ function ConnectForm({
                   className="truncate block text-sm max-sm:text-xs font-normal leading-6 text-gray-900 "
                 >
                   Service Options{" "}
-                  <span className="required-field text-red-700">*</span>
+                  {/* <span className="required-field text-red-700">*</span> */}
                 </label>
                 <select
                   value={selectedService}
@@ -158,7 +158,7 @@ function ConnectForm({
               <div>
                 <label
                   htmlFor="email-address"
-                  className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-3 "
+                  className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-2 "
                 >
                   Email address{" "}
                   <span className="required-field text-red-700">*</span>
@@ -184,7 +184,7 @@ function ConnectForm({
               <div>
                 <label
                   htmlFor="phone-number"
-                  className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-3"
+                  className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-2"
                 >
                   Phone Number{" "}
                   <span className="required-field text-red-700">*</span>
@@ -215,7 +215,7 @@ function ConnectForm({
                     className="truncate montserrat-font block w-full rounded-md border border-1 border-gray-300 px-3.5 py-2 pl-20 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 max-sm:text-xs montserrat-font"
                   />
                   {errors.phone && (
-                    <span className=" text-sm  error-color tracking-wider font-normal">
+                    <span className="text-xs error-color tracking-wider font-normal">
                       {errors.phone}
                     </span>
                   )}

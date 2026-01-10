@@ -44,10 +44,10 @@ const PricingFAQs = [
     ),
   },
   {
-    question: "How does iServiceWeb handle website creation?",
+    question: "How does iServiceWeb handle custom website builds?",
     answer: (
       <>
-        We approach website creation as a structured process, not a one off
+        We approach custom website builds as a structured process, not a one off
         build. Each project starts with understanding your goals, audience, and
         requirements. From there, we design and develop a custom website focused
         on usability, performance, and long term maintainability.
@@ -102,6 +102,30 @@ const PricingFAQs = [
         Pricing is based on the level of work required, features needed, and
         ongoing support. Once we understand your needs, we provide a clear
         recommendation and outline the expected costs before any work begins.
+      </>
+    ),
+  },
+  {
+    question: "How does subscribing to a maintenance plan work?",
+    answer: (
+      <>
+        When you subscribe to a maintenance plan, your payment is processed
+        securely through Stripe. Your subscription begins immediately and
+        includes initial setup and onboarding. Billing occurs on a recurring
+        monthly or annual basis, depending on the plan you select. You may
+        cancel your subscription at any time through the Stripe customer portal,
+        which will stop future billing. Refunds are subject to our refund
+        policy.
+      </>
+    ),
+  },
+  {
+    question: "When does work begin after I subscribe?",
+    answer: (
+      <>
+        Work begins after your initial onboarding and any required setup or
+        kickoff call is completed. Once service activity starts, payments are
+        non-refundable as outlined in our refund policy.
       </>
     ),
   },

@@ -265,7 +265,7 @@ const FAQ_Answers = [
             >
               contact@iserviceweb.io
             </a>{" "}
-            Refunds, when approved, are issued to the original payment method
+            refunds, when approved, are issued to the original payment method
             and processed according to Stripe’s billing timelines.
             <br />
             <br />
@@ -400,7 +400,7 @@ const FAQ_Answers = [
             >
               <li>
                 Review the options on our Pricing page, which outline the
-                Starter, Standard, and Premium plans.
+                Essential, Standard, and Premium plans.
               </li>
               <li>
                 Consider your current website needs and the level of ongoing

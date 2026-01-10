@@ -52,57 +52,108 @@ function ServiceScope() {
               Plans & Inclusions
             </h2>
 
-            {/* Basic Plan */}
+            {/* Essential Plan */}
             <h3 className="text-xl font-bold text-gray-900 mt-6">
-              Basic Maintenance — $50/month
+              Essential Maintenance — $100/month
             </h3>
-            <ul className="list-disc list-inside mt-2">
-              <li>Minor updates (max 3 requests/month)</li>
-              <li>Mobile-friendly checks</li>
-              <li>Content refreshes (max 3 requests/month)</li>
-              <li>Bug fixes</li>
+            <ul className="list-disc list-inside mt-2 ">
+              <li>
+                <strong>Security & Health:</strong> Monthly audit of SSL,
+                security headers, and platform stability.
+              </li>
+              <li>
+                <strong>Monthly Update:</strong> One "Quick-Fix" or content
+                update (up to 30 mins).
+              </li>
+              <li>
+                <strong>24/7 Monitoring:</strong> Real-time uptime, domain, and
+                hosting surveillance.
+              </li>
+              <li>
+                <strong>Device Testing:</strong> Regular mobile-responsiveness
+                and browser compatibility checks.
+              </li>
+              <li>
+                <strong>Bug Fixes:</strong> Priority troubleshooting for
+                existing site features.
+              </li>
             </ul>
 
             {/* Standard Plan */}
             <h3 className="text-xl font-bold text-gray-900 mt-6">
-              Standard Maintenance — $100/month
+              Standard Maintenance — $225/month
             </h3>
-            <p className="mt-2">Includes all Basic features plus:</p>
-            <ul className="list-disc list-inside mt-2">
-              <li>Performance monitoring</li>
-              <li>Responsive checks</li>
-              <li>Security & performance check</li>
+            <ul className="list-disc list-inside mt-2 ">
+              <li>
+                <strong>Active Development:</strong> Up to 3 hours of dedicated
+                design or development time.
+              </li>
+              <li>
+                <strong>Performance Optimization:</strong> Monthly speed audits
+                and image/code optimization.
+              </li>
+              <li>
+                <strong>Platform Updates:</strong> Management of all plugins,
+                themes, and third-party integrations.
+              </li>
+              <li>
+                <strong>Security Hardening:</strong> Proactive malware scans and
+                database backups.
+              </li>
+              <li>
+                <strong>Priority Support:</strong> Guaranteed 24-hour response
+                time for all requests.
+              </li>
             </ul>
 
             {/* Premium Plan */}
             <h3 className="text-xl font-bold text-gray-900 mt-6">
-              Premium Maintenance — $200/month
+              Premium Maintenance — $450/month
             </h3>
-            <p className="mt-2">Includes all Standard features plus:</p>
-            <ul className="list-disc list-inside mt-2">
-              <li>Advanced troubleshooting</li>
-              <li>Multiple updates per month (up to 3 requests/month)</li>
-              <li>Full support for high-priority issues</li>
+            <ul className="list-disc list-inside mt-2 ">
+              <li>
+                <strong>Priority Development:</strong> Up to 8 hours of priority
+                design and development work.
+              </li>
+              <li>
+                <strong>Direct Access:</strong> Same-day emergency support via
+                text or phone.
+              </li>
+              <li>
+                <strong>Strategic Growth:</strong> Monthly 30-minute
+                consultation to review analytics and UX.
+              </li>
+              <li>
+                <strong>Technical SEO:</strong> Monthly audit of broken links,
+                metadata, and search visibility.
+              </li>
+              <li>
+                <strong>Custom Code Audit:</strong> Manual review of JS/CSS to
+                prevent technical debt.
+              </li>
             </ul>
             <section className="mt-12 montserrat-font">
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">
-                Custom Website Build
+                Custom Website Development
               </h2>
-              <p>
-                We also offer fully custom website build for clients with unique
-                requirements. Pricing varies based on the complexity and scope
-                of the project.
+              <p className="text-gray-700 leading-relaxed">
+                Looking for something built from the ground up? We offer fully
+                custom website builds for clients with unique requirements—from
+                complex web apps and e-commerce stores to bespoke high-end
+                designs. Since every project is unique, pricing is based on your
+                specific scope and technical complexity.
               </p>
-              <p className="mt-2">
-                If you’re interested, please{" "}
+              <p className="mt-4 text-gray-700">
+                If you have a specific vision in mind, please{" "}
                 <a
                   href="#/connect"
-                  className="text-[#8A1DFF] hover:text-[#6A1FCC] underline"
+                  className="text-[#8A1DFF] hover:text-[#6A1FCC] font-semibold underline"
                 >
                   contact us
                 </a>{" "}
-                and choose custom website build to discuss your project and
-                receive a tailored quote.
+                and select <strong>"Custom Website Build"</strong> to schedule a
+                discovery call and receive a detailed proposal tailored to your
+                business goals.
               </p>
             </section>
           </section>
@@ -120,103 +171,137 @@ function ServiceScope() {
 
           <section className="mt-12 montserrat-font">
             <h2 className="text-2xl font-semibold text-gray-900 mb-4">
-              Request Submission
+              Request Submission & Turnaround
             </h2>
-            <p>
-              All maintenance requests must be submitted via email to{" "}
+
+            <p className="">
+              To ensure a prompt response, all maintenance requests must be
+              submitted via email to{" "}
               <a
                 className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
                 href="mailto:support@iserviceweb.io"
               >
                 <strong>support@iserviceweb.io</strong>
-              </a>
+              </a>{" "}
+              with the following:
             </p>
-            <p className="mt-2 font-semibold">Required information:</p>
-            <ul className="list-disc list-inside mt-2">
-              <li>Page URL or location of the issue</li>
-              <li>Short description of the requested change</li>
-              <li>Screenshots or reference files if applicable</li>
+            <ul className="list-disc list-inside mt-4 space-y-3 ">
               <li>
-                Credentials/access if your site is hosted on third-party
-                platforms (Webflow, GitHub, etc.)
+                <strong>Essential Plan:</strong> Initial response within 48
+                hours. Task completion typically within 3–5 business days.
+              </li>
+              <li>
+                <strong>Standard Plan:</strong> Initial response within 24
+                hours. Task completion typically within 1–2 business days.
+              </li>
+              <li>
+                <strong>Premium Plan:</strong> Priority response within 12 hours
+                (same-day). Task completion typically within 24 hours for minor
+                updates.
               </li>
             </ul>
-            <p className="mt-2 font-semibold">Turnaround:</p>
-            <ul className="list-disc list-inside mt-2">
-              <li>
-                Responses: 24–72 hours, sometimes sooner depending on workload
-              </li>
-              <li>
-                Simple changes (color, text, small adjustments): usually fast
-              </li>
-              <li>
-                Functional changes or rebranding: longer, depending on
-                complexity
-              </li>
-            </ul>
+            <p className="mt-4 text-sm ">
+              *Note: Complex functional changes or large-scale updates may
+              require additional time regardless of tier, which will be
+              communicated upon receipt of the request.*
+            </p>
           </section>
 
           <section className="mt-12 montserrat-font">
             <h2 className="text-2xl font-semibold text-gray-900 mb-4">
               Out-of-Scope / Exclusions
             </h2>
-            <p>
+            <p className="">
               The following are{" "}
               <strong>not included in any maintenance plan</strong> and will
-              require extra charges:
+              require a separate project quote:
             </p>
-            <ul className="list-disc list-inside mt-2">
-              <li>New feature development or redesigns</li>
-              <li>Platform migrations or domain transfers</li>
-              <li>Hosting setup or management</li>
-              <li>Professional email setup for your business</li>
-              <li>SEO or marketing strategy</li>
-              <li>Large-scale content creation</li>
-              <li>Third-party costs (plugins, licenses, software)</li>
+            <ul className="list-disc list-inside mt-2 space-y-1 ">
+              <li>
+                <strong>New Features:</strong> Large-scale redesigns, new page
+                creations, or complex third-party integrations.
+              </li>
+              <li>
+                <strong>Defining a "Task":</strong> Maintenance tasks refer to
+                discrete updates (text changes, image swaps, or CSS tweaks) that
+                fit within your plan's allocated time.
+              </li>
+              <li>
+                <strong>Platform Migrations:</strong> Moving to a new CMS,
+                domain transfers, or major architecture changes.
+              </li>
+              <li>
+                <strong>Professional Services:</strong> Hosting setup,
+                professional email (Google Workspace/Outlook), or marketing/SEO
+                strategy.
+              </li>
+              <li>
+                <strong>Third-Party Costs:</strong> Any costs for plugins,
+                themes, licenses, or software are the responsibility of the
+                client.
+              </li>
+              <li>
+                <strong>Large-scale Content:</strong> Extensive copywriting or
+                original graphic design/branding assets.
+              </li>
+              <li>
+                <strong>Project vs. Maintenance:</strong> Any request exceeding
+                the scope of "routine maintenance" or your plan's allotted time
+                will be quoted as a separate project or billed at an hourly
+                rate.
+              </li>
             </ul>
-            <p className="mt-2">
+            <p className="mt-4 ">
               Extra work will <strong>always require client approval</strong>{" "}
               before it is performed or billed.
             </p>
+          </section>
+
+          <section className="mt-8 montserrat-font border-t pt-8">
+            <h2 className="text-2xl font-semibold text-gray-900 mb-4">
+              Billing & Policy
+            </h2>
+            <ul className="list-disc list-inside space-y-2 ">
+              <li>
+                <strong>Automatic Billing:</strong> Subscriptions are billed
+                monthly or yearly via Stripe. Yearly plans include a $50
+                discount.
+              </li>
+              <li>
+                <strong>No Rollover Policy:</strong> To ensure consistent
+                availability for all partners, unused monthly hours or tasks do
+                not roll over to the following month.
+              </li>
+              <li>
+                <strong>Management:</strong> Clients may manage their
+                subscription at any time—update payment methods, upgrade,
+                downgrade, or cancel via the client portal.
+              </li>
+            </ul>
           </section>
 
           <section className="mt-12 montserrat-font">
             <h2 className="text-2xl font-semibold text-gray-900 mb-4">
               Client Responsibilities
             </h2>
-            <ul className="list-disc list-inside mt-2">
+            <ul className="list-disc list-inside mt-2 space-y-2">
               <li>
-                Provide access to your website or code (CMS login, GitHub,
-                Webflow credentials, FTP/SFTP, etc.)
+                <strong>Platform Access:</strong> Provide necessary credentials
+                (CMS login, GitHub, Webflow, or FTP/SFTP) to perform updates.
               </li>
               <li>
-                Provide clear instructions and necessary files for content
-                changes
+                <strong>Clear Briefing:</strong> Provide specific instructions,
+                copy, and high-resolution files for all requested content
+                changes.
               </li>
-              <li>Ensure the site is in a maintainable state</li>
+              <li>
+                <strong>Site Integrity:</strong> Ensure the website is in a
+                maintainable state and notify me of any third-party changes made
+                to the code.
+              </li>
             </ul>
           </section>
 
-          <section className="mt-12 mb-12 montserrat-font">
-            <h2 className="text-2xl font-semibold text-gray-900 mb-4">
-              Billing & Renewal
-            </h2>
-            <ul className="list-disc list-inside mt-2">
-              <ul className="list-disc list-inside mt-2">
-                <li>
-                  Subscriptions are billed monthly or yearly through Stripe
-                </li>
-                <li>
-                  Yearly plans include a $50 savings compared to monthly billing
-                </li>
-                <li>Plans renew automatically unless canceled</li>
-                <li>
-                  Clients may manage their subscription at any time—update
-                  payment methods, upgrade, downgrade, or cancel
-                </li>
-              </ul>
-            </ul>
-          </section>
           <section className="mt-12 mb-12 montserrat-font">
             <h2 className="text-2xl font-semibold text-gray-900 mb-4">
               Manage Your Subscription
@@ -237,7 +322,7 @@ function ServiceScope() {
             </p>
 
             <p className="mt-2 text-sm text-gray-700">
-              <strong>Quick steps:</strong>
+              <strong className="text-gray-900">Quick steps:</strong>
               1) Click the link above, 2) Log in with your purchase email, 3)
               Select the plan or billing option you want to change.
             </p>

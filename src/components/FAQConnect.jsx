@@ -15,7 +15,7 @@ import { useState } from "react";
           >
             <li>
               Review the options on our
-              <a className="text-[#8A1DFF] hover:underline" href="#/pricing"> Pricing page</a>, which outline the Starter,
+              <a className="text-[#8A1DFF] hover:underline" href="#/pricing"> Pricing page</a>, which outline the Essential,
               Standard, and Premium plans.
             </li>
             <li>

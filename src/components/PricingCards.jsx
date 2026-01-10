@@ -13,6 +13,8 @@ function PricingCards({ monthlyPrice }) {
   // const interval = monthlyPrice ? "month" : "year";
   const [isHover, setIsHover] = useState(false);
 
+  
+
   return (
     <>
       <div className="relative isolate overflow-hidden bg-blend-hue">
@@ -51,7 +53,7 @@ function PricingCards({ monthlyPrice }) {
                     </span>
                     {benefit.info && (
                       <BsInfoCircleFill
-                        className="ml-auto h-auto w-4 max-sm:w-4 text-blue-500 cursor-pointer hover:text-[#777579]"
+                        className="ml-auto h-auto w-4 max-sm:w-4 cursor-pointer text-[#8A1DFF] hover:text-[#6A1FCC]"
                         onClick={() =>
                           setHoverService({
                             name: data.name,
@@ -64,7 +66,7 @@ function PricingCards({ monthlyPrice }) {
                     {hoverService &&
                       hoverService.name === data.name &&
                       index === data.benefits.length - 1 && (
-                        <div className="absolute opacity-96 bg-red-400 p-2 text-sm rounded shadow-md max-w-xs text-black z-10 mt-8">
+                        <div className="absolute opacity-95 bg-[#F2E9FF] p-2 text-sm rounded shadow-md max-w-xs text-[#1C1C1E] z-10 border-l-2 border-[#8A1DFF]">
                           <p className="font-semibold">{hoverService.name}</p>{" "}
                           {hoverService.info && <div>{hoverService.info}</div>}
                         </div>
@@ -78,8 +80,7 @@ function PricingCards({ monthlyPrice }) {
                   <div className="bottom-6 left-6 right-6 absolute">
                     <div className=" max-sm:flex-col leading-9 flex justify-center items-center">
                       <div className="flex items-center text-[2.2rem] font-bold mb-1 max-sm:text-[1.75rem]">
-                        {/* ${data.signUpFee}
-                        <p className="ml-2 text-xs font-normal ">Sign Up</p> */}
+                       
                       </div>
                       <div className="flex items-center justify-center text-[3.8rem] font-bold max-sm:text-[2.8rem]">
                         ${monthlyPrice ? data.monthlyPrice : data.yearlyPrice}
@@ -92,17 +93,9 @@ function PricingCards({ monthlyPrice }) {
 
                     <div>
                       <a
-                        // href={data.url}
                         href={!monthlyPrice ? data.yearlyUrl : data.monthlyUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        // to="/Subscribe"
-                        // state= {
-                        //   {
-                        //     isMonthly: monthlyPrice,
-                        //     SelectedServiceName: data.name
-                        //   }
-                        // }
                         className="zen-dots-font max-sm:mt-4  mt-6 flex w-full px-4 py-3  bg-[#F2E9FF] text-[#6A1FCC] group-hover:text-white group-hover:bg-[#8A1DFF] font-semibold text-xl justify-center rounded-md max-xs:text-[1rem] shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 max-sm:text-[1rem]"
                       >
                         Subscribe
@@ -214,7 +207,7 @@ function PricingCards({ monthlyPrice }) {
                           </span>
                           {benefit.info && (
                             <BsInfoCircleFill
-                              className="ml-auto h-auto w-4 max-sm:w-4 text-blue-500 cursor-pointer hover:text-[#777579]"
+                              className="ml-auto h-auto w-4 max-sm:w-4 cursor-pointer text-[#8A1DFF] hover:text-[#6A1FCC]"
                               onClick={() =>
                                 setHoverService({
                                   name: data.name,
@@ -227,7 +220,7 @@ function PricingCards({ monthlyPrice }) {
                           {hoverService &&
                             hoverService.name === data.name &&
                             index === data.benefits.length - 1 && (
-                              <div className="absolute opacity-96 bg-red-400 p-2 text-sm rounded shadow-md max-w-xs text-black z-10 mt-8">
+                              <div className="absolute opacity-95 bg-[#F2E9FF] p-2 text-sm rounded shadow-md max-w-xs text-[#1C1C1E] z-10 border-l-2 border-[#8A1DFF]">
                                 <p className="font-semibold">
                                   {hoverService.name}
                                 </p>{" "}
@@ -322,60 +315,85 @@ const RightIcon = () => {
 
 export const PRICING_DATA = [
   {
-    name: "Basic Maintenance",
+    name: "Essential Maintenance",
     iconComponent: <GiOverkill className="h-8 w-8 max-sm:h-6 " />,
     benefits: [
-      "Minor updates",
-      "Mobile-friendly",
-      "Content refreshes",
-      "Bug fixes",
-      // {
-      //   // text: "Deploy your website online.",
-      //   // info: "Already have a website? (applies to existing sites)",
-      // }
+      "Monthly Health Audit",
+      "30-Min Quick-Fix",
+      "Uptime Monitoring",
+      "Mobile & Browser Check",
+      "Priority Bug Fixes",
+      {
+        text: "Essential Oversight",
+        info: (
+          <>
+            This plan ensures your site remains stable, secure, and functional.
+            It’s a "hands-off" solution for owners who want professional
+            monitoring and a safety net for small updates and bug fixes without
+            paying for full-scale development.
+          </>
+        ),
+      },
     ],
     signUpFee: 100,
-    monthlyPrice: 50,
-    yearlyPrice: 650,
-    monthlyUrl: "https://buy.stripe.com/bJe14m8n65oh64bbSC5Ne00",
-    yearlyUrl: "https://buy.stripe.com/8x214m9ra8AteAH7Cm5Ne03",
+    monthlyPrice: 100,
+    yearlyPrice: 1150,
+    monthlyUrl: "https://buy.stripe.com/eVq6oGfPy6slfELbSC5Ne06",
+    yearlyUrl: "https://buy.stripe.com/28EcN4cDm4kd78faOy5Ne07",
   },
   {
     name: "Standard Maintenance",
     iconComponent: <GiSamusHelmet className="h-8 w-8 max-sm:h-6 " />,
     benefits: [
-      "All Basics Features",
-      "Performance monitoring",
-      "Responsive Checks",
+      "3 Hours Monthly Dev Time",
+      "Speed & Perf Optimization",
+      "Platform & Plugin Updates",
+      "Security Hardening",
+      "24hr Priority Support",
       {
-        text: "Security & performance check.",
-        //   info: "Already have a website? Choosing this plan will provide benefits for maintaining and updating your existing site. If you need a new website, these benefits will be applied as followed.",
+        text: "Active Growth",
+        info: (
+          <>
+            This plan is for those who need more than just a safety net. With 3
+            hours of dedicated development time, we can implement design tweaks,
+            new sections, or feature updates every month to ensure your site
+            never feels stagnant.
+          </>
+        ),
       },
     ],
     signUpFee: 100,
-    monthlyPrice: 100,
-    yearlyPrice: 1250,
-    monthlyUrl: "https://buy.stripe.com/dRmcN446QaIB78ff4O5Ne01",
-    yearlyUrl: "https://buy.stripe.com/14A8wO5aUg2V9gng8S5Ne04",
+    monthlyPrice: 225,
+    yearlyPrice: 2650,
+    monthlyUrl: "https://buy.stripe.com/7sY4gy1YIdUN64b5ue5Ne08",
+    yearlyUrl: "https://buy.stripe.com/eVq4gyave8AtfEL5ue5Ne09",
   },
   {
     name: "Premium Maintenance",
     iconComponent: <GiAstronautHelmet className=" h-8 w-8 max-sm:h-6 " />,
     benefits: [
-      "All Standard Features",
-      "Advanced troubleshooting",
-      "Multiple updates per month",
-      "Full Support",
-      // {
-      //   text: "Integrate advanced functionalities ",
-      // //   info: "Already have a website? Choosing this plan will provide benefits for maintaining and updating your existing site. If you need a new website, these benefits will be applied as followed.",
-      // },
+      "8 Hours Monthly Dev Time",
+      "Same-Day Emergency Support",
+      "Technical SEO & Link Audits",
+      "Monthly Strategy Consultation",
+      "Advanced Code Review",
+      {
+        text: "Strategic Partnership",
+        info: (
+          <>
+            This is our highest level of commitment. Beyond technical updates,
+            we act as your digital partners—providing same-day responses,
+            deep-dive strategy sessions, and 8 hours of priority development to
+            ensure your site scales effortlessly with your business.
+          </>
+        ),
+      },
     ],
     signUpFee: 100,
-    monthlyPrice: 200,
-    yearlyPrice: 2450,
-    monthlyUrl: "https://buy.stripe.com/5kQ8wObzi9Exbov5ue5Ne02",
-    yearlyUrl: "https://buy.stripe.com/4gM00i5aU18164b6yi5Ne05",
+    monthlyPrice: 450,
+    yearlyPrice: 5350,
+    monthlyUrl: "https://buy.stripe.com/6oU28qave8At3W3bSC5Ne0a",
+    yearlyUrl: "https://buy.stripe.com/dRmaEWdHq03XeAH5ue5Ne0b",
   },
 ];
 
