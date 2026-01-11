@@ -62,12 +62,12 @@ function ServiceScope() {
                 security headers, and platform stability.
               </li>
               <li>
-                <strong>Monthly Update:</strong> One "Quick-Fix" or content
-                update (up to 30 mins).
+                <strong>Monthly Update:</strong> Two “Quick-Fix” or content
+                updates per month, up to 30 minutes per update.
               </li>
               <li>
-                <strong>24/7 Monitoring:</strong> Real-time uptime, domain, and
-                hosting surveillance.
+                <strong>Monitoring:</strong> Real-time uptime, domain, and
+                hosting alerts with business-hours response.
               </li>
               <li>
                 <strong>Device Testing:</strong> Regular mobile-responsiveness
@@ -75,7 +75,7 @@ function ServiceScope() {
               </li>
               <li>
                 <strong>Bug Fixes:</strong> Priority troubleshooting for
-                existing site features.
+                existing site features, capped at 30 minutes per issue.
               </li>
             </ul>
 
@@ -85,12 +85,12 @@ function ServiceScope() {
             </h3>
             <ul className="list-disc list-inside mt-2 ">
               <li>
-                <strong>Active Development:</strong> Up to 3 hours of dedicated
-                design or development time.
+                <strong>Site Improvements:</strong> Up to 3 hours per month for
+                minor layout, design, or functional updates.
               </li>
               <li>
-                <strong>Performance Optimization:</strong> Monthly speed audits
-                and image/code optimization.
+                <strong>Performance Optimization:</strong> Monthly audits to
+                improve site speed and optimize images/code.
               </li>
               <li>
                 <strong>Platform Updates:</strong> Management of all plugins,
@@ -98,11 +98,11 @@ function ServiceScope() {
               </li>
               <li>
                 <strong>Security Hardening:</strong> Proactive malware scans and
-                database backups.
+                database backups to maintain site integrity.
               </li>
               <li>
-                <strong>Priority Support:</strong> Guaranteed 24-hour response
-                time for all requests.
+                <strong>Priority Support:</strong> Guaranteed response within 24
+                hours for all requests.
               </li>
             </ul>
 
@@ -112,26 +112,35 @@ function ServiceScope() {
             </h3>
             <ul className="list-disc list-inside mt-2 ">
               <li>
-                <strong>Priority Development:</strong> Up to 8 hours of priority
-                design and development work.
+                <strong>Priority Development:</strong> Up to 8 hours per month
+                for high-priority design, layout, or functional updates.
               </li>
               <li>
                 <strong>Direct Access:</strong> Same-day emergency support via
-                text or phone.
+                text or phone during business hours for urgent issues.
               </li>
               <li>
                 <strong>Strategic Growth:</strong> Monthly 30-minute
-                consultation to review analytics and UX.
+                consultation to review analytics, UX, and growth opportunities.
               </li>
               <li>
                 <strong>Technical SEO:</strong> Monthly audit of broken links,
-                metadata, and search visibility.
+                metadata, and search visibility to maintain search performance.
               </li>
               <li>
-                <strong>Custom Code Audit:</strong> Manual review of JS/CSS to
-                prevent technical debt.
+                <strong>Site Stability Review:</strong> Monthly audit to ensure
+                your website is secure, up-to-date, and performing optimally.
+                Includes checks for broken links, plugin/theme updates, and
+                platform-specific best practices to prevent technical issues.
               </li>
+         
             </ul>
+            <br/>
+              <p>
+                <strong>Note:</strong> Any large new features, full redesigns,
+                or significant functionality changes are not included in monthly
+                maintenance plans and will require a separate project quote.
+              </p>
             <section className="mt-12 montserrat-font">
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">
                 Custom Website Development
@@ -147,7 +156,7 @@ function ServiceScope() {
                 If you have a specific vision in mind, please{" "}
                 <a
                   href="#/connect"
-                  className="text-[#8A1DFF] hover:text-[#6A1FCC] font-semibold underline"
+                  className="text-[#5A00CC] hover:text-[#6A1FCC] font-semibold underline"
                 >
                   contact us
                 </a>{" "}
@@ -164,7 +173,7 @@ function ServiceScope() {
               alt="Website maintenance illustration"
               className="rounded-lg shadow-lg w-full max-w-2xl mx-auto"
             />
-            <figcaption className="text-center text-sm text-gray-500 mt-2">
+            <figcaption className="text-center text-sm  mt-2">
               Digital illustration of website maintenance workflow
             </figcaption>
           </figure>
@@ -178,7 +187,7 @@ function ServiceScope() {
               To ensure a prompt response, all maintenance requests must be
               submitted via email to{" "}
               <a
-                className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
+                className="text-[#5A00CC] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
                 href="mailto:support@iserviceweb.io"
               >
                 <strong>support@iserviceweb.io</strong>
@@ -312,7 +321,7 @@ function ServiceScope() {
               subscription, please use our secure billing portal. Log in with
               the email used at purchase:{" "}
               <a
-                className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
+                className="text-[#5A00CC] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
                 href="https://billing.stripe.com/p/login/bJe14m8n65oh64bbSC5Ne00"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -322,9 +331,9 @@ function ServiceScope() {
             </p>
 
             <p className="mt-2 text-sm text-gray-700">
-              <strong className="text-gray-900">Quick steps:</strong>
-              1) Click the link above, 2) Log in with your purchase email, 3)
-              Select the plan or billing option you want to change.
+              <strong className="text-gray-900">Quick steps:</strong> 1) Click
+              the link above, 2) Log in with your purchase email, 3) Select the
+              plan or billing option you want to change.
             </p>
           </section>
           {/* Add the rest of the content here, replacing class -> className and closing tags */}

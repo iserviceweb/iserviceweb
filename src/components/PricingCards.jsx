@@ -1,4 +1,4 @@
-// import { CardElement, useStripe, useElements } from "@stripe/react-stripe-js";
+
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { GiOverkill } from "react-icons/gi";
@@ -251,8 +251,7 @@ function PricingCards({ monthlyPrice }) {
                         <div className="bottom-6 left-6 right-6 absolute">
                           <div className=" max-sm:flex-col leading-9 flex justify-center items-center">
                             <div className="flex items-center text-[2.2rem] font-bold mb-1 max-sm:text-[1.75rem]">
-                              {/* ${data.signUpFee}
-                        <p className="ml-2 text-xs font-normal ">Sign Up</p> */}
+                             
                             </div>
                             <div className="flex items-center justify-center text-[3.8rem] font-bold max-sm:text-[2.8rem]">
                               $
@@ -332,18 +331,20 @@ export const PRICING_DATA = [
     iconComponent: <GiOverkill className="h-8 w-8 max-sm:h-6 " />,
     benefits: [
       "Monthly Health Audit",
-      "30-Min Quick-Fix",
-      "Uptime Monitoring",
+      "2 Quick-Fix Updates (30 mins each)",
+      "Uptime Monitoring (business-hours response)",
       "Mobile & Browser Check",
-      "Priority Bug Fixes",
+      "Priority Bug Fixes (up to 30 mins per issue)",
       {
-        text: "Essential Oversight",
+        text: "Essential Oversight (view details)",
         info: (
           <>
-            This plan ensures your site remains stable, secure, and functional.
-            It’s a "hands-off" solution for owners who want professional
-            monitoring and a safety net for small updates and bug fixes without
-            paying for full-scale development.
+            This plan keeps your website stable, secure, and functional. It
+            includes 2 quick content or minor updates per month (up to 30
+            minutes each), business-hours monitoring, and priority bug fixes (up
+            to 30 minutes per issue). It’s a hands-off solution for owners who
+            want professional oversight and a safety net without paying for
+            full-scale development.
           </>
         ),
       },
@@ -358,18 +359,20 @@ export const PRICING_DATA = [
     name: "Standard Maintenance",
     iconComponent: <GiSamusHelmet className="h-8 w-8 max-sm:h-6 " />,
     benefits: [
-      "3 Hours Monthly Dev Time",
+      "Up to 3 hours/month for minor layout, design, or functional updates",
       "Speed & Perf Optimization",
       "Platform & Plugin Updates",
       "Security Hardening",
       "24hr Priority Support",
       {
-        text: "Active Growth",
+        text: "Active Growth (view details)",
         info: (
           <>
-            This plan is for those who need more than just a safety net. With 3
-            hours of dedicated development time, we can implement design tweaks,
-            new sections, or feature updates every month to ensure your site
+            This plan is for businesses that need regular site improvements.
+            With up to 3 hours per month for minor layout, design, or functional
+            updates, we can implement small changes or adjustments each month to
+            keep your site secure, fast, and consistently improved.
+            Business-hours support and proactive maintenance ensure your website
             never feels stagnant.
           </>
         ),
@@ -385,19 +388,21 @@ export const PRICING_DATA = [
     name: "Premium Maintenance",
     iconComponent: <GiAstronautHelmet className=" h-8 w-8 max-sm:h-6 " />,
     benefits: [
-      "8 Hours Monthly Dev Time",
-      "Same-Day Emergency Support",
-      "Technical SEO & Link Audits",
-      "Monthly Strategy Consultation",
+      "Up to 8 hours/month for high-priority updates",
+      "Same-Day Emergency Support (urgent issues only)",
+      "Technical SEO Audits",
+      "Monthly Strategy Consultation (30 mins)",
       "Advanced Code Review",
       {
-        text: "Strategic Partnership",
+        text: "Strategic Partnership (view details)",
         info: (
           <>
             This is our highest level of commitment. Beyond technical updates,
-            we act as your digital partners—providing same-day responses,
-            deep-dive strategy sessions, and 8 hours of priority development to
-            ensure your site scales effortlessly with your business.
+            we act as your digital partners—providing up to 8 hours/month for
+            high-priority updates, same-day emergency support for urgent issues,
+            and 30-minute monthly strategy consultations. Ongoing technical SEO
+            audits and site stability reviews ensure your website scales
+            securely and efficiently with your business.
           </>
         ),
       },

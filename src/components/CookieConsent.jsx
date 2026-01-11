@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { XMarkIcon } from "@heroicons/react/20/solid";
 
@@ -84,6 +84,7 @@ const CookieConsentBanner = () => {
           </div>
           {/* Close button in the top right corner */}
           <button
+            aria-label="Close"
             onClick={handleClose}
             className="absolute top-4 right-4 cursor-pointer text-gray-800 dark:text-white "
           >

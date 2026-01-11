@@ -2,20 +2,36 @@
 <html lang="en">
 
 <head>
+  <script>if (window.trustedTypes && window.trustedTypes.createPolicy) {
+      window.trustedTypes.createPolicy('default', {
+        createHTML: (string) => string, // Be careful: ensure this actually sanitizes!
+        createScript: (string) => string,
+        createScriptURL: (string) => string
+      });
+    }
+    </script>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image" href="/favicon.ico" />
   <meta name="description"
-    content="iServiceWeb: Your digital destination for web development & solutions. Empowering success online.">
+    content="iServiceWeb provides expert website maintenance, custom development, and technical support. We handle the backend so you can focus on growing your business.">
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>iserviceweb™ Official Site | website services & digital solutions </title>
+  
+  <title>iServiceWeb™ | Professional Website Services & Maintenance</title>
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; require-trusted-types-for 'script';">
+
+
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&family=Zen+Dots&display=swap"
     rel="stylesheet">
+    <!-- <script type="module" crossorigin src="/assets/index-_TM_jVtR.js"></script> -->
+    <!-- <link rel="stylesheet" crossorigin href="/assets/index-DP8NsVSW.css"> -->
   
-  <script type="module" crossorigin src="/assets/index-_TM_jVtR.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-DP8NsVSW.css">
+  <script type="module" crossorigin src="/assets/index-Csel7L8w.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/vendor-CC7-FCTy.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-DJ7f4AJT.css">
 </head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8HGXXBL4JG"></script>
@@ -24,7 +40,12 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 
-  gtag('config', 'G-8HGXXBL4JG');
+  // gtag('config', 'G-8HGXXBL4JG');
+  gtag('config', 'G-8HGXXBL4JG', {
+      'cookie_prefix': 'iserviceweb',
+      'cookie_domain': 'iserviceweb.io', // Replace with your actual domain
+      'cookie_flags': 'SameSite=None;Secure;Partitioned'
+    });
 </script>
 
 <body>

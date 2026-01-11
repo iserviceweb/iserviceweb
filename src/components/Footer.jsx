@@ -75,7 +75,10 @@ function Footer() {
                   </Link>
                 </li>
                 <li className="mb-4">
-                  <Link to="/service-scope" className="hover:underline text-[#8A1DFF]">
+                  <Link
+                    to="/service-scope"
+                    className="hover:underline text-[#B980FF]"
+                  >
                     Service Scope
                   </Link>
                 </li>
@@ -104,7 +107,7 @@ function Footer() {
               <h2 className="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">
                 Hours
               </h2>
-              <ul className="text-gray-600 dark:text-gray-500 font-medium">
+              <ul className="text-gray-800 dark:text-gray-200 font-medium">
                 <li className="mb-4">
                   {isMobile ? <p>Weekdays</p> : <p>Monday - Friday</p>}
                 </li>
@@ -139,7 +142,7 @@ function Footer() {
           <a
             target="_blank"
             href="https://www.linkedin.com/company/iserviceweb"
-            className="text-gray-500 text-sm max-sm:text-md"
+            className="text-gray-300 hover:text-white text-sm max-sm:text-md"
           >
             follow us on{" "}
             <span className="italic text-transparent inline-block montserrat-font bg-clip-text bg-gradient-to-r from-[#8A1DFF] to-[#6A1FCC] hover:from-[#6A1FCC] hover:to-[#4A0FAF]">

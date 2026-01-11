@@ -1,8 +1,6 @@
-import React, { lazy, Suspense } from "react";
+import { lazy, Suspense } from "react";
 import { Route, Routes } from "react-router-dom";
 import FAQPage from "./components/FAQPage";
-// import { Elements } from "@stripe/react-stripe-js";
-// import { loadStripe } from "@stripe/stripe-js";
 const Home = lazy(() => import("./pages/Home"));
 const About = lazy(() => import("./pages/About"));
 const Services = lazy(() => import("./pages/Services"));
@@ -30,7 +28,6 @@ function App() {
             <Route path="/terms" element={<TermsOfService />} />
             <Route path="/faq" element={<FAQPage />} />
             <Route path="/pricing" element={<FeaturePricing />} />
-            {/* <Route path="/subscribe" element={<Subscribe />} /> */}
             <Route path="/service-scope" element={<ServiceScope/>} />
           </Routes>
       </Suspense>
