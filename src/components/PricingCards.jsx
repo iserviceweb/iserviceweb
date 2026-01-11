@@ -111,7 +111,7 @@ function PricingCards({ monthlyPrice }) {
                         href={!monthlyPrice ? data.yearlyUrl : data.monthlyUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="zen-dots-font max-sm:mt-4  mt-6 flex w-full px-4 py-3  bg-[#F2E9FF] text-[#6A1FCC] group-hover:text-white group-hover:bg-[#8A1DFF] font-semibold text-xl justify-center rounded-md max-xs:text-[1rem] shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 max-sm:text-[1rem]"
+                        className="zen-dots-font max-sm:mt-4  mt-6 flex w-full px-4 py-3 bg-[#F2E9FF] text-[#6A1FCC] group-hover:text-white group-hover:bg-[#8A1DFF] font-semibold text-xl justify-center rounded-md max-xs:text-[1rem] shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 max-sm:text-[1rem]"
                       >
                         Subscribe
                       </a>
@@ -136,7 +136,7 @@ function PricingCards({ monthlyPrice }) {
                   color={isHover ? "white" : "black"}
                   size="xl"
                   onClick={handlePrev}
-                  className="!absolute top-[73%] left-6 -translate-y-1/2 text-black bg-slate-300/50 hover:bg-slate-400/70 rounded-full p-1 backdrop-blur-lg  shadow-lg"
+                  className="!absolute top-[75%] left-6 -translate-y-1/2 text-black bg-slate-300/50 hover:bg-slate-400/70 rounded-full p-1 backdrop-blur-lg  shadow-lg"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -160,7 +160,7 @@ function PricingCards({ monthlyPrice }) {
                   color={isHover ? "white" : "black"}
                   size="xl"
                   onClick={handleNext}
-                  className="!absolute top-[73%] right-6 -translate-y-1/2 text-black bg-slate-300/50 hover:bg-slate-400/70 rounded-full p-1 backdrop-blur-lg shadow-lg"
+                  className="!absolute top-[75%] right-6 -translate-y-1/2 text-black bg-slate-300/50 hover:bg-slate-400/70 rounded-full p-1 backdrop-blur-lg shadow-lg"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -235,7 +235,7 @@ function PricingCards({ monthlyPrice }) {
                           )}
                           {hoverService &&
                             hoverService.info === benefit.info && (
-                              <div className="info-popup-container absolute opacity-95 bg-[#F2E9FF] p-3 text-sm rounded shadow-lg max-w-xs text-[#1C1C1E] z-10 border-l-4 border-[#8A1DFF]">
+                              <div className="info-popup-container absolute left-0 right-0 top-0 opacity-95 bg-[#F2E9FF] p-3 text-sm rounded shadow-lg max-w-xs text-[#1C1C1E] z-[999] border-l-4 border-[#8A1DFF]">
                                 <p className="font-bold mb-1">
                                   {hoverService.name}
                                 </p>
@@ -250,9 +250,7 @@ function PricingCards({ monthlyPrice }) {
                       <div className="h-36">
                         <div className="bottom-6 left-6 right-6 absolute">
                           <div className=" max-sm:flex-col leading-9 flex justify-center items-center">
-                            <div className="flex items-center text-[2.2rem] font-bold mb-1 max-sm:text-[1.75rem]">
-                             
-                            </div>
+                            <div className="flex items-center text-[2.2rem] font-bold mb-1 max-sm:text-[1.75rem]"></div>
                             <div className="flex items-center justify-center text-[3.8rem] font-bold max-sm:text-[2.8rem]">
                               $
                               {monthlyPrice
@@ -336,7 +334,7 @@ export const PRICING_DATA = [
       "Mobile & Browser Check",
       "Priority Bug Fixes (up to 30 mins per issue)",
       {
-        text: "Essential Oversight (view details)",
+        text: "view details",
         info: (
           <>
             This plan keeps your website stable, secure, and functional. It
@@ -365,7 +363,7 @@ export const PRICING_DATA = [
       "Security Hardening",
       "24hr Priority Support",
       {
-        text: "Active Growth (view details)",
+        text: "view details",
         info: (
           <>
             This plan is for businesses that need regular site improvements.
@@ -394,7 +392,7 @@ export const PRICING_DATA = [
       "Monthly Strategy Consultation (30 mins)",
       "Advanced Code Review",
       {
-        text: "Strategic Partnership (view details)",
+        text: "view details",
         info: (
           <>
             This is our highest level of commitment. Beyond technical updates,
