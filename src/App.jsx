@@ -18,7 +18,8 @@ function App() {
   return (
     <>
       <NavBar />
-      <Suspense fallback={<div>Loading...</div>}>
+      <main id="main-content">
+        <Suspense fallback={<div>Loading...</div>}>
           <Routes>
             <Route exact path="/" element={<Home />} />
             <Route path="/services" element={<Services />} />
@@ -28,9 +29,10 @@ function App() {
             <Route path="/terms" element={<TermsOfService />} />
             <Route path="/faq" element={<FAQPage />} />
             <Route path="/pricing" element={<FeaturePricing />} />
-            <Route path="/service-scope" element={<ServiceScope/>} />
+            <Route path="/service-scope" element={<ServiceScope />} />
           </Routes>
-      </Suspense>
+        </Suspense>
+      </main>
       <CookieConsentBanner />
       <Footer />
     </>

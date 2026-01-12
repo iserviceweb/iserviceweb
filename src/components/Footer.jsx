@@ -77,7 +77,7 @@ function Footer() {
                 <li className="mb-4">
                   <Link
                     to="/service-scope"
-                    className="hover:underline text-[#B980FF]"
+                    className="hover:underline  text-[#8833FF] dark:text-[#B980FF]"
                   >
                     Service Scope
                   </Link>
@@ -142,7 +142,7 @@ function Footer() {
           <a
             target="_blank"
             href="https://www.linkedin.com/company/iserviceweb"
-            className="text-gray-300 hover:text-white text-sm max-sm:text-md"
+            className="text-gray-700 dark:text-gray-300 hover:text-white text-sm max-sm:text-md"
           >
             follow us on{" "}
             <span className="italic text-transparent inline-block montserrat-font bg-clip-text bg-gradient-to-r from-[#8A1DFF] to-[#6A1FCC] hover:from-[#6A1FCC] hover:to-[#4A0FAF]">
