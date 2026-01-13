@@ -28,7 +28,7 @@ function NavBar() {
         <div
           className={` shadow-md flex items-center lg:flex-1 justify-center bg-opacity-50 backdrop-blur-xl drop-shadow-lg ${
             isServicesPage
-              ? " bg-opacity-[0.11] backdrop-blur-xl drop-shadow-lg bg-slate-500"
+              ? " bg-opacity-[0.11] backdrop-blur-xl drop-shadow-lg"
               : "none"
           }`}
         >
@@ -44,7 +44,7 @@ function NavBar() {
           </Link>
           <h1
             className={`p-2 max-sm:text-lg text-2xl text-center text-[#030303] montserrat-font font-bold ${
-              isServicesPage ? "text-[#f5f5f5] " : "none"
+              isServicesPage ? "none " : "none"
             }`}
           >
             iserviceweb
@@ -66,7 +66,7 @@ function NavBar() {
               <Bars3Icon
                 aria-hidden="true"
                 className={`h-6 w-6 ${
-                  isServicesPage ? "text-white" : "text-base"
+                  isServicesPage ? "text-gray-900" : "text-base"
                 }`}
               />
             </button>
@@ -80,7 +80,7 @@ function NavBar() {
                   item.name === "Contact"
                     ? "bg-[#8A1DFF] text-white rounded-md hover:bg-[#6A1FCC] hover:scale-105 shadow-lg transition-all"
                     : isServicesPage
-                    ? "text-white hover:text-slate-300 hover:drop-shadow-lg hover:scale-105 shadow-white active:text-slate-400 focus:underline underline-offset-2"
+                    ? "text-gray-900 hover:text-slate-700 hover:drop-shadow-lg hover:scale-105 shadow-black active:text-transparent focus:underline underline-offset-2"
                     : "text-gray-900 hover:text-slate-600 hover:drop-shadow-lg hover:scale-105 shadow-black active:bg-transparent focus:underline underline-offset-2"
                 }
       `}
@@ -109,7 +109,7 @@ function NavBar() {
           <div className="fixed inset-0 z-50" />
           <Dialog.Panel
             className={` bg-opacity-[0.11] backdrop-blur-xl drop-shadow-lg bg-slate-200 fixed max-w-[85%] inset-y-0 right-0 z-50 w-full overflow-y-auto px-6 py-6 sm:max-w-sm  ${
-              isServicesPage ? "text-white " : "none"
+              isServicesPage ? "text-gray-900 " : "none"
             }`}
           >
             <div className="flex items-center justify-between">
@@ -127,7 +127,7 @@ function NavBar() {
               <button
                 type="button"
                 className={`-m-2.5 rounded-md p-1.5 text-gray-700 ${
-                  isServicesPage ? "text-white" : ""
+                  isServicesPage ? "text-gray-900" : ""
                 }`}
                 onClick={() => setMobileMenuOpen(false)}
               >
@@ -143,7 +143,7 @@ function NavBar() {
                       key={item.name}
                       to={item.to}
                       className={`-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-100 ${
-                        isServicesPage ? "text-white hover:bg-gray-600" : ""
+                        isServicesPage ? "text-gray-900 hover:bg-gray-100" : ""
                       }`}
                       onClick={() => setMobileMenuOpen(false)}
                     >
