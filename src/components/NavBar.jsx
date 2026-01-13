@@ -28,7 +28,7 @@ function NavBar() {
         <div
           className={` shadow-md flex items-center lg:flex-1 justify-center bg-opacity-50 backdrop-blur-xl drop-shadow-lg ${
             isServicesPage
-              ? " bg-opacity-[0.11] backdrop-blur-xl drop-shadow-lg bg-slate-200"
+              ? " bg-opacity-[0.11] backdrop-blur-xl drop-shadow-lg bg-slate-500"
               : "none"
           }`}
         >
@@ -44,7 +44,7 @@ function NavBar() {
           </Link>
           <h1
             className={`p-2 max-sm:text-lg text-2xl text-center text-[#030303] montserrat-font font-bold ${
-              isServicesPage ? "text-white " : "none"
+              isServicesPage ? "text-[#f5f5f5] " : "none"
             }`}
           >
             iserviceweb

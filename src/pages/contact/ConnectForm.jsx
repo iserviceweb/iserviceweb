@@ -2,15 +2,12 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 
 const SERVICE_OPTIONS = [
-  "Free Consultation",
-  "*Essential ($100/Mo or $1150/yr)",
-  "*Standard ($100/Mo or $2650/yr)",
-  "*Premium ($225/Mo or $5350/yr)",
-  "Custom Website Build",
-  "Website Maintenance",
   "SEO Services",
-  "Digital Marketing",
   "Other Services",
+  "Digital Marketing",
+  "Free Consultation",
+  "Custom Website Build",
+  "Website Maintenance Plans",
   "Cancel/Change Maintenance Plan",
   "Holiday Special Offer. Expires: January 31, 2026",
 ];
@@ -182,14 +179,57 @@ function ConnectForm({
               </div>
 
               <div>
-                <label
+                {/* <label
                   htmlFor="phone-number"
                   className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-2"
                 >
                   Phone Number{" "}
                   <span className="required-field text-red-700">*</span>
-                </label>
-                <div className="relative mt-2.5">
+                </label> */}
+                <div>
+                  <label
+                    htmlFor="phone-number"
+                    className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-2"
+                  >
+                    Phone Number{" "}
+                    <span className="required-field text-red-700">*</span>
+                  </label>
+                  <div className="relative mt-2.5">
+                    <div className="absolute inset-y-0 flex items-center">
+                      <label htmlFor="country" className="sr-only">
+                        Country code
+                      </label>
+                      <select
+                        onChange={(e) => setCountry(e.target.value)}
+                        id="country"
+                        name="country"
+                        value={country}
+                        autoComplete="off"
+                        className=" h-full rounded-md border-0 bg-transparent bg-none py-0 pl-3.5 pr-2 text-gray-700 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm max-sm:text-xs montserrat-font"
+                      >
+                        <option value="US">US</option>
+                        <option value="CA">CA</option>
+                        <option value="EU">EU</option>
+                      </select>
+                    </div>
+                    <input
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      type="tel"
+                      name="phone-number"
+                      id="phone-number"
+                      placeholder="Enter phone"
+                      autoComplete="tel"
+                      className="truncate montserrat-font block w-full rounded-md border border-1 border-gray-300 px-3.5 py-2 pl-20 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 max-sm:text-xs montserrat-font"
+                    />
+                    {errors.phone && (
+                      <span className="text-xs error-color tracking-wider font-normal">
+                        {errors.phone}
+                      </span>
+                    )}
+                  </div>
+                </div>
+                {/* <div className="relative mt-2.5">
                   <div className="absolute inset-y-0 flex items-center">
                     <select
                       onChange={(e) => setCountry(e.target.value)}
@@ -219,7 +259,7 @@ function ConnectForm({
                       {errors.phone}
                     </span>
                   )}
-                </div>
+                </div> */}
               </div>
 
               {/* Business Name */}

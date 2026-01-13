@@ -481,7 +481,10 @@ function FAQPage() {
             Find answers to common questions about our maintenance plans, web
             development process, and how we keep your site secure. Can't find
             what you're looking for?{" "}
-            <a href="#/connect" className="text-[#8A1DFF] hover:underline">
+            <a
+              href="#/connect"
+              className="text-[#8a1dff] underline hover:underline focus:underline font-medium"
+            >
               Reach out to us directly.
             </a>{" "}
           </p>

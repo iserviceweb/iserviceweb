@@ -142,9 +142,9 @@ function TermsOfServices() {
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
                 <p>Effective Date: {EFFECTIVE_DATE}</p>
-                <h4 className="text-md font-semibold mt-4">
+                <h2 className="text-md font-semibold mt-4">
                   Refund Eligibility
-                </h4>
+                </h2>
                 <p>
                   iServiceWeb offers a limited refund window for new
                   subscriptions.
@@ -163,9 +163,9 @@ function TermsOfServices() {
                   billing but will not result in a refund for charges already
                   processed.
                 </p>
-                <h4 className="text-md font-semibold mt-4">
+                <h2 className="text-md font-semibold mt-4">
                   Definition of Substantial Work
-                </h4>
+                </h2>
                 <p>
                   For the purposes of this policy, “substantial work” includes,
                   but is not limited to, any of the following:
@@ -193,9 +193,9 @@ function TermsOfServices() {
                   </li>
                 </ul>
 
-                <h4 className="text-md font-semibold mt-4">
+                <h2 className="text-md font-semibold mt-4">
                   Refund Requests and Processing
-                </h4>
+                </h2>
                 <p>
                   Refund requests within the eligible window must be submitted
                   by contacting us.{" "}
@@ -216,7 +216,7 @@ function TermsOfServices() {
                   handled securely through Stripe.
                 </p>
 
-                <h4 className="text-md font-semibold mt-4">Policy Changes</h4>
+                <h2 className="text-md font-semibold mt-4">Policy Changes</h2>
                 <p>
                   iServiceWeb reserves the right to modify or update this refund
                   policy at any time. Changes take effect immediately upon
@@ -238,77 +238,77 @@ function TermsOfServices() {
                   agree to refrain from engaging in any of the following
                   activities:
                 </p>
-                <h4 className="text-md font-semibold mt-4">
+                <h2 className="text-md font-semibold mt-4">
                   Illegal Activities
-                </h4>
+                </h2>
                 <p>
                   You may not use our platform for any illegal purposes,
                   including but not limited to distributing unlawful content,
                   copyright infringement, or engaging in any criminal
                   activities.
                 </p>
-                <h4 className="text-md font-semibold mt-4">Harmful Content</h4>
+                <h2 className="text-md font-semibold mt-4">Harmful Content</h2>
                 <p>
                   Do not post, share, or promote content that is harmful,
                   defamatory, offensive, or violates the rights of others. This
                   includes hate speech, harassment, or any form of
                   discriminatory content.
                 </p>
-                <h4 className="text-md font-semibold mt-4">
+                <h2 className="text-md font-semibold mt-4">
                   Spam and Phishing
-                </h4>
+                </h2>
                 <p>
                   Users are prohibited from sending unsolicited communications,
                   spam, or phishing attempts through our platform.
                 </p>
-                <h4 className="text-md font-semibold mt-4">
+                <h2 className="text-md font-semibold mt-4">
                   Malicious Software
-                </h4>
+                </h2>
                 <p>
                   Do not upload or distribute malicious software, viruses, or
                   any other harmful code that may disrupt or damage our platform
                   or other users' devices.
                 </p>
-                <h4 className="text-md font-semibold mt-4">Impersonation</h4>
+                <h2 className="text-md font-semibold mt-4">Impersonation</h2>
                 <p>
                   You may not impersonate other individuals or entities or
                   falsely represent your identity or affiliation with any person
                   or organization.
                 </p>
-                <h4 className="text-md font-semibold mt-4">
+                <h2 className="text-md font-semibold mt-4">
                   Violation of Privacy
-                </h4>
+                </h2>
                 <p>
                   Respect the privacy of others. Please do not share personal or
                   confidential information about individuals without their
                   consent.
                 </p>
-                <h4 className="text-md font-semibold mt-4">
+                <h2 className="text-md font-semibold mt-4">
                   Unauthorized Access
-                </h4>
+                </h2>
                 <p>
                   You may not attempt to gain unauthorized access to our
                   platform, other users' accounts, or any systems or networks
                   associated with iServiceWeb.
                 </p>
-                <h4 className="text-md font-semibold mt-4">
+                <h2 className="text-md font-semibold mt-4">
                   Violation of Laws and Regulations
-                </h4>
+                </h2>
                 <p>
                   Please comply with all applicable laws and regulations while
                   using our platform. This includes but is not limited to local,
                   national, and international laws.
                 </p>
-                <h4 className="text-md font-semibold mt-4">
+                <h2 className="text-md font-semibold mt-4">
                   Violation of Terms
-                </h4>
+                </h2>
                 <p>
                   Failure to adhere to our terms and conditions may result in
                   the termination of your account or access to our services.
                 </p>
-                <h4 className="text-md font-semibold mt-4">
+                <h2 className="text-md font-semibold mt-4">
                   Reporting Violations
-                </h4>
+                </h2>
                 <p>
                   If you encounter any user engaging in prohibited activities or
                   come across content violating these guidelines, please report
@@ -432,9 +432,9 @@ function TermsOfServices() {
                 Instructions for Initiating Informal Negotiations
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
-                <h4 className="text-md font-semibold mt-4">
+                <h2 className="text-md font-semibold mt-4">
                   Contact Customer Support:
-                </h4>
+                </h2>
                 <p>
                   To initiate informal negotiations regarding any dispute or
                   concern related to our services, users must first contact
@@ -474,9 +474,9 @@ function TermsOfServices() {
                 Limitation of Liability
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
-                <h4 className="text-md font-semibold mt-4">
+                <h2 className="text-md font-semibold mt-4">
                   Liability Amount:
-                </h4>
+                </h2>
                 <p>
                   Liability is limited to the lesser of $10,000 USD or the total
                   amount paid by the client for the services giving rise to the
@@ -509,9 +509,9 @@ function TermsOfServices() {
                 Industry Specific Compliance
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
-                <h4 className="text-md font-semibold mt-4">
+                <h2 className="text-md font-semibold mt-4">
                   Data Privacy and GDPR Compliance:
-                </h4>
+                </h2>
                 <p>
                   We are committed to protecting your data and ensuring
                   compliance with applicable data protection laws, including the
@@ -521,9 +521,9 @@ function TermsOfServices() {
                   the right to access, rectify, or erase your data, and you can
                   contact us for any data-related inquiries.
                 </p>
-                <h4 className="text-md font-semibold mt-4">
+                <h2 className="text-md font-semibold mt-4">
                   Accessibility Statement:
-                </h4>
+                </h2>
                 <p>
                   If you encounter accessibility issues, contact us at{" "}
                   <a
@@ -535,9 +535,9 @@ function TermsOfServices() {
                   , and we will make reasonable efforts to ensure a seamless
                   experience.
                 </p>
-                <h4 className="text-md font-semibold mt-4">
+                <h2 className="text-md font-semibold mt-4">
                   Intellectual Property and Copyright:
-                </h4>
+                </h2>
                 <p>
                   All content, design, and intellectual property displayed on
                   our websites are protected by copyright laws. You may not
@@ -545,17 +545,17 @@ function TermsOfServices() {
                   permission. If you believe your intellectual property rights
                   have been infringed upon on our platform, please contact us.
                 </p>
-                <h4 className="text-md font-semibold mt-4">
+                <h2 className="text-md font-semibold mt-4">
                   E-commerce Terms:
-                </h4>
+                </h2>
                 <p>
                   We accept online payments securely through Stripe for service
                   purchases. Any future expansion to e-commerce functionality
                   will follow these terms.
                 </p>
-                <h4 className="text-md font-semibold mt-4">
+                <h2 className="text-md font-semibold mt-4">
                   Liability Limitations:
-                </h4>
+                </h2>
                 <p>
                   While we strive to provide high-quality web development and
                   digital services, iServiceWeb cannot guarantee specific
@@ -587,14 +587,14 @@ function TermsOfServices() {
                 Compliance with Laws:
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
-                <h4 className="text-md font-semibold mt-4">Compliance:</h4>
+                <h2 className="text-md font-semibold mt-4">Compliance:</h2>
                 <p>
                   By using our services, you agree to comply with all applicable
                   laws and regulations, both locally and internationally. Any
                   illegal, harmful, or prohibited activities are strictly
                   forbidden on our platform.
                 </p>
-                <h4 className="text-md font-semibold mt-4">Governing Law: </h4>
+                <h2 className="text-md font-semibold mt-4">Governing Law: </h2>
                 <p>
                   These legal terms will be governed by the laws of the United
                   States, with interpretation based on the laws of the state of
@@ -637,7 +637,7 @@ function TermsOfServices() {
                 Updates to Your Legal Terms:
               </dt>
               <dd className="mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font">
-                <h4 className="text-md font-semibold mt-4">Notification:</h4>
+                <h2 className="text-md font-semibold mt-4">Notification:</h2>
                 <p>
                   We may notify users of material updates via email or by
                   posting updates on our website.

@@ -30,6 +30,7 @@ function ServiceIntro() {
   return (
     <>
       <div className="relative isolate overflow-hidden bg-blend-overlay  max-sm:py-20 sm:pt-20 lg:pt-44">
+        <div class="absolute inset-0 bg-black/20"></div>
         <img
           src={web_service_bg}
           alt="services background"
@@ -79,7 +80,7 @@ function ServiceIntro() {
               {stats.map((stat) => (
                 <div key={stat.name} className="flex  items-center">
                   <p className="mr-2 text-gray-300 ">{stat.icon}</p>
-                  <p className="max-2xl:text-base max-sm:text-sm leading-5 text-gray-300 montserrat-font">
+                  <p className="max-2xl:text-base max-sm:text-sm leading-5 text-white montserrat-font">
                     {stat.name}
                   </p>
                 </div>

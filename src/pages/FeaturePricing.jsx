@@ -21,28 +21,34 @@ const FeaturePricing = () => {
             All plans include initial setup and onboarding.
           </p>
         </div>
-        <div className="mx-auto max-w-2xl py-10 max-sm:pb-0 sm:pt-10 lg:pt-20 text-base gap-2 flex items-center justify-center max-sm:text-sm ">
-          <p>monthly </p>
-          <div className="items-center">
-            <label
-              htmlFor="small-toggle"
-              className="inline-flex relative cursor-pointer "
-            >
-              <input
-                type="checkbox"
-                value=""
-                onClick={() => setMonthlyPrice(!monthlyPrice)}
-                id="small-toggle"
-                className="sr-only peer"
-              />
-              <div
-                className="w-9 h-5 flex-1 align-middle bg-gray-200 peer-focus:outline-none dark:peer-focus:ring-[#8A1DFF] rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-0.5 after:bg-[#FBFCFD] after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#8A1DFF]
-"
-              ></div>
-            </label>
-          </div>
-          <p>yearly</p>
+        
+        <div className="mx-auto max-w-2xl py-10 max-sm:pb-0 sm:pt-10 lg:pt-20 text-base gap-2 flex items-center justify-center max-sm:text-sm">
+          <label
+            htmlFor="small-toggle"
+            className="inline-flex items-center gap-2 cursor-pointer"
+          >
+            <span className="text-sm font-medium">Monthly</span>
+
+            <input
+              type="checkbox"
+              id="small-toggle"
+              onChange={() => setMonthlyPrice(!monthlyPrice)}
+              className="sr-only peer"
+              aria-label="Billing period toggle. Monthly or yearly pricing"
+            />
+
+            <span
+              className="relative w-9 h-5 bg-gray-200 rounded-full peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-[#8A1DFF]
+      peer-checked:bg-[#8A1DFF]
+      after:content-[''] after:absolute after:top-[2px] after:left-0.5
+      after:h-4 after:w-4 after:rounded-full after:bg-[#FBFCFD] after:border
+      after:border-gray-300 after:transition-all peer-checked:after:translate-x-full"
+            />
+
+            <span className="text-sm font-medium">Yearly</span>
+          </label>
         </div>
+
         <div className="text-center pb-10  max-sm:py-4 mx-auto relative z-20">
           <p className="text-sm md:text-base text-center text-slate-600">
             <span className="text-[#8A1DFF] font-medium">Save $50</span> with an

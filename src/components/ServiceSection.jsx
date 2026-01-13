@@ -29,9 +29,6 @@ const product = {
       alt: "Modern hero video on webpage",
     },
   ],
-
-  description:
-    "Need a new website? We can help with that too—contact us for a personalized plan.",
   services: [
     "Troubleshooting & Performance Optimization",
     "Responsive & Functional Design Checks",
@@ -179,7 +176,10 @@ useEffect(() => {
             <div className="space-y-6">
               <p className="font-normal text-gray-500 montserrat-font">
                 Need a new website? We can help with that too —{" "}
-                <Link to="/connect" className="text-[#8a1dff] hover:underline">
+                <Link
+                  to="/connect"
+                  className="text-[#8a1dff] underline hover:underline focus:underline font-medium"
+                >
                   contact us
                 </Link>{" "}
                 for a personalized plan.
@@ -187,10 +187,10 @@ useEffect(() => {
             </div>
 
             <div className="mt-10">
-              <h3 className="text-base font-medium text-gray-900">
+              <h2 className="text-base font-medium text-gray-900">
                 {" "}
                 Services We Specialize In
-              </h3>
+              </h2>
 
               <div className="mt-4 montserrat-font">
                 <ul className="space-y-2 px-8 max-sm:px-2 text-sm">
