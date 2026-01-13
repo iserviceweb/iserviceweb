@@ -133,16 +133,20 @@ function Footer() {
         <div className=" sm:flex max-sm:flex sm:items-center sm:justify-between max-sm:justify-between montserrat-font ">
           <span className="text-sm max-sm:text-[.7rem] text-gray-500 sm:text-center dark:text-gray-400">
             © {dynamicDate}{" "}
-            <Link to="/" className="hover:underline">
+            <Link
+              to="/"
+              className="bg-clip-text text-transparent bg-gradient-to-r from-[#8A1DFF] to-[#6A1FCC] hover:from-[#6A1FCC] hover:to-[#4A0FAF] hover:underline"
+            >
               iserviceweb
             </Link>
             . All Rights Reserved.
           </span>
+
           {/* Social Icons */}
           <a
             target="_blank"
             href="https://www.linkedin.com/company/iserviceweb"
-            className="text-gray-700 dark:text-gray-300 hover:text-white text-sm max-sm:text-md"
+            className="text-gray-700 dark:text-gray-300 text-sm max-sm:text-md"
           >
             follow us on{" "}
             <span className="italic text-transparent inline-block montserrat-font bg-clip-text bg-gradient-to-r from-[#8A1DFF] to-[#6A1FCC] hover:from-[#6A1FCC] hover:to-[#4A0FAF]">
