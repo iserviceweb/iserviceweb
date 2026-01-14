@@ -75,9 +75,9 @@ function AboutInfo() {
             </div>
           </div>
         </div>
-        <div className="md:mx-auto  lg:-mt-12  lg:py-20 lg:sticky lg:top-4 lg:col-start-2 lg:row-span-2 lg:row-start-1  ">
+        <div className="md:mx-auto lg:-mt-12  lg:py-20 lg:sticky lg:top-4 lg:col-start-2 lg:row-span-2 lg:row-start-1  ">
           <img
-            className="max-sm:w-[14rem] max-sm:mx-auto max-md:mx-auto sm:w-[22rem] lg:w-[100%] lg:max-w-none  "
+            className="max-sm:w-[14rem] max-sm:mx-auto max-md:mx-auto sm:w-[22rem] lg:w-[150%] lg:-translate-x-48 lg:max-w-none rounded-r-full border-r-2  border-r-[#8A1DFF]"
             src={isw_team}
             alt="Our Team"
           />
