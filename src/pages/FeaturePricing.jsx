@@ -21,8 +21,8 @@ const FeaturePricing = () => {
             All plans include initial setup and onboarding.
           </p>
         </div>
-        
-        <div className="mx-auto max-w-2xl py-10 max-sm:pb-0 sm:pt-10 lg:pt-20 text-base gap-2 flex items-center justify-center max-sm:text-sm">
+
+        <div className="mx-auto max-w-2xl py-10 max-sm:pb-0 sm:pt-10 lg:pt-20 text-base gap-2 flex items-center justify-center max-sm:text-sm montserrat-font">
           <label
             htmlFor="small-toggle"
             className="inline-flex items-center gap-2 cursor-pointer"
@@ -49,7 +49,7 @@ const FeaturePricing = () => {
           </label>
         </div>
 
-        <div className="text-center pb-10  max-sm:py-4 mx-auto relative z-20">
+        <div className="text-center pb-10  max-sm:py-4 mx-auto relative z-20 montserrat-font">
           <p className="text-sm md:text-base text-center text-slate-600">
             <span className="text-[#8A1DFF] font-medium">Save $50</span> with an
             annual subscription

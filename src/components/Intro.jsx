@@ -42,11 +42,7 @@ function Intro() {
         <div className="mx-auto py-20 sm:py-20 lg:py-44 max-w-4xl">
           <div className="sm:mb-8 sm:flex sm:justify-center text-center">
             <div className="max-sm:mb-6 relative flex flex-wrap justify-center items-center rounded-lg px-3 py-1 text-xs leading-6 text-white bg-gradient-to-r from-[#8A1DFF] to-[#6A1FCC]">
-              {/* <img
-                src={christmasTree}
-                alt="christmas-tree"
-                className="inline-block max-sm:mr-0 mr-3  w-8 h-8 align-middle rotate-x-15 -rotate-y-30 animate-pulse "
-              /> */}
+              
               <p className="montserrat-font font-semibold">
                 ✨ Use code {" "}
                 <span className="font-semibold text-yellow-400">2026PROMO</span>{" "}

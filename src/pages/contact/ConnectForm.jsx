@@ -68,7 +68,7 @@ function ConnectForm({
               <div className="col-span-6">
                 <label
                   htmlFor="selected-service"
-                  className="truncate block text-sm max-sm:text-xs font-normal leading-6 text-gray-900 "
+                  className="truncate block text-sm max-sm:text-xs leading-6 text-gray-900 montserrat-font font-semibold"
                 >
                   Service Options{" "}
                   {/* <span className="required-field text-red-700">*</span> */}
@@ -100,7 +100,7 @@ function ConnectForm({
                 <div>
                   <label
                     htmlFor="first-name"
-                    className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-2"
+                    className="block max-sm:text-xs text-sm leading-6 text-gray-900 mt-2 montserrat-font font-semibold"
                   >
                     First name{" "}
                     <span className="required-field text-red-700">*</span>
@@ -126,7 +126,7 @@ function ConnectForm({
                 <div className="col-span-1">
                   <label
                     htmlFor="last-name"
-                    className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-2"
+                    className="block max-sm:text-xs text-sm leading-6 text-gray-900 mt-2 montserrat-font font-semibold"
                   >
                     Last name{" "}
                     <span className="required-field text-red-700">*</span>
@@ -155,7 +155,7 @@ function ConnectForm({
               <div>
                 <label
                   htmlFor="email-address"
-                  className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-2 "
+                  className="block max-sm:text-xs text-sm leading-6 text-gray-900 mt-2 montserrat-font font-semibold"
                 >
                   Email address{" "}
                   <span className="required-field text-red-700">*</span>
@@ -189,7 +189,7 @@ function ConnectForm({
                 <div>
                   <label
                     htmlFor="phone-number"
-                    className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-2"
+                    className="block max-sm:text-xs text-sm leading-6 text-gray-900 mt-2 montserrat-font font-semibold"
                   >
                     Phone Number{" "}
                     <span className="required-field text-red-700">*</span>
@@ -398,7 +398,7 @@ function ConnectForm({
 
               <label
                 htmlFor="service-details"
-                className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-3"
+                className="block max-sm:text-xs text-sm leading-6 text-gray-900 mt-3 montserrat-font font-semibold"
               >
                 Details
                 <span className="required-field text-red-700"> *</span>
@@ -439,7 +439,7 @@ function ConnectForm({
                 onChange={() => setPrivacyPolicyChecked(!privacyPolicyChecked)}
                 className="truncate form-checkbox h-5 w-5 accent-emerald-400"
               />
-              <span className="ml-2  max-sm:text-xs text-sm text-gray-900">
+              <span className="ml-2  max-sm:text-xs text-sm text-gray-900 montserrat-font font-semibold">
                 By selecting this, you agree to our{" "}
                 <Link
                   className="text-[#8A1DFF] max-sm:text-xs hover:text-[#6A1FCC]"

@@ -65,13 +65,13 @@ function Footer() {
               </h2>
               <ul className="text-gray-500 dark:text-gray-400 font-medium">
                 <li className="mb-4">
-                  <Link to="/services" className="hover:underline">
-                    Web Services
+                  <Link to="/pricing" className="hover:underline">
+                    Pricing
                   </Link>
                 </li>
                 <li className="mb-4">
-                  <Link to="/pricing" className="hover:underline">
-                    Pricing Plans
+                  <Link to="/services" className="hover:underline">
+                    Services
                   </Link>
                 </li>
                 <li className="mb-4">
@@ -120,7 +120,7 @@ function Footer() {
                         className="no-underline"
                         title="New York, Eastern Standard time"
                       >
-                        EST
+                        (UTC‑5)
                       </abbr>
                     </span>
                   </p>

@@ -3,7 +3,8 @@ import {
   BoltIcon,
   LightBulbIcon,
 } from "@heroicons/react/20/solid";
-import logo from "../assets/isw_logo.png";
+// import logo from "../assets/isw_logo.png";
+import isw_team from "../assets/isw_team.png"
 
 function AboutInfo() {
   return (
@@ -76,10 +77,13 @@ function AboutInfo() {
         </div>
         <div className="md:mx-auto  lg:-mt-12  lg:py-20 lg:sticky lg:top-4 lg:col-start-2 lg:row-span-2 lg:row-start-1  ">
           <img
-            className="max-sm:w-[14rem] max-sm:mx-auto max-md:mx-auto sm:w-[22rem] rounded-full shadow-lg lg:w-[90%] lg:max-w-none bg-opacity-[0.11] backdrop-blur-3xl drop-shadow-2xl bg-slate-200"
-            src={logo}
-            alt="company logo"
+            className="max-sm:w-[14rem] max-sm:mx-auto max-md:mx-auto sm:w-[22rem] lg:w-[100%] lg:max-w-none  "
+            src={isw_team}
+            alt="Our Team"
           />
+          <figcaption className="text-center text-sm  mt-2 my-8 montserrat-font text-gray-600">
+            Our team at iServiceWeb delivering website solutions
+          </figcaption>
         </div>
         <div className="lg:col-span-2 lg:col-start-1 lg:row-start-2 lg:mx-auto lg:grid lg:w-full lg:max-w-7xl lg:grid-cols-2 lg:gap-x-8 lg:px-8">
           <div className="lg:pr-4">
@@ -94,7 +98,7 @@ function AboutInfo() {
                     aria-hidden="true"
                   />
                   <span className="montserrat-font">
-                    <strong className="font-semibold text-gray-900 zen-dots-font">
+                    <strong className="font-semibold text-gray-900 ">
                       Innovation:
                     </strong>{" "}
                     Cutting-edge digital solutions using the latest tools and
@@ -107,7 +111,7 @@ function AboutInfo() {
                     aria-hidden="true"
                   />
                   <span className="montserrat-font">
-                    <strong className="font-semibold text-gray-900 zen-dots-font">
+                    <strong className="font-semibold text-gray-900 ">
                       Client-Focus:
                     </strong>{" "}
                     Tailored solutions to meet your unique needs.
@@ -119,7 +123,7 @@ function AboutInfo() {
                     aria-hidden="true"
                   />
                   <span className="montserrat-font">
-                    <strong className="font-semibold text-gray-900 zen-dots-font">
+                    <strong className="font-semibold text-gray-900 ">
                       Empowering Growth:
                     </strong>{" "}
                     Solutions and resources designed to help you succeed and
@@ -127,7 +131,6 @@ function AboutInfo() {
                   </span>
                 </li>
               </ul>
-              
             </div>
           </div>
         </div>

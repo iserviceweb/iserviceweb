@@ -17,8 +17,8 @@ const info = [
 
 const product = {
   name: "Keep Your Website Running Smoothly",
-  title: "Web Support Services",
-  breadcrumbs: [{ name: " Our Services " }],
+  title: "Services",
+  breadcrumbs: [{ name: " Home " }],
   images: [
     {
       src: brand_ui,
@@ -188,7 +188,7 @@ useEffect(() => {
             </div>
 
             <div className="mt-10">
-              <h2 className="text-base font-medium text-gray-900">
+              <h2 className="text-base font-medium text-gray-900 montserrat-font">
                 {" "}
                 Services We Specialize In
               </h2>

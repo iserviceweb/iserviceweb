@@ -33,7 +33,6 @@ function FeatureService() {
         <div className="mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-2">
           <div className="lg:pr-8 lg:pt-4">
             <div className="lg:max-w-lg ">
-             
               <p className="mt-2 max-sm:text-[1.72rem] font-normal tracking-tighter text-gray-900 sm:text-3xl">
                 <span className="text-[#8A1DFF]">Top Rated</span> Services
               </p>
@@ -44,7 +43,10 @@ function FeatureService() {
               </p>
               <dl className="mt-10 max-w-xl space-y-8 text-base leading-7 text-gray-600 lg:max-w-none">
                 {features.map((feature) => (
-                  <div key={feature.name} className="relative pl-9">
+                  <div
+                    key={feature.name}
+                    className="relative pl-9 montserrat-font"
+                  >
                     <dt className="inline font-semibold text-gray-900">
                       <feature.icon
                         className="absolute left-1 top-1 h-5 w-5 text-[#8A1DFF] hover:text-[#6A1FCC]"
