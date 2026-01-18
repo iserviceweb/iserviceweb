@@ -1,4 +1,3 @@
-// PricingFAQComponent.js
 
 import { useState } from "react";
 
@@ -44,7 +43,7 @@ import { useState } from "react";
         <>
           To ask a general question, select “General Question” from the service
           dropdown. Once your message is submitted, we’ll respond promptly to
-          address your inquiry or provide guidance as needed.",
+          address your inquiry or provide guidance as needed.
         </>
       ),
     },

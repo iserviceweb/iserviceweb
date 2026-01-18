@@ -1,3 +1,1 @@
 User-agent: *
-Disallow: /src/components/TechClasses.jsx
-Disallow: /src/pages/Technology.jsx
