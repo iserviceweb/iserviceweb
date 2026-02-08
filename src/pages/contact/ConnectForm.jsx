@@ -9,7 +9,7 @@ const SERVICE_OPTIONS = [
   "Custom Website Build",
   "Website Maintenance Plans",
   "Cancel/Change Maintenance Plan",
-  "Holiday Special Offer. Expires: January 31, 2026",
+  "Valentine’s Special Offer. Ends: March 31, 2026",
 ];
 
 function ConnectForm({

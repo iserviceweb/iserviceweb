@@ -32,14 +32,14 @@ function NavBar() {
               : "none"
           }`}
         >
-          <span className="sr-only">company logo</span>
+          <span className="sr-only">iserviceweb</span>
           <Link to="/" className="-m-1.5 p-1.5">
             <img
               className={`max-sm:h-6 max-sm:w-6 h-8 w-8 ${
                 isServicesPage ? "rounded-full" : "none"
               }`}
               src={logo}
-              alt="iserviceweb logo"
+              alt="iserviceweb"
             />
           </Link>
           <h1
@@ -80,8 +80,8 @@ function NavBar() {
                   item.name === "Contact"
                     ? "bg-[#8A1DFF] text-white rounded-md hover:bg-[#6A1FCC] hover:scale-105 shadow-lg transition-all"
                     : isServicesPage
-                    ? "text-gray-900 hover:text-slate-700 hover:drop-shadow-lg hover:scale-105 shadow-black active:text-transparent focus:underline underline-offset-2"
-                    : "text-gray-900 hover:text-slate-600 hover:drop-shadow-lg hover:scale-105 shadow-black active:bg-transparent focus:underline underline-offset-2"
+                      ? "text-gray-900 hover:text-slate-700 hover:drop-shadow-lg hover:scale-105 shadow-black active:text-transparent focus:underline underline-offset-2"
+                      : "text-gray-900 hover:text-slate-600 hover:drop-shadow-lg hover:scale-105 shadow-black active:bg-transparent focus:underline underline-offset-2"
                 }
       `}
               >

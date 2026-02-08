@@ -26,7 +26,7 @@ function Footer() {
         <div className="md:flex md:justify-evenly sm:justify-evenly">
           <div className="mb-6 md:mb-0">
             <a href="/" className="flex items-center" title="iserviceweb">
-              <img src={icon} className="h-6 w-6 mr-1" alt="iserviceweb Logo" />
+              <img src={icon} className="h-6 w-6 mr-1" alt="iserviceweb" />
             </a>
           </div>
           <div className="lg:text-base sm:text-sm grid grid-cols-2 gap-8 sm:gap-6 sm:grid-cols-4 montserrat-font max-sm:text-[.879rem]">

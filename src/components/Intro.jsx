@@ -41,12 +41,12 @@ function Intro() {
         </div>
         <div className="mx-auto py-20 sm:py-20 lg:py-44 max-w-4xl">
           <div className="sm:mb-8 sm:flex sm:justify-center text-center">
-            <div className="max-sm:mb-6 relative flex flex-wrap justify-center items-center rounded-lg px-3 py-1 text-xs leading-6 text-white bg-gradient-to-r from-[#8A1DFF] to-[#6A1FCC]">
+            {/* <div className="max-sm:mb-6 relative flex flex-wrap justify-center items-center rounded-lg px-3 py-1 text-xs leading-6 text-white bg-gradient-to-r from-[#8A1DFF] to-[#6A1FCC]">
               
               <p className="montserrat-font font-semibold">
-                ✨ Use code {" "}
-                <span className="font-semibold text-yellow-400">2026PROMO</span>{" "}
-                for 20% off – Limited time offer through
+                 Use code {" "}
+                <span className="font-semibold text-yellow-400">BEMINE26</span>{" "}
+                for 22% off – Limited time offer through
                 January 31, 2026{" "}
               </p>
               <Link
@@ -59,7 +59,26 @@ function Intro() {
                 />
                 Book now
               </Link>
+            </div> */}
+            <div className="max-sm:mb-6 relative flex flex-wrap justify-center items-center rounded-lg px-3 py-1 text-xs leading-6 text-white bg-gradient-to-r from-[#FF6F91] to-[#C2185B]">
+              <p className="montserrat-font font-semibold">
+                ♥️ Valentine’s Event · Use code{" "}
+                <span className="font-semibold text-yellow-400">BEMINE26</span>{" "}
+                for 22% off · Ends March 31, 2026
+              </p>
+
+              <Link
+                to="/pricing"
+                className="font-normal text-yellow-400 max-sm:ml-0 ml-2 transform hover:scale-105 underline whitespace-nowrap"
+              >
+                <span
+                  className="absolute inset-0 max-sm:mr-0"
+                  aria-hidden="true"
+                />
+                Book now
+              </Link>
             </div>
+
             {/* <div className="hidden sm:mb-8 sm:flex sm:justify-center">
             <div className="relative rounded-full px-3 py-1 text-xs leading-6 text-white bg-[#0089f9] transform hover:scale-105 transition-transform ring-1 ring-gray-900/10 hover:ring-gray-900/20 bg-gradient-to-r from-[#3AB6FF] to-black">
               Holiday Special through January 31, 2026. Limited time web
