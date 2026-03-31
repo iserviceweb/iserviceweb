@@ -60,15 +60,12 @@ function Intro() {
                 Book now
               </Link>
             </div> */}
-            <div className="max-sm:mb-6 relative flex flex-wrap justify-center items-center rounded-lg px-3 py-1 text-xs leading-6 text-white bg-gradient-to-r from-[#FF6F91] to-[#C2185B]">
+            <div className="max-sm:mb-6 relative flex flex-wrap justify-center items-center rounded-lg px-3 py-1 text-xs leading-6 text-white bg-gradient-to-r from-[#7C3AED] to-[#4F46E5]">
               <p className="montserrat-font font-semibold">
-                ♥️ Valentine’s Event · Use code{" "}
-                <span className="font-semibold text-yellow-400">BEMINE26</span>{" "}
-                for 22% off · Ends March 31, 2026
+                Free Consultation · Talk to an expert and get started today
               </p>
-
               <Link
-                to="/pricing"
+                to="/connect"
                 className="font-normal text-yellow-400 max-sm:ml-0 ml-2 transform hover:scale-105 underline whitespace-nowrap"
               >
                 <span
