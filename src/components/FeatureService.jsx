@@ -3,7 +3,7 @@ import {
   GlobeAltIcon,
   ServerIcon,
 } from "@heroicons/react/20/solid";
-import ui_work from "../assets/brand_ui.png";
+import ui_work from "../assets/isw_main_homepage.jpg";
 
 const features = [
   {
