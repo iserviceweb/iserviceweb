@@ -89,9 +89,9 @@ function Connect() {
     } else if (!/\S+@\S+\.\S+/.test(email)) {
       inputErrors.email = "required";
     }
-    if (budget === "") {
-      inputErrors.budget = "required";
-    }
+    // if (budget === "") {
+    //   inputErrors.budget = "required";
+    // }
     // if (company === "") {
     //   inputErrors.company = "Please add Company name.";
     // }
@@ -119,12 +119,12 @@ function Connect() {
       inputErrors.last,
       inputErrors.email,
       inputErrors.phone,
-      inputErrors.company,
+      // inputErrors.company,
       inputErrors.privacyPolicyChecked,
-      inputErrors.budget,
-      inputErrors.timeline,
-      inputErrors.preferredContact,
-      inputErrors.examples,
+      // inputErrors.budget,
+      // inputErrors.timeline,
+      // inputErrors.preferredContact,
+      // inputErrors.examples,
       inputErrors.selectedService,
       inputErrors.message
     );
@@ -136,7 +136,7 @@ function Connect() {
       inputErrors.phone ||
       // inputErrors.company ||
       inputErrors.privacyPolicyChecked ||
-      inputErrors.budget ||
+      // inputErrors.budget ||
       // inputErrors.timeline ||
       // inputErrors.preferredContact ||
       // inputErrors.examples ||
@@ -152,12 +152,12 @@ function Connect() {
           last: "",
           email: "",
           phone: "",
-          budget: "",
-          company: "",
-          timeline: "",
+          // budget: "",
+          // company: "",
+          // timeline: "",
           privacyPolicyChecked: false,
-          preferredContact: "",
-          examples: "",
+          // preferredContact: "",
+          // examples: "",
           selectedService: "",
           message: "",
         });
@@ -195,9 +195,9 @@ function Connect() {
     } else if (!/\S+@\S+\.\S+/.test(email)) {
       inputErrors.email = "enter a valid email address.";
     }
-    if (budget === "") {
-      inputErrors.budget = "add a budget range.";
-    }
+    // if (budget === "") {
+    //   inputErrors.budget = "add a budget range.";
+    // }
     // if (company === "") {
     //   inputErrors.company = "Please add Company name.";
     // }
@@ -241,12 +241,12 @@ function Connect() {
       inputErrors.last ||
       inputErrors.email ||
       inputErrors.phone ||
-      inputErrors.company ||
+      // inputErrors.company ||
       inputErrors.privacyPolicyChecked ||
       inputErrors.budget ||
-      inputErrors.timeline ||
-      inputErrors.preferredContact ||
-      inputErrors.examples ||
+      // inputErrors.timeline ||
+      // inputErrors.preferredContact ||
+      // inputErrors.examples ||
       inputErrors.selectedService ||
       inputErrors.message
     ) {

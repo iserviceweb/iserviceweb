@@ -24,7 +24,10 @@ function ConnectFormDraft({handleSubmit, initialDetails}) {
                   autoComplete="off"
                   className="truncate mt-2 block w-full rounded-md border border-gray-300 border-1 pr-3.5 pl-3 py-2 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 montserrat-font bg-transparent bg-none max-sm:text-xs text-gray-900  montserrat-font "
                 >
-                  <option value="selected-service">
+                  {/* <option value="selected-service">
+                    {initialDetails.selectedService}
+                  </option> */}
+                  <option value={initialDetails.selectedService}>
                     {initialDetails.selectedService}
                   </option>
                 </select>
@@ -139,7 +142,7 @@ function ConnectFormDraft({handleSubmit, initialDetails}) {
 
               {/* Business Name */}
 
-              <label
+              {/* <label
                 htmlFor="company"
                 className="block text-sm max-sm:text-xs font-normal leading-6 text-gray-900 mt-3 "
               >
@@ -156,11 +159,11 @@ function ConnectFormDraft({handleSubmit, initialDetails}) {
                 autoComplete="off"
                 placeholder="N/A"
                 className="truncate mt-2 block w-full rounded-md border border-gray-300 border-1 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
-              />
+              /> */}
 
               {/* Project Examples */}
 
-              <div className="col-span-6 sm:col-span-3">
+              {/* <div className="col-span-6 sm:col-span-3">
                 <label
                   htmlFor="project-examples"
                   className="block text-sm max-sm:text-xs font-normal leading-6 text-gray-900 mt-3"
@@ -178,11 +181,11 @@ function ConnectFormDraft({handleSubmit, initialDetails}) {
                   placeholder="N/A"
                   className="truncate mt-2 block w-full rounded-md border-1 border border-gray-300 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
                 />
-              </div>
+              </div> */}
 
               {/* Budget Range */}
 
-              <div className="col-span-6 sm:col-span-3">
+              {/* <div className="col-span-6 sm:col-span-3">
                 <div>
                   <label
                     htmlFor="budget"
@@ -203,10 +206,10 @@ function ConnectFormDraft({handleSubmit, initialDetails}) {
                     className="truncate mt-2 block w-full rounded-md border-1 border border-gray-300 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
                   />
                 </div>
-              </div>
+              </div> */}
 
               {/* Project Timeline & Prefered contact start*/}
-
+              {/* 
               <div className="col-span-6 sm:col-span-3 grid grid-cols-2 gap-3">
                 <div>
                   <label
@@ -214,7 +217,7 @@ function ConnectFormDraft({handleSubmit, initialDetails}) {
                     className="truncate block text-sm max-sm:text-xs font-normal leading-6 text-gray-900 mt-3"
                   >
                     Timeline{" "}
-                    {/* <span className="required-field text-red-700">*</span> */}
+                    <span className="required-field text-red-700">*</span>
                   </label>
                   <input
                     value={initialDetails.timeline}
@@ -247,7 +250,7 @@ function ConnectFormDraft({handleSubmit, initialDetails}) {
                     className="truncate mt-2 block w-full rounded-md border-1 border border-gray-300 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
                   />
                 </div>
-              </div>
+              </div> */}
 
               {/* Project Timeline & Prefered contact end*/}
 
