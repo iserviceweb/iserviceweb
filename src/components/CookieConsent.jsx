@@ -75,7 +75,7 @@ const CookieConsentBanner = () => {
               </button>
 
               <button
-                className="text-xs bg-[#EF4444] font-medium rounded-lg hover:bg-[#DC2626] text-white px-4 py-2.5 duration-300 transition-colors focus:outline-none"
+                className="text-xs bg-[#B91C1C] font-medium rounded-lg hover:bg-[#991B1B] text-white px-4 py-2.5 duration-300 transition-colors focus:outline-none"
                 onClick={handleDecline}
               >
                 Decline
