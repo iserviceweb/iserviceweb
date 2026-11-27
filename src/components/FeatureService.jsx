@@ -3,7 +3,7 @@ import {
   GlobeAltIcon,
   ServerIcon,
 } from "@heroicons/react/20/solid";
-import ui_work from "../assets/isw_main_homepage.jpg";
+import ui_work from "../assets/isw_main_homepage.webp";
 
 const features = [
   {
@@ -64,10 +64,10 @@ function FeatureService() {
           </div>
           <img
             src={ui_work}
-            alt="Product screenshot"
+            alt="A team reviewing a website design on a tablet"
             className="w-[48rem] max-sm:w-[36rem] max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[57rem] md:-ml-4 lg:-ml-0"
-            width={2432}
-            height={1442}
+            width={1024}
+            height={568}
           />
         </div>
       </div>
