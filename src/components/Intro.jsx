@@ -125,7 +125,9 @@ function Intro() {
                   aria-hidden="true"
                   className="relative z-10 h-4 w-4"
                 />
-                <span className="relative z-10">Try our FAQ assistant</span>
+                <span className="relative z-10 font-[system-ui]">
+                  Try our FAQ assistant
+                </span>
               </Link>
             </div>
           </div>
