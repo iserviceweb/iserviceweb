@@ -39,6 +39,7 @@ function PricingCards({ monthlyPrice }) {
           // src="https://images.unsplash.com/photo-1568515387631-8b650bbcdb90?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
           src="https://images.unsplash.com/photo-1556220079-4f707a952005?q=20&w=1100&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
           alt="NYC Vessel Interior"
+          fetchpriority="high"
           className="absolute inset-0 -z-10 h-full w-full object-cover md:object-center opacity-90"
         />
         <div class="absolute inset-0 bg-black opacity-50"></div>
@@ -136,6 +137,7 @@ function PricingCards({ monthlyPrice }) {
                   color={isHover ? "white" : "black"}
                   size="xl"
                   onClick={handlePrev}
+                  aria-label="Previous pricing plan"
                   className="!absolute top-[75%] left-6 -translate-y-1/2 text-black bg-slate-300/50 hover:bg-slate-400/70 rounded-full p-1 backdrop-blur-lg  shadow-lg"
                 >
                   <svg
@@ -160,6 +162,7 @@ function PricingCards({ monthlyPrice }) {
                   color={isHover ? "white" : "black"}
                   size="xl"
                   onClick={handleNext}
+                  aria-label="Next pricing plan"
                   className="!absolute top-[75%] right-6 -translate-y-1/2 text-black bg-slate-300/50 hover:bg-slate-400/70 rounded-full p-1 backdrop-blur-lg shadow-lg"
                 >
                   <svg
