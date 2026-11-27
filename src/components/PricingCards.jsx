@@ -1,17 +1,16 @@
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { GiOverkill } from "react-icons/gi";
 import { GiSamusHelmet } from "react-icons/gi";
 import { GiAstronautHelmet } from "react-icons/gi";
 import { BsInfoCircleFill } from "react-icons/bs";
-import { Carousel, IconButton } from "@material-tailwind/react";
 
 
 function PricingCards({ monthlyPrice }) {
     const [hoverService, setHoverService] = useState(null);
-  // const interval = monthlyPrice ? "month" : "year";
-  const [isHover, setIsHover] = useState(false);
+  const [activePlanIndex, setActivePlanIndex] = useState(0);
+  const touchStartX = useRef(null);
 
   useEffect(() => {
     const handleClose = () => setHoverService(null);
@@ -124,80 +123,41 @@ function PricingCards({ monthlyPrice }) {
           ))}
         </div>
         {/* Mobile Carousel */}
-        <div
-          onMouseEnter={() => setIsHover(true)}
-          onMouseLeave={() => setIsHover(false)}
-        >
-          <div className="md:hidden py-12 z-10 ">
-            <Carousel
-              className="rounded-xl"
-              prevArrow={({ handlePrev }) => (
-                <IconButton
-                  variant="text"
-                  color={isHover ? "white" : "black"}
-                  size="xl"
-                  onClick={handlePrev}
-                  aria-label="Previous pricing plan"
-                  className="!absolute top-[75%] left-6 -translate-y-1/2 text-black bg-slate-300/50 hover:bg-slate-400/70 rounded-full p-1 backdrop-blur-lg  shadow-lg"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    strokeWidth={2}
-                    stroke="currentColor"
-                    className="h-8 w-8 max-sm:h-6 max-sm:w-6"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M15 19l-7-7 7-7"
-                    />
-                  </svg>
-                </IconButton>
-              )}
-              nextArrow={({ handleNext }) => (
-                <IconButton
-                  variant="text"
-                  color={isHover ? "white" : "black"}
-                  size="xl"
-                  onClick={handleNext}
-                  aria-label="Next pricing plan"
-                  className="!absolute top-[75%] right-6 -translate-y-1/2 text-black bg-slate-300/50 hover:bg-slate-400/70 rounded-full p-1 backdrop-blur-lg shadow-lg"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    strokeWidth={2}
-                    stroke="currentColor"
-                    className="h-8 w-8 max-sm:h-6 max-sm:w-6"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M9 5l7 7-7 7"
-                    />
-                  </svg>
-                </IconButton>
-              )}
-              navigation={({ setActiveIndex, activeIndex, length }) => (
-                <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 flex gap-2">
-                  {Array.from({ length }).map((_, i) => (
-                    <span
-                      key={i}
-                      onClick={() => setActiveIndex(i)}
-                      className={`h-1 rounded-full cursor-pointer transition-all ${
-                        activeIndex === i ? "w-8 bg-white" : "w-4 bg-white/50"
-                      }`}
-                    />
-                  ))}
-                </div>
-              )}
+        <div className="md:hidden py-12 z-10">
+          <div
+            className="relative overflow-hidden touch-pan-y"
+            onTouchStart={(event) => {
+              touchStartX.current = event.touches[0]?.clientX ?? null;
+            }}
+            onTouchEnd={(event) => {
+              const startX = touchStartX.current;
+              const endX = event.changedTouches[0]?.clientX;
+              touchStartX.current = null;
+              if (startX === null || endX === undefined) return;
+
+              const distance = startX - endX;
+              if (Math.abs(distance) < 40) return;
+
+              setActivePlanIndex((index) =>
+                Math.max(
+                  0,
+                  Math.min(
+                    PRICING_DATA.length - 1,
+                    index + (distance > 0 ? 1 : -1)
+                  )
+                )
+              );
+            }}
+          >
+            <div
+              className="flex w-full transition-transform duration-300 ease-in-out"
+              style={{ transform: `translateX(-${activePlanIndex * 100}%)` }}
             >
               {PRICING_DATA.map((data, index) => (
-                <div key={index} className="mx-auto px-4 montserrat-font">
-                  {/* COPY ONLY THE INNER CARD */}
+                <div
+                  key={index}
+                  className="w-full shrink-0 px-4 montserrat-font"
+                >
                   <div className="relative w-full ">
                     <div className="max-w-full p-6 max-sm:p-4 bg-[#FBFCFD] group h-full rounded-2xl lg:hover:-translate-y-6 ease-in duration-300 hover:bg-[#061741] hover:text-[#FBFCFD] border xl:border-none border-[#0B0641]">
                       <div className="flex flex-row gap-5 max-sm:gap-3 items-center">
@@ -227,7 +187,7 @@ function PricingCards({ monthlyPrice }) {
                             <BsInfoCircleFill
                               className="info-popup-container ml-auto h-auto w-4 cursor-pointer text-[#8A1DFF]"
                               onClick={(e) => {
-                                e.stopPropagation(); // Prevents the 'window' click listener from firing immediately
+                                e.stopPropagation();
                                 setHoverService(
                                   hoverService?.info === benefit.info
                                     ? null
@@ -273,13 +233,6 @@ function PricingCards({ monthlyPrice }) {
                               }
                               target="_blank"
                               rel="noopener noreferrer"
-                              // to="/Subscribe"
-                              // state= {
-                              //   {
-                              //     isMonthly: monthlyPrice,
-                              //     SelectedServiceName: data.name
-                              //   }
-                              // }
                               className="zen-dots-font max-sm:mt-4 mt-6 flex w-full px-4 py-3 bg-[#F2E9FF] text-[#6A1FCC] group-hover:text-white group-hover:bg-[#8A1DFF] font-semibold text-xl justify-center rounded-md max-xs:text-[1rem] shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 max-sm:text-[1rem]"
                             >
                               Subscribe
@@ -291,7 +244,71 @@ function PricingCards({ monthlyPrice }) {
                   </div>
                 </div>
               ))}
-            </Carousel>
+            </div>
+            <button
+              type="button"
+              onClick={() =>
+                setActivePlanIndex((index) => Math.max(0, index - 1))
+              }
+              aria-label="Previous pricing plan"
+              className="absolute top-[75%] left-6 -translate-y-1/2 text-black bg-slate-300/50 hover:bg-slate-400/70 rounded-full p-1 backdrop-blur-lg shadow-lg"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={2}
+                stroke="currentColor"
+                className="h-8 w-8 max-sm:h-6 max-sm:w-6"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M15 19l-7-7 7-7"
+                />
+              </svg>
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                setActivePlanIndex((index) =>
+                  Math.min(PRICING_DATA.length - 1, index + 1)
+                )
+              }
+              aria-label="Next pricing plan"
+              className="absolute top-[75%] right-6 -translate-y-1/2 text-black bg-slate-300/50 hover:bg-slate-400/70 rounded-full p-1 backdrop-blur-lg shadow-lg"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={2}
+                stroke="currentColor"
+                className="h-8 w-8 max-sm:h-6 max-sm:w-6"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M9 5l7 7-7 7"
+                />
+              </svg>
+            </button>
+            <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 flex gap-2">
+              {PRICING_DATA.map((data, index) => (
+                <button
+                  key={data.name}
+                  type="button"
+                  aria-label={`Go to ${data.name}`}
+                  aria-current={activePlanIndex === index ? "true" : undefined}
+                  onClick={() => setActivePlanIndex(index)}
+                  className={`h-1 rounded-full cursor-pointer transition-all ${
+                    activePlanIndex === index
+                      ? "w-8 bg-white"
+                      : "w-4 bg-white/50"
+                  }`}
+                />
+              ))}
+            </div>
           </div>
         </div>
 
