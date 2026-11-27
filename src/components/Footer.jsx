@@ -1,4 +1,4 @@
-import icon from "../assets/isw_icon.webp";
+import icon from "../assets/isw_footer_icon.webp";
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 
