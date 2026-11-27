@@ -4,7 +4,11 @@ import {
   LightBulbIcon,
 } from "@heroicons/react/20/solid";
 // import logo from "../assets/isw_logo.png";
-import isw_team from "../assets/isw_team.png"
+import iswTeam320 from "../assets/isw_team_320.webp";
+import iswTeam640 from "../assets/isw_team_640.webp";
+import iswTeam960 from "../assets/isw_team_960.webp";
+import iswTeam1280 from "../assets/isw_team_1280.webp";
+import iswTeam1821 from "../assets/isw_team_1821.webp";
 
 function AboutInfo() {
   return (
@@ -78,8 +82,12 @@ function AboutInfo() {
         <div className="md:mx-auto lg:-mt-12  lg:py-20 lg:sticky lg:top-4 lg:col-start-2 lg:row-span-2 lg:row-start-1  ">
           <img
             className="max-sm:w-[14rem] max-sm:mx-auto max-md:mx-auto sm:w-[22rem] lg:w-[150%] lg:-translate-x-48 lg:max-w-none rounded-r-full border-r-2  border-r-[#8A1DFF]"
-            src={isw_team}
+            src={iswTeam1280}
+            srcSet={`${iswTeam320} 320w, ${iswTeam640} 640w, ${iswTeam960} 960w, ${iswTeam1280} 1280w, ${iswTeam1821} 1821w`}
+            sizes="(max-width: 639px) 14rem, (max-width: 1023px) 22rem, 75vw"
             alt="Our Team"
+            width={1821}
+            height={1024}
           />
           <figcaption className="text-center text-sm  mt-2 my-8 montserrat-font text-gray-600">
             Our team at iServiceWeb delivering website solutions
