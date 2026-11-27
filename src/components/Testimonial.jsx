@@ -8,6 +8,7 @@ import entrepreneur from "../assets/entrepreneur.webp";
 import creative from "../assets/creative.webp";
 import startup from "../assets/startup.webp";
 import { useEffect, useState } from "react";
+import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
 
 function Testimonials() {
   const allTestimonials = [
@@ -77,6 +78,7 @@ function Testimonials() {
 
 
   const [renderTestimonials, setRenderTestimonials] = useState([]);
+  const [activeTestimonialIndex, setActiveTestimonialIndex] = useState(0);
 
   useEffect(() => {
     setRenderTestimonials(getRandomTestimonials(allTestimonials, 3));
@@ -104,16 +106,50 @@ function Testimonials() {
             author={testimonial.author}
             role={testimonial.role}
             imageSrc={testimonial.imageSrc}
+            className={index === activeTestimonialIndex ? "" : "max-sm:hidden"}
           />
         ))}
       </div>
+      {renderTestimonials.length > 1 && (
+        <div className="mt-6 flex justify-center gap-4 sm:hidden">
+          <button
+            type="button"
+            aria-label="Previous testimonial"
+            onClick={() =>
+              setActiveTestimonialIndex(
+                (currentIndex) =>
+                  (currentIndex - 1 + renderTestimonials.length) %
+                  renderTestimonials.length,
+              )
+            }
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#8A1DFF]/25 bg-white text-[#8A1DFF] shadow-sm transition hover:bg-[#F4EEFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A1DFF]"
+          >
+            <ChevronLeftIcon className="h-5 w-5" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            aria-label="Next testimonial"
+            onClick={() =>
+              setActiveTestimonialIndex(
+                (currentIndex) =>
+                  (currentIndex + 1) % renderTestimonials.length,
+              )
+            }
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#8A1DFF]/25 bg-white text-[#8A1DFF] shadow-sm transition hover:bg-[#F4EEFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A1DFF]"
+          >
+            <ChevronRightIcon className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
+      )}
     </section>
   );
 }
 
-function Testimonial({ quote, author, role, imageSrc }) {
+function Testimonial({ quote, author, role, imageSrc, className = "" }) {
   return (
-    <div className="bg-[#F4EEFF] border border-[#8A1DFF]/20 rounded-lg shadow-lg mx-auto mt-10 p-4 ">
+    <div
+      className={`bg-[#F4EEFF] border border-[#8A1DFF]/20 rounded-lg shadow-lg mx-auto mt-10 p-4 ${className}`}
+    >
       <figure className="sm:flex-col lg:flex-col justify-center">
         <blockquote className="text-center max-sm:text-[base] font-normal italic leading-8 text-gray-900 sm:text-xl sm:leading-9 montserrat-font sm:w-auto lg:w-full whitespace-normal ">
           <p className="px-4">{quote}</p>
