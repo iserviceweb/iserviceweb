@@ -1,8 +1,5 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { db } from "../FirebaseConfig";
-import { collection, addDoc, serverTimestamp } from "firebase/firestore";
-import emailjs from "emailjs-com";
 import Loader from "../components/Loader";
 import Modals from "../components/Modals";
 import ConnectIntro from "../components/ConnectIntro";
@@ -16,7 +13,6 @@ function Connect() {
   const [isEditing, setIsEditing] = useState(true);
 
   const [showBookingComponent, setShowBookingComponent] = useState(false);
-  const database = collection(db, "formSubmit");
   const [showSuccessMessage, setShowSuccessMessage] = useState(false);
   const [name, setName] = useState("");
   const [last, setLastName] = useState("");
@@ -172,7 +168,6 @@ function Connect() {
     console.log("Form submitted!");
     e.preventDefault();
     setIsLoading(true);
-    const timestamp = serverTimestamp();
     const inputErrors = {
       name: "",
       last: "",
@@ -273,6 +268,12 @@ function Connect() {
     }
 
     try {
+      const [{ db }, { addDoc, collection, serverTimestamp }] =
+        await Promise.all([
+          import("../FirebaseConfig"),
+          import("firebase/firestore"),
+        ]);
+      const database = collection(db, "formSubmit");
       await addDoc(database, {
         "first-name": name,
         "last-name": last,
@@ -285,7 +286,7 @@ function Connect() {
         examples: examples,
         "selected-service": selectedService,
         "service-details": message,
-        time: timestamp,
+        time: serverTimestamp(),
       });
       await sendConfirmationEmail(
         name,
@@ -346,6 +347,7 @@ function Connect() {
     message
   ) {
     try {
+      const { default: emailjs } = await import("emailjs-com");
       await emailjs.send(
         "service_fjrtjo6", // Replace with your EmailJS service ID from Gmail
         "template_9gwbth9", // Replace with your EmailJS template ID
