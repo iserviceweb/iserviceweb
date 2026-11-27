@@ -1,29 +1,25 @@
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 
+const pageTitles = [
+  "Enhance Your Online Presence today.",
+  "Let us improve your website.",
+  "Website issues? look no further.",
+  "Your Trusted Web Services Partner.",
+  "Need a website, we got you covered.",
+  "Optimize Your Website's Performance.",
+  "Your Website, Our Priority.",
+  "Maintain Your Website with Ease.",
+];
+
 function Intro() {
-   const [pageTitle, setPageTitle] = useState("");
+  const [pageTitle] = useState(
+    () => pageTitles[Math.floor(Math.random() * pageTitles.length)],
+  );
 
-   useEffect(() => {
-   
-     const titles = [
-       "Enhance Your Online Presence today.",
-       "Let us improve your website.",
-       "Website issues? look no further.",
-       "Your Trusted Web Services Partner.",
-       "Need a website, we got you covered.",
-       "Optimize Your Website's Performance.",
-       "Your Website, Our Priority.",
-       "Maintain Your Website with Ease.",
-     ];
-
- 
-     const randomTitle = titles[Math.floor(Math.random() * titles.length)];
-
-     
-     document.title = randomTitle;
-      setPageTitle(randomTitle);
-   }, []); 
+  useEffect(() => {
+    document.title = pageTitle;
+  }, [pageTitle]);
   return (
     <div className="bg-[#FBFCFD]">
       <div className="relative isolate px-6 pt-12 lg:px-8">
