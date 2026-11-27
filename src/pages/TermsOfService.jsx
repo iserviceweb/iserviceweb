@@ -203,7 +203,7 @@ function TermsOfServices() {
                     <li>
                       {" "}
                       <a
-                        className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
+                        className="text-[#8A1DFF] underline decoration-[#8A1DFF] underline-offset-2 hover:text-[#6A1FCC]"
                         href="mailto:contact@iserviceweb.io"
                       >
                         Email: contact@iserviceweb.io
@@ -384,7 +384,7 @@ function TermsOfServices() {
                 To initiate informal negotiations, please contact our customer
                 support team at{" "}
                 <a
-                  className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
+                  className="text-[#8A1DFF] underline decoration-[#8A1DFF] underline-offset-2 hover:text-[#6A1FCC]"
                   href="mailto:contact@iserviceweb.io"
                 >
                   contact@iserviceweb.io
@@ -441,7 +441,7 @@ function TermsOfServices() {
                   iServiceWeb customer support. All inquiries should be
                   submitted by email to{" "}
                   <a
-                    className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
+                    className="text-[#8A1DFF] underline decoration-[#8A1DFF] underline-offset-2 hover:text-[#6A1FCC]"
                     href="mailto:contact@iserviceweb.io"
                   >
                     contact@iserviceweb.io
@@ -527,7 +527,7 @@ function TermsOfServices() {
                 <p>
                   If you encounter accessibility issues, contact us at{" "}
                   <a
-                    className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
+                    className="text-[#8A1DFF] underline decoration-[#8A1DFF] underline-offset-2 hover:text-[#6A1FCC]"
                     href="mailto:contact@iserviceweb.io"
                   >
                     contact@iserviceweb.io
@@ -618,7 +618,7 @@ function TermsOfServices() {
 
                 <p>
                   <a
-                    className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
+                    className="text-[#8A1DFF] underline decoration-[#8A1DFF] underline-offset-2 hover:text-[#6A1FCC]"
                     href="mailto:contact@iserviceweb.io"
                   >
                     contact@iserviceweb.io

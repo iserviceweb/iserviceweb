@@ -172,6 +172,8 @@ function ServiceScope() {
               src={web_design_concept}
               alt="Website maintenance illustration"
               className="rounded-lg shadow-lg w-full max-w-2xl mx-auto"
+              width={1536}
+              height={1024}
             />
             <figcaption className="text-center text-sm  mt-2">
               Digital illustration of website maintenance workflow

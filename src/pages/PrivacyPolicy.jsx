@@ -130,9 +130,9 @@ function PrivacyPolicy() {
                 can be submitted via email to{" "}
                 <a
                   className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
-                  href="mailto:contact@iserviceweb.io"
+                  href="mailto:support@iserviceweb.io"
                 >
-                  contact@iserviceweb.io
+                  support@iserviceweb.io
                 </a>
                 .
                 <br />
@@ -241,9 +241,9 @@ function PrivacyPolicy() {
                 can be submitted via email to{" "}
                 <a
                   className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
-                  href="mailto:contact@iserviceweb.io"
+                  href="mailto:support@iserviceweb.io"
                 >
-                  contact@iserviceweb.io
+                  support@iserviceweb.io
                 </a>
                 . We will respond to all requests in accordance with applicable
                 legal requirements and within the timeframes mandated by law.
@@ -288,9 +288,9 @@ function PrivacyPolicy() {
                   <p>
                     <a
                       className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
-                      href="mailto:contact@iserviceweb.io"
+                      href="mailto:support@iserviceweb.io"
                     >
-                      contact@iserviceweb.io
+                      support@iserviceweb.io
                     </a>
                   </p>
 
