@@ -4,6 +4,7 @@ import {
   ServerIcon,
 } from "@heroicons/react/20/solid";
 import ui_work from "../assets/isw_main_homepage.webp";
+import ui_work_desktop from "../assets/isw_main_homepage_912.webp";
 import ui_work_small from "../assets/isw_main_homepage_640.webp";
 
 const features = [
@@ -65,8 +66,8 @@ function FeatureService() {
           </div>
           <img
             src={ui_work}
-            srcSet={`${ui_work_small} 640w, ${ui_work} 1024w`}
-            sizes="auto, (max-width: 639px) 100vw, (max-width: 1023px) 42rem, (max-width: 1279px) 50vw, 40rem"
+            srcSet={`${ui_work_small} 640w, ${ui_work_desktop} 912w, ${ui_work} 1024w`}
+            sizes="auto, (max-width: 639px) 100vw, 57rem"
             loading="lazy"
             alt="A team reviewing a website design on a tablet"
             className="aspect-[1024/568] w-[48rem] max-sm:mx-auto max-sm:w-full max-sm:max-w-full max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[57rem] md:-ml-4 lg:-ml-0"
