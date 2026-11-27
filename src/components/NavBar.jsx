@@ -1,8 +1,15 @@
 import { Link, useLocation } from "react-router-dom";
-import logo from "../assets/isw_icon.png";
+import logo from "../assets/isw_icon.webp";
 import { useRef, useState } from "react";
 import { Dialog } from "@headlessui/react";
-import { Bars3Icon } from "@heroicons/react/24/outline";
+import {
+  Bars3Icon,
+  BookOpenIcon,
+  ChatBubbleLeftRightIcon,
+  CurrencyDollarIcon,
+  HomeIcon,
+  WrenchScrewdriverIcon,
+} from "@heroicons/react/24/outline";
 
 function NavBar() {
   const [bannerVisible, setBannerVisible] = useState(true);
@@ -28,11 +35,11 @@ function NavBar() {
   };
 
   const NAV_LINKS = [
-    { name: "Home", to: "/" },
-    { name: "Services", to: "/services" },
-    { name: "Pricing", to: "/pricing" },
-    { name: "Our Story", to: "/about" },
-    { name: "Contact",to: "/connect" },
+    { name: "Home", to: "/", icon: HomeIcon },
+    { name: "Services", to: "/services", icon: WrenchScrewdriverIcon },
+    { name: "Pricing", to: "/pricing", icon: CurrencyDollarIcon },
+    { name: "Our Story", to: "/about", icon: BookOpenIcon },
+    { name: "Contact", to: "/connect", icon: ChatBubbleLeftRightIcon },
   ];
 
   return (
@@ -70,7 +77,7 @@ function NavBar() {
           <button
             ref={mobileMenuButtonRef}
             type="button"
-            className={`absolute right-4 top-1/2 mt-1 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-gray-300/60 bg-gray-200/50 text-gray-700 transition-colors hover:bg-gray-300/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A1DFF] lg:hidden ${
+            className={`absolute right-4 top-1/2 mt-1 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-gray-300/60 bg-gray-200/50 text-gray-700 transition-all duration-200 hover:bg-gray-300/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A1DFF] lg:hidden ${
               mobileMenuOpen ? "invisible" : ""
             }`}
             aria-hidden={mobileMenuOpen}
@@ -137,32 +144,43 @@ function NavBar() {
                 top: `${mobileMenuButtonPosition.top}px`,
                 left: `${mobileMenuButtonPosition.left}px`,
               }}
-              className="fixed z-[60] inline-flex h-10 w-10 items-center justify-center rounded-full border border-gray-300/60 bg-gray-200/50 text-gray-700 transition-colors hover:bg-gray-300/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A1DFF]"
+              aria-expanded="true"
+              className="fixed z-[60] inline-flex h-10 w-10 items-center justify-center rounded-full border border-gray-300/60 bg-gray-300/70 text-gray-700 shadow-inner ring-1 ring-gray-400/40 transition-all duration-200 hover:bg-gray-300/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A1DFF]"
               onClick={() => setMobileMenuOpen(false)}
             >
               <Bars3Icon className="h-6 w-6" aria-hidden="true" />
             </button>
           )}
           <Dialog.Panel
-            className={`bg-opacity-[0.11] backdrop-blur-xl drop-shadow-lg bg-slate-200 fixed max-w-[85%] max-h-[calc(100dvh-5rem)] top-16 right-4 z-50 w-full overflow-y-auto rounded-2xl px-6 py-3 sm:max-w-sm ${
+            className={`bg-opacity-[0.11] backdrop-blur-xl drop-shadow-lg bg-slate-200 fixed max-w-[85%] max-h-[calc(100dvh-5rem)] top-16 right-4 z-50 w-full overflow-y-auto rounded-2xl border border-gray-400/50 px-6 py-3 sm:max-w-sm ${
               isServicesPage ? "text-gray-900 " : "none"
             }`}
           >
             <div className="flow-root">
               <div className="-my-1 divide-y divide-gray-500/10">
                 <div className="space-y-2 py-1 montserrat-font">
-                  {NAV_LINKS.map((item) => (
-                    <Link
-                      key={item.name}
-                      to={item.to}
-                      className={`-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-100 ${
-                        isServicesPage ? "text-gray-900 hover:bg-gray-100" : ""
-                      }`}
-                      onClick={() => setMobileMenuOpen(false)}
-                    >
-                      {item.name}
-                    </Link>
-                  ))}
+                  {NAV_LINKS.map((item) => {
+                    const Icon = item.icon;
+
+                    return (
+                      <Link
+                        key={item.name}
+                        to={item.to}
+                        className={`-mx-3 flex items-center gap-x-3 rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-100 ${
+                          isServicesPage
+                            ? "text-gray-900 hover:bg-gray-100"
+                            : ""
+                        }`}
+                        onClick={() => setMobileMenuOpen(false)}
+                      >
+                        <Icon
+                          aria-hidden="true"
+                          className="h-5 w-5 shrink-0 text-[#8A1DFF]"
+                        />
+                        {item.name}
+                      </Link>
+                    );
+                  })}
                 </div>
                 {/* <div className="py-6">
                   <a
