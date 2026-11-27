@@ -8,6 +8,7 @@ import {
   ChatBubbleLeftRightIcon,
   CurrencyDollarIcon,
   HomeIcon,
+  SparklesIcon,
   WrenchScrewdriverIcon,
 } from "@heroicons/react/24/outline";
 
@@ -23,6 +24,7 @@ function NavBar() {
   const [headerContentWidth, setHeaderContentWidth] = useState(null);
   let location = useLocation();
   const isServicesPage = location.pathname === "/services";
+  const isFAQPage = location.pathname === "/faq";
 
   const openMobileMenu = () => {
     const buttonBounds = mobileMenuButtonRef.current.getBoundingClientRect();
@@ -39,8 +41,20 @@ function NavBar() {
     { name: "Services", to: "/services", icon: WrenchScrewdriverIcon },
     { name: "Pricing", to: "/pricing", icon: CurrencyDollarIcon },
     { name: "Our Story", to: "/about", icon: BookOpenIcon },
+    ...(!isFAQPage
+      ? [{ name: "FAQ AI", to: "/faq", icon: SparklesIcon }]
+      : []),
     { name: "Contact", to: "/connect", icon: ChatBubbleLeftRightIcon },
   ];
+
+  const renderNavLinkLabel = (name) =>
+    name === "FAQ AI" ? (
+      <>
+        FAQ <span className="faq-ai-gradient">AI</span>
+      </>
+    ) : (
+      name
+    );
 
   return (
     <div>
@@ -113,7 +127,7 @@ function NavBar() {
                 }
       `}
               >
-                {item.name}
+        {renderNavLinkLabel(item.name)}
               </Link>
             ))}
           </nav>
@@ -167,7 +181,7 @@ function NavBar() {
                           aria-hidden="true"
                           className="h-5 w-5 shrink-0 text-[#8A1DFF]"
                         />
-                        {item.name}
+                      {renderNavLinkLabel(item.name)}
                       </Link>
                     );
                   })}

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { SparklesIcon } from "@heroicons/react/24/outline";
 
 const pageTitles = [
   "Enhance Your Online Presence today.",
@@ -35,7 +36,7 @@ function Intro() {
             }}
           />
         </div>
-        <div className="mx-auto py-20 sm:py-20 lg:py-44 max-w-4xl">
+        <div className="mx-auto max-w-4xl pt-20 pb-12 sm:pt-20 sm:pb-12 lg:py-44">
           <div className="sm:mb-8 sm:flex sm:justify-center text-center">
             {/* <div className="max-sm:mb-6 relative flex flex-wrap justify-center items-center rounded-lg px-3 py-1 text-xs leading-6 text-white bg-gradient-to-r from-[#8A1DFF] to-[#6A1FCC]">
               
@@ -56,19 +57,19 @@ function Intro() {
                 Book now
               </Link>
             </div> */}
-            <div className="max-sm:mb-6 relative flex flex-wrap justify-center items-center rounded-lg px-3 py-1 text-xs leading-6 text-white bg-gradient-to-r from-[#7C3AED] to-[#4F46E5]">
+            <div className="max-sm:mb-6 relative flex flex-wrap justify-center items-center gap-x-3 rounded-lg px-3 py-1 text-xs leading-6 text-white bg-gradient-to-r from-[#7C3AED] to-[#4F46E5]">
               <p className="montserrat-font font-semibold">
-                Free Consultation · Talk to an expert and get started today
+                Free consultation
               </p>
               <Link
                 to="/connect"
-                className="font-normal text-yellow-400 max-sm:ml-0 ml-2 transform hover:scale-105 underline whitespace-nowrap"
+                className="whitespace-nowrap font-semibold text-white underline underline-offset-2 transition-transform hover:scale-105"
               >
                 <span
                   className="absolute inset-0 max-sm:mr-0"
                   aria-hidden="true"
                 />
-                Book now
+                Talk to an expert <span aria-hidden="true">&rarr;</span>
               </Link>
             </div>
 
@@ -114,6 +115,18 @@ function Intro() {
               >
                 Learn more <span aria-hidden="true">→</span>
               </Link> */}
+            </div>
+            <div className="mt-7 flex justify-center">
+              <Link
+                to="/faq"
+                className="faq-assistant-cta inline-flex items-center gap-2 rounded-full border border-[#8A1DFF]/40 bg-gradient-to-r from-[#F2E9FF] to-[#E9D5FF] px-5 py-3 text-sm font-semibold text-[#5A00CC] shadow-sm transition-all hover:from-[#E9D5FF] hover:to-[#D9C2FF] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8A1DFF]"
+              >
+                <SparklesIcon
+                  aria-hidden="true"
+                  className="relative z-10 h-4 w-4"
+                />
+                <span className="relative z-10">Try our FAQ assistant</span>
+              </Link>
             </div>
           </div>
         </div>

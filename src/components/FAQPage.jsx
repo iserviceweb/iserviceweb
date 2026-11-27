@@ -1,4 +1,10 @@
-import { useState } from "react";
+import {
+  cloneElement,
+  isValidElement,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { Link } from "react-router-dom";
 
 const FAQ_Answers = [
@@ -460,8 +466,266 @@ const FAQ_Answers = [
   },
 ];
 
+const FAQ_STOP_WORDS = new Set([
+  "a",
+  "about",
+  "am",
+  "an",
+  "and",
+  "are",
+  "as",
+  "at",
+  "be",
+  "can",
+  "could",
+  "do",
+  "does",
+  "for",
+  "from",
+  "get",
+  "how",
+  "i",
+  "in",
+  "is",
+  "it",
+  "me",
+  "my",
+  "of",
+  "on",
+  "or",
+  "our",
+  "please",
+  "the",
+  "this",
+  "to",
+  "we",
+  "what",
+  "when",
+  "where",
+  "which",
+  "who",
+  "with",
+  "you",
+  "your",
+]);
+
+const FAQ_SEARCH_ALIASES = {
+  cancel: "cancellation",
+  cancellations: "cancellation",
+  cost: "price",
+  costs: "price",
+  estimate: "price",
+  estimates: "price",
+  maintain: "maintenance",
+  maintaining: "maintenance",
+  maintained: "maintenance",
+  plans: "plan",
+  pricing: "price",
+  prices: "price",
+  quote: "price",
+  quotes: "price",
+  subscriptions: "subscription",
+  subscribe: "subscription",
+  updates: "update",
+  updating: "update",
+  websites: "website",
+};
+
+const getFAQSearchTokens = (text) =>
+  text
+    .toLowerCase()
+    .match(/[a-z0-9]+/g)
+    ?.filter((token) => token.length > 2 && !FAQ_STOP_WORDS.has(token)) || [];
+
+const canonicalizeFAQSearchToken = (token) =>
+  FAQ_SEARCH_ALIASES[token] || token;
+
+const getFAQAnswerText = (content) => {
+  if (typeof content === "string" || typeof content === "number") {
+    return String(content);
+  }
+
+  if (Array.isArray(content)) {
+    return content.map(getFAQAnswerText).join(" ");
+  }
+
+  if (content && typeof content === "object" && content.props) {
+    return getFAQAnswerText(content.props.children);
+  }
+
+  return "";
+};
+
+const countFAQAnswerCharacters = (content) => {
+  if (typeof content === "string" || typeof content === "number") {
+    return String(content).length;
+  }
+
+  if (Array.isArray(content)) {
+    return content.reduce(
+      (total, child) => total + countFAQAnswerCharacters(child),
+      0
+    );
+  }
+
+  return isValidElement(content)
+    ? countFAQAnswerCharacters(content.props.children)
+    : 0;
+};
+
+const revealFAQAnswer = (content, characterLimit) => {
+  if (typeof content === "string" || typeof content === "number") {
+    const text = String(content);
+    return {
+      node: text.slice(0, characterLimit),
+      remaining: Math.max(0, characterLimit - text.length),
+    };
+  }
+
+  if (Array.isArray(content)) {
+    let remaining = characterLimit;
+    const node = content.map((child) => {
+      const result = revealFAQAnswer(child, remaining);
+      remaining = result.remaining;
+      return result.node;
+    });
+    return { node, remaining };
+  }
+
+  if (!isValidElement(content)) {
+    return { node: null, remaining: characterLimit };
+  }
+
+  if (content.type === "br") {
+    return {
+      node: characterLimit > 0 ? content : null,
+      remaining: characterLimit,
+    };
+  }
+
+  const result = revealFAQAnswer(content.props.children, characterLimit);
+  if (countFAQAnswerCharacters(result.node) === 0) {
+    return { node: null, remaining: result.remaining };
+  }
+
+  const children = Array.isArray(result.node) ? result.node : [result.node];
+  return {
+    node: cloneElement(content, undefined, ...children),
+    remaining: result.remaining,
+  };
+};
+
+function TypedFAQAnswer({ answer }) {
+  const characterCount = countFAQAnswerCharacters(answer);
+  const [visibleCharacters, setVisibleCharacters] = useState(0);
+
+  useEffect(() => {
+    setVisibleCharacters(0);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setVisibleCharacters(characterCount);
+      return undefined;
+    }
+
+    if (characterCount === 0) return undefined;
+
+    const interval = window.setInterval(() => {
+      setVisibleCharacters((current) => {
+        const next = Math.min(current + 8, characterCount);
+        if (next === characterCount) window.clearInterval(interval);
+        return next;
+      });
+    }, 20);
+
+    return () => window.clearInterval(interval);
+  }, [answer, characterCount]);
+
+  return (
+    <div aria-live="off">
+      {revealFAQAnswer(answer, visibleCharacters).node}
+      {visibleCharacters < characterCount && (
+        <span
+          aria-hidden="true"
+          className="ml-0.5 inline-block h-4 w-0.5 translate-y-0.5 bg-[#8A1DFF] motion-safe:animate-pulse motion-reduce:animate-none"
+        />
+      )}
+    </div>
+  );
+}
+
+const findFAQMatches = (query) => {
+  const queryTokens = [...new Set(getFAQSearchTokens(query))];
+  if (queryTokens.length === 0) return [];
+
+  const matches = FAQ_Answers.flatMap((section) =>
+    section.questions.map((faq) => {
+      const questionTokens = new Set(getFAQSearchTokens(faq.question));
+      const answerTokens = new Set(
+        getFAQSearchTokens(getFAQAnswerText(faq.answer))
+      );
+      const sectionTokens = new Set(getFAQSearchTokens(section.title));
+      const canonicalQuestionTokens = new Set(
+        [...questionTokens].map(canonicalizeFAQSearchToken)
+      );
+      const canonicalAnswerTokens = new Set(
+        [...answerTokens].map(canonicalizeFAQSearchToken)
+      );
+      const canonicalSectionTokens = new Set(
+        [...sectionTokens].map(canonicalizeFAQSearchToken)
+      );
+      const questionMatches = queryTokens.filter((token) =>
+        questionTokens.has(token)
+      ).length;
+      const semanticQuestionMatches = queryTokens.filter((token) =>
+        canonicalQuestionTokens.has(canonicalizeFAQSearchToken(token))
+      ).length;
+      const answerMatches = queryTokens.filter((token) =>
+        answerTokens.has(token)
+      ).length;
+      const semanticAnswerMatches = queryTokens.filter((token) =>
+        canonicalAnswerTokens.has(canonicalizeFAQSearchToken(token))
+      ).length;
+      const sectionMatches = queryTokens.filter((token) =>
+        sectionTokens.has(token)
+      ).length;
+      const semanticSectionMatches = queryTokens.filter((token) =>
+        canonicalSectionTokens.has(canonicalizeFAQSearchToken(token))
+      ).length;
+
+      return {
+        ...faq,
+        score:
+          questionMatches * 4 +
+          semanticQuestionMatches * 1.5 +
+          answerMatches * 0.75 +
+          semanticAnswerMatches * 0.25 +
+          sectionMatches * 0.75 +
+          semanticSectionMatches * 0.25,
+      };
+    })
+  ).sort((first, second) => second.score - first.score);
+
+  const seenQuestions = new Set();
+  return matches
+    .filter((faq) => {
+      const key = faq.question.toLowerCase();
+      if (faq.score < 2 || seenQuestions.has(key)) return false;
+      seenQuestions.add(key);
+      return true;
+    })
+    .slice(0, 1);
+};
+
 function FAQPage() {
   const [expandedQuestion, setExpandedQuestion] = useState(null);
+  const [assistantQuery, setAssistantQuery] = useState("");
+  const [assistantResults, setAssistantResults] = useState(null);
+  const [assistantTyping, setAssistantTyping] = useState(false);
+  const assistantTimeoutRef = useRef(null);
+
+  useEffect(
+    () => () => window.clearTimeout(assistantTimeoutRef.current),
+    []
+  );
 
   const toggleFAQ = (questionText) => {
     // 2. Logic: If clicking the same one, close it. Otherwise, open the new one.
@@ -470,10 +734,26 @@ function FAQPage() {
     );
   };
 
+  const respondToQuestion = (question) => {
+    window.clearTimeout(assistantTimeoutRef.current);
+    setAssistantQuery(question);
+    setAssistantResults(null);
+    setAssistantTyping(true);
+    assistantTimeoutRef.current = window.setTimeout(() => {
+      setAssistantResults(findFAQMatches(question));
+      setAssistantTyping(false);
+    }, 250);
+  };
+
+  const handleAssistantSubmit = (event) => {
+    event.preventDefault();
+    respondToQuestion(assistantQuery);
+  };
+
   return (
     <>
-      <div className="relative isolate overflow-hidden bg-[#FBFCFD] px-6c lg:overflow-visible mx-auto max-w-4xl py-20 sm:py-20 lg:py-44 px-6 pt-12 lg:px-2 ">
-        <div className="mx-auto max-w-2xl py-20 sm:py-20 lg:py-44">
+      <div className="relative isolate overflow-hidden bg-[#FBFCFD] px-6 pt-20 lg:overflow-visible mx-auto max-w-4xl lg:px-2">
+        <div className="mx-auto max-w-2xl pt-20 pb-8">
           <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] leading-normal tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900 ">
             Everything you need to know.
           </h1>
@@ -489,6 +769,107 @@ function FAQPage() {
             </a>{" "}
           </p>
         </div>
+        <section className="mx-auto mt-8 max-w-2xl rounded-2xl border border-[#E7D7FF] bg-white p-5 shadow-sm sm:p-6">
+          <h2 className="text-xl font-semibold text-gray-900">
+            Ask our FAQ <span className="faq-ai-gradient">AI</span> assistant
+          </h2>
+          <p className="mt-2 text-sm leading-6 text-gray-600 montserrat-font">
+            Ask a question and get the closest answer from our published FAQs.
+          </p>
+          <form
+            className="mt-4 flex flex-col gap-3 sm:flex-row"
+            onSubmit={handleAssistantSubmit}
+          >
+            <label className="sr-only" htmlFor="faq-assistant-question">
+              Ask a question
+            </label>
+            <input
+              id="faq-assistant-question"
+              type="search"
+              value={assistantQuery}
+              onChange={(event) => {
+                window.clearTimeout(assistantTimeoutRef.current);
+                setAssistantTyping(false);
+                setAssistantResults(null);
+                setAssistantQuery(event.target.value);
+              }}
+              placeholder="Try “How do I manage my subscription?”"
+              className="min-w-0 flex-1 rounded-lg border border-gray-300 px-4 py-3 text-sm text-gray-900 shadow-sm focus:border-[#8A1DFF] focus:outline-none focus:ring-2 focus:ring-[#8A1DFF]/30 montserrat-font"
+            />
+            <button
+              type="submit"
+              className="rounded-lg bg-[#8A1DFF] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#6A1FCC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8A1DFF]"
+            >
+              Ask
+            </button>
+          </form>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {[
+              "What services do you offer?",
+              "How do I get a price estimate?",
+              "Can I cancel my subscription?",
+            ].map((question) => (
+              <button
+                key={question}
+                type="button"
+                onClick={() => respondToQuestion(question)}
+                className="rounded-full border border-[#D9C2FF] px-3 py-1.5 text-left text-xs text-[#5A00CC] transition-colors hover:bg-[#F6F0FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8A1DFF] montserrat-font"
+              >
+                {question}
+              </button>
+            ))}
+          </div>
+          {(assistantTyping || assistantResults !== null) && (
+            <div
+              className="mt-5 space-y-4 border-t border-gray-100 pt-4"
+              aria-live="polite"
+            >
+              {assistantTyping ? (
+                <div
+                  className="flex items-center gap-2 text-sm text-gray-600 montserrat-font"
+                  role="status"
+                >
+                  <span>Finding the closest answer</span>
+                  <span className="inline-flex gap-1" aria-hidden="true">
+                    {[0, 1, 2].map((dot) => (
+                      <span
+                        key={dot}
+                        className="h-1.5 w-1.5 rounded-full bg-[#8A1DFF] motion-safe:animate-pulse motion-reduce:animate-none"
+                      />
+                    ))}
+                  </span>
+                </div>
+              ) : assistantResults.length > 0 ? (
+                assistantResults.map((faq) => (
+                  <article
+                    key={faq.question}
+                    className="rounded-lg bg-[#FBFCFD] p-4 montserrat-font"
+                  >
+                    <h3 className="font-semibold text-gray-900">
+                      {faq.question}
+                    </h3>
+                    <div className="mt-2 text-sm leading-6 text-gray-700">
+                      <TypedFAQAnswer answer={faq.answer} />
+                    </div>
+                  </article>
+                ))
+              ) : (
+                <p className="text-sm leading-6 text-gray-700 montserrat-font">
+                  I couldn’t find a close match in these FAQs. Try keywords
+                  like pricing, maintenance, domain, subscription, or refund,
+                  or{" "}
+                  <Link
+                    to="/connect"
+                    className="font-semibold text-[#6A1FCC] underline"
+                  >
+                    contact us
+                  </Link>{" "}
+                  for help.
+                </p>
+              )}
+            </div>
+          )}
+        </section>
         <div className="mt-12 ">
           {FAQ_Answers.map((section, sectionIndex) => (
             <div key={sectionIndex} className="mb-12">
