@@ -148,7 +148,7 @@ function Testimonials() {
 function Testimonial({ quote, author, role, imageSrc, className = "" }) {
   return (
     <div
-      className={`bg-[#F4EEFF] border border-[#8A1DFF]/20 rounded-lg shadow-lg mx-auto mt-10 p-4 ${className}`}
+      className={`bg-[#F4EEFF] border border-[#8A1DFF]/20 rounded-lg shadow-lg mx-auto mt-10 p-4 max-sm:min-h-[18rem] ${className}`}
     >
       <figure className="sm:flex-col lg:flex-col justify-center">
         <blockquote className="text-center max-sm:text-[base] font-normal italic leading-8 text-gray-900 sm:text-xl sm:leading-9 montserrat-font sm:w-auto lg:w-full whitespace-normal ">
