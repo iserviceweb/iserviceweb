@@ -2,6 +2,41 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from "tailwindcss";
 
+const inlineStylesheetPlugin = () => ({
+  name: "inline-generated-stylesheet",
+  apply: "build",
+  enforce: "post",
+  generateBundle(_options, bundle) {
+    const html = bundle["index.html"];
+    if (!html || html.type !== "asset") return;
+
+    const cssAssets = Object.entries(bundle).filter(
+      ([fileName, asset]) => fileName.endsWith(".css") && asset.type === "asset",
+    );
+    const inlinedCss = new Set();
+
+    html.source = String(html.source).replace(
+      /<!--[\s\S]*?-->|<link\b(?=[^>]*\brel=["']stylesheet["'])[^>]*>/gi,
+      (tag) => {
+        if (tag.startsWith("<!--")) return tag;
+
+        const href = tag.match(/\bhref=["']([^"']+)["']/i)?.[1];
+        const cssAsset = cssAssets.find(([fileName]) => href?.endsWith(fileName));
+        if (!cssAsset) return tag;
+
+        inlinedCss.add(cssAsset[0]);
+        return `<style>${cssAsset[1].source}</style>`;
+      },
+    );
+
+    if (cssAssets.length > 0 && inlinedCss.size === 0) {
+      throw new Error("Could not find the generated stylesheet link to inline.");
+    }
+
+    inlinedCss.forEach((fileName) => delete bundle[fileName]);
+  },
+});
+
 // https://vitejs.dev/config/
 // export default defineConfig({
 //   plugins: [react(), tailwindcss()],
@@ -9,7 +44,7 @@ import tailwindcss from "tailwindcss";
 
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), inlineStylesheetPlugin()],
   build: {
     // This ensures your assets are cleared and rebuilt correctly
     emptyOutDir: true,
