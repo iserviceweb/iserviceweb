@@ -2,6 +2,59 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { XMarkIcon } from "@heroicons/react/20/solid";
 
+const GOOGLE_ANALYTICS_ID = "G-8HGXXBL4JG";
+const TIDIO_SCRIPT_ID = "tidio-widget-script";
+const TIDIO_SCRIPT_URL =
+  "https://code.tidio.co/9zhkgnkaoqpknf2n7lbesjbqblqcgtcz.js";
+
+const loadGoogleAnalytics = () => {
+  if (document.getElementById("google-analytics-script")) return;
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function gtag() {
+    window.dataLayer.push(arguments);
+  };
+  window.gtag("js", new Date());
+  window.gtag("config", GOOGLE_ANALYTICS_ID, {
+    cookie_prefix: "iserviceweb",
+    cookie_domain: "iserviceweb.io",
+    cookie_flags: "SameSite=None;Secure;Partitioned",
+  });
+
+  const script = document.createElement("script");
+  script.id = "google-analytics-script";
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ANALYTICS_ID}`;
+  document.head.appendChild(script);
+};
+
+const loadTidio = () => {
+  if (document.getElementById(TIDIO_SCRIPT_ID)) return;
+
+  const script = document.createElement("script");
+  script.id = TIDIO_SCRIPT_ID;
+  script.async = true;
+  script.src = TIDIO_SCRIPT_URL;
+  document.body.appendChild(script);
+};
+
+const deferTidioUntilInteraction = () => {
+  const events = ["pointerdown", "keydown", "scroll"];
+  const loadAfterInteraction = () => {
+    events.forEach((event) =>
+      window.removeEventListener(event, loadAfterInteraction),
+    );
+    loadTidio();
+  };
+
+  events.forEach((event) =>
+    window.addEventListener(event, loadAfterInteraction, {
+      once: true,
+      passive: true,
+    }),
+  );
+};
+
 const CookieConsentBanner = () => {
   const [bannerVisible, setBannerVisible] = useState(true);
 
@@ -21,6 +74,8 @@ const CookieConsentBanner = () => {
 
       if (cookies.userAcceptedCookies) {
         setBannerVisible(false);
+        loadGoogleAnalytics();
+        deferTidioUntilInteraction();
       }
   
   }, []); // The empty dependency array ensures that this effect runs only once when the component mounts.
@@ -29,6 +84,8 @@ const CookieConsentBanner = () => {
     const expirationDate = new Date();
     expirationDate.setHours(expirationDate.getHours() + 1);
   document.cookie = `userAcceptedCookies=true; expires=${expirationDate.toUTCString()}; path=/`;
+    loadGoogleAnalytics();
+    deferTidioUntilInteraction();
     // console.log("Cookies accepted");
     setBannerVisible(false);
   };
