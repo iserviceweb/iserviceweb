@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from "tailwindcss";
 
 const inlineStylesheetPlugin = () => ({
-  name: "inline-generated-stylesheet",
+  name: "inline-generated-stylesheet-and-preload-entry",
   apply: "build",
   enforce: "post",
   generateBundle(_options, bundle) {
@@ -33,6 +33,17 @@ const inlineStylesheetPlugin = () => ({
       throw new Error("Could not find the generated stylesheet link to inline.");
     }
 
+    const htmlSource = String(html.source);
+    const entryScriptTag = htmlSource
+      .replace(/<!--[\s\S]*?-->/g, "")
+      .match(/<script\b[^>]*\btype=["']module["'][^>]*>/i)?.[0];
+    const entryScriptSrc = entryScriptTag?.match(/\bsrc=["']([^"']+)["']/i)?.[1];
+    if (!entryScriptSrc) {
+      throw new Error("Could not find the generated module entry script to preload.");
+    }
+
+    const entryPreload = `<link rel="modulepreload" crossorigin href="${entryScriptSrc}">`;
+    html.source = htmlSource.replace(entryScriptTag, `${entryPreload}\n${entryScriptTag}`);
     inlinedCss.forEach((fileName) => delete bundle[fileName]);
   },
 });
