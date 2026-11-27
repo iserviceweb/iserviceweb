@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import logo from "../assets/isw_icon.webp";
+import logo from "../assets/isw_icon_small.webp";
 import { useRef, useState } from "react";
 import { Dialog } from "@headlessui/react";
 import {
