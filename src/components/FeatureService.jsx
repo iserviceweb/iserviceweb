@@ -66,7 +66,8 @@ function FeatureService() {
           <img
             src={ui_work}
             srcSet={`${ui_work_small} 640w, ${ui_work} 1024w`}
-            sizes="(max-width: 639px) 100vw, 57rem"
+            sizes="auto, (max-width: 639px) 100vw, 57rem"
+            loading="lazy"
             alt="A team reviewing a website design on a tablet"
             className="w-[48rem] max-sm:mx-auto max-sm:w-full max-sm:max-w-full max-w-none rounded-xl shadow-xl ring-1 ring-gray-400/10 sm:w-[57rem] md:-ml-4 lg:-ml-0"
             width={1024}
