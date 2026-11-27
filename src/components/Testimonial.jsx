@@ -1,12 +1,12 @@
-import contractor from "../assets/contractor.png";
-import developer from "../assets/developer.png";
-import freelancer from "../assets/freelancer.png";
-import freelancer2 from "../assets/freelancer2.png";
-import marketing from "../assets/marketing.png";
-import owner from "../assets/owner.png";
-import entrepreneur from "../assets/entrepreneur.png";
-import creative from "../assets/creative.png";
-import startup from "../assets/startup.png";  
+import contractor from "../assets/contractor.webp";
+import developer from "../assets/developer.webp";
+import freelancer from "../assets/freelancer.webp";
+import freelancer2 from "../assets/freelancer2.webp";
+import marketing from "../assets/marketing.webp";
+import owner from "../assets/owner.webp";
+import entrepreneur from "../assets/entrepreneur.webp";
+import creative from "../assets/creative.webp";
+import startup from "../assets/startup.webp";
 import { useEffect, useState } from "react";
 
 function Testimonials() {
