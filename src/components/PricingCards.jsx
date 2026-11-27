@@ -36,7 +36,7 @@ function PricingCards({ monthlyPrice }) {
       <div className="relative isolate overflow-hidden bg-blend-hue">
         <img
           // src="https://images.unsplash.com/photo-1568515387631-8b650bbcdb90?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-          src="https://images.unsplash.com/photo-1556220079-4f707a952005?q=20&w=1100&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+          src="https://images.unsplash.com/photo-1556220079-4f707a952005?q=10&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
           alt="NYC Vessel Interior"
           fetchpriority="high"
           className="absolute inset-0 -z-10 h-full w-full object-cover md:object-center opacity-90"
