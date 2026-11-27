@@ -316,7 +316,7 @@ function PricingCards({ monthlyPrice }) {
         <div className="relative z-10 mx-6 py-4 mb-10 flex justify-center">
           <Link
             to="/connect"
-            className="w-full max-w-5xl text-center rounded-2xl bg-[#8a1dff] max-sm:px-4 max-sm:py-4 px-8 py-5 text-xl font-semibold text-white shadow-lg hover:bg-[#6f16cc] transition-all duration-300 montserrat-font max-sm:text-[1rem]"
+            className="w-full max-w-xl text-center rounded-2xl bg-[#8a1dff] max-sm:px-4 max-sm:py-4 px-8 py-5 text-xl font-semibold text-white shadow-lg hover:bg-[#6f16cc] transition-all duration-300 montserrat-font max-sm:text-[1rem]"
           >
             Need a Custom Website Built? Get a Quote
           </Link>

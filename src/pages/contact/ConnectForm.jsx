@@ -61,7 +61,7 @@ function ConnectForm({
 
   return (
     <form onSubmit={handleSaveDraft} className="isolate px-6 lg:px-8">
-      <div className="overflow-hidden mx-auto mt-16 max-w-5xl max-sm:px-2">
+      <div className="overflow-hidden mx-auto mt-8 max-w-5xl max-sm:px-2">
         <div className=" sm:p-6">
           <div className="grid gap-6">
             <div className="col-span-6 sm:col-span-3 ">

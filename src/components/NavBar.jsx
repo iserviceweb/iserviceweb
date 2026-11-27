@@ -46,7 +46,7 @@ function NavBar() {
     <div>
       <header className="absolute inset-x-0 top-0 z-50">
         <div
-          className={`relative flex items-center justify-center bg-opacity-50 py-2 backdrop-blur-xl lg:flex-1 ${
+          className={`relative flex items-center justify-start bg-opacity-50 px-4 py-2 backdrop-blur-xl md:justify-between md:px-8 ${
             isServicesPage
               ? " bg-opacity-[0.11] backdrop-blur-xl drop-shadow-lg"
               : "none"
@@ -58,26 +58,28 @@ function NavBar() {
           }
         >
           <span className="sr-only">iserviceweb</span>
-          <Link to="/" className="-m-1.5 p-1.5">
-            <img
-              className={`max-sm:h-6 max-sm:w-6 h-8 w-8 ${
-                isServicesPage ? "rounded-full" : "none"
+          <div className="flex items-center md:flex-1">
+            <Link to="/" className="-m-1.5 p-1.5">
+              <img
+                className={`max-sm:h-6 max-sm:w-6 h-8 w-8 ${
+                  isServicesPage ? "rounded-full" : "none"
+                }`}
+                src={logo}
+                alt="iserviceweb"
+              />
+            </Link>
+            <h1
+              className={`p-2 max-sm:text-lg text-2xl text-center text-[#030303] zen-dots-font font-bold ${
+                isServicesPage ? "none " : "none"
               }`}
-              src={logo}
-              alt="iserviceweb"
-            />
-          </Link>
-          <h1
-            className={`p-2 max-sm:text-lg text-2xl text-center text-[#030303] montserrat-font font-bold ${
-              isServicesPage ? "none " : "none"
-            }`}
-          >
-            iserviceweb
-          </h1>
+            >
+              iserviceweb
+            </h1>
+          </div>
           <button
             ref={mobileMenuButtonRef}
             type="button"
-            className={`absolute right-4 top-1/2 mt-1 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-gray-300/60 bg-gray-200/50 text-gray-700 transition-all duration-200 hover:bg-gray-300/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A1DFF] lg:hidden ${
+            className={`absolute right-4 top-1/2 mt-1 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-gray-300/60 bg-gray-200/50 text-gray-700 transition-all duration-200 hover:bg-gray-300/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A1DFF] md:hidden ${
               mobileMenuOpen ? "invisible" : ""
             }`}
             aria-hidden={mobileMenuOpen}
@@ -94,13 +96,10 @@ function NavBar() {
               }`}
             />
           </button>
-        </div>
-        <nav
-          className="flex items-center justify-between px-4 py-0 lg:px-8 lg:py-6"
-          aria-label="Global"
-        >
-          <div className="flex lg:flex-1"></div>
-          <div className="hidden lg:flex lg:gap-x-4 montserrat-font">
+          <nav
+            className="hidden items-center gap-x-4 montserrat-font md:flex"
+            aria-label="Global"
+          >
             {NAV_LINKS.map((item) => (
               <Link
                 key={item.name}
@@ -117,21 +116,12 @@ function NavBar() {
                 {item.name}
               </Link>
             ))}
-          </div>
-
-          <div className="hidden lg:flex lg:flex-1 lg:justify-end">
-            {/* <a
-              to="#"
-              className="text-sm font-semibold leading-6 text-gray-900"
-            >
-              Log in <span aria-hidden="true">&rarr;</span>
-            </a> */}
-          </div>
-        </nav>
+          </nav>
+        </div>
 
         <Dialog
           as="div"
-          className="lg:hidden"
+          className="md:hidden"
           open={mobileMenuOpen}
           onClose={setMobileMenuOpen}
         >

@@ -175,9 +175,6 @@ function ServiceScope() {
               width={1536}
               height={1024}
             />
-            <figcaption className="text-center text-sm  mt-2">
-              Digital illustration of website maintenance workflow
-            </figcaption>
           </figure>
 
           <section className="mt-12 montserrat-font">
