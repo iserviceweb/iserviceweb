@@ -115,7 +115,7 @@ const CookieConsentBanner = () => {
               We use cookies to improve your experience.{" "}
               <Link
                 to="/privacy"
-                className="text-[#8A1DFF] hover:underline hover:text-[#6A1FCC]"
+                className="font-semibold text-[#5A00CC] underline underline-offset-2 hover:text-[#4A0FAF]"
               >
                 Details
               </Link>
@@ -125,7 +125,7 @@ const CookieConsentBanner = () => {
               website.{" "}
               <Link
                 to="/privacy"
-                className="text-[#8A1DFF] hover:underline hover:text-[#6A1FCC]"
+                className="font-semibold text-[#5A00CC] underline underline-offset-2 hover:text-[#4A0FAF]"
               >
                 Read cookies policies
               </Link>
