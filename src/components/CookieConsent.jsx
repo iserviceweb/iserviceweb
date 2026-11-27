@@ -48,24 +48,35 @@ const CookieConsentBanner = () => {
   return (
     <>
       {bannerVisible && (
-        <section className="fixed max-w-md p-4 mx-auto bg-[#F9F5FF] border border-gray-200 dark:bg-gray-800 max-sm:m-3 sm:left-12 bottom-16 rounded-2xl drop-shadow-2xl">
-          <h2 className="font-semibold text-gray-800 dark:text-white">
+        <section className="fixed z-[60] bottom-3 left-3 right-3 max-w-md p-3 mx-auto bg-[#F9F5FF] border border-gray-200 dark:bg-gray-800 sm:left-12 sm:right-auto sm:p-4 sm:bottom-16 rounded-2xl drop-shadow-2xl">
+          <h2 className="pr-7 text-sm font-semibold text-gray-800 dark:text-white">
             🥠 Cookie Notice
           </h2>
 
-          <p className="mt-4 text-sm text-gray-600 dark:text-gray-300 montserrat-font ">
-            We use cookies to ensure that we give you the best experience on our
-            website.{" "}
-            <Link
-              to="/privacy"
-              className="text-[#8A1DFF] hover:underline hover:text-[#6A1FCC]"
-            >
-              Read cookies policies
-            </Link>
-            .
+          <p className="mt-2 text-xs leading-5 text-gray-600 dark:text-gray-300 montserrat-font sm:mt-4 sm:text-sm">
+            <span className="sm:hidden">
+              We use cookies to improve your experience.{" "}
+              <Link
+                to="/privacy"
+                className="text-[#8A1DFF] hover:underline hover:text-[#6A1FCC]"
+              >
+                Details
+              </Link>
+            </span>
+            <span className="hidden sm:inline">
+              We use cookies to ensure that we give you the best experience on our
+              website.{" "}
+              <Link
+                to="/privacy"
+                className="text-[#8A1DFF] hover:underline hover:text-[#6A1FCC]"
+              >
+                Read cookies policies
+              </Link>
+              .
+            </span>
           </p>
 
-          <div className="flex max-sm:justify-center items-center justify-between mt-4 gap-x-4 shrink-0 flex-row-reverse">
+          <div className="flex items-center justify-end mt-3 gap-x-4 shrink-0 flex-row-reverse sm:justify-between sm:mt-4">
             <div className="flex gap-x-4">
               <button
                 className="text-xs bg-[#8A1DFF] font-medium rounded-lg hover:bg-[#6A1FCC] text-white px-4 py-2.5 duration-300 transition-colors focus:outline-none"
