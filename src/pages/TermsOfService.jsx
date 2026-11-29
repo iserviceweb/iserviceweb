@@ -204,9 +204,9 @@ function TermsOfServices() {
                       {" "}
                       <a
                         className="text-[#8A1DFF] underline decoration-[#8A1DFF] underline-offset-2 hover:text-[#6A1FCC]"
-                        href="mailto:contact@iserviceweb.io"
+                        href="mailto:support@iserviceweb.io"
                       >
-                        Email: contact@iserviceweb.io
+                        Email: support@iserviceweb.io
                       </a>
                     </li>
                   </ul>{" "}
@@ -385,9 +385,9 @@ function TermsOfServices() {
                 support team at{" "}
                 <a
                   className="text-[#8A1DFF] underline decoration-[#8A1DFF] underline-offset-2 hover:text-[#6A1FCC]"
-                  href="mailto:contact@iserviceweb.io"
+                  href="mailto:support@iserviceweb.io"
                 >
-                  contact@iserviceweb.io
+                  support@iserviceweb.io
                 </a>
                 {". "}When contacting us, be prepared to describe your dispute
                 in detail to help us understand the issue better.
@@ -442,9 +442,9 @@ function TermsOfServices() {
                   submitted by email to{" "}
                   <a
                     className="text-[#8A1DFF] underline decoration-[#8A1DFF] underline-offset-2 hover:text-[#6A1FCC]"
-                    href="mailto:contact@iserviceweb.io"
+                    href="mailto:support@iserviceweb.io"
                   >
-                    contact@iserviceweb.io
+                    support@iserviceweb.io
                   </a>{" "}
                   and include sufficient detail to allow for proper review and
                   response.
@@ -528,9 +528,9 @@ function TermsOfServices() {
                   If you encounter accessibility issues, contact us at{" "}
                   <a
                     className="text-[#8A1DFF] underline decoration-[#8A1DFF] underline-offset-2 hover:text-[#6A1FCC]"
-                    href="mailto:contact@iserviceweb.io"
+                    href="mailto:support@iserviceweb.io"
                   >
-                    contact@iserviceweb.io
+                    support@iserviceweb.io
                   </a>
                   , and we will make reasonable efforts to ensure a seamless
                   experience.
@@ -619,9 +619,9 @@ function TermsOfServices() {
                 <p>
                   <a
                     className="text-[#8A1DFF] underline decoration-[#8A1DFF] underline-offset-2 hover:text-[#6A1FCC]"
-                    href="mailto:contact@iserviceweb.io"
+                    href="mailto:support@iserviceweb.io"
                   >
-                    contact@iserviceweb.io
+                    support@iserviceweb.io
                   </a>
                 </p>
 

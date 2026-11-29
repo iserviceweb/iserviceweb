@@ -266,10 +266,10 @@ const FAQ_Answers = [
             <br />
             To request a refund within the eligible window, contact us at{" "}
             <a
-              href="mailto:contact@iserviceweb.io"
+              href="mailto:support@iserviceweb.io"
               className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
             >
-              contact@iserviceweb.io
+              support@iserviceweb.io
             </a>{" "}
             refunds, when approved, are issued to the original payment method
             and processed according to Stripe’s billing timelines.
