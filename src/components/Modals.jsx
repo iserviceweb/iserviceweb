@@ -1,10 +1,13 @@
 import { Fragment, useRef, useState } from "react";
-import { Dialog, DialogPanel,DialogTitle, Transition } from "@headlessui/react";
+import {
+  Dialog,
+  DialogPanel,
+  DialogTitle,
+  Transition,
+} from "@headlessui/react";
 import { CheckCircleIcon } from "@heroicons/react/24/outline";
 
-export default function Example() {
-  const [open, setOpen] = useState(true);
-
+export default function Modals({ open, setOpen }) {
   const cancelButtonRef = useRef(null);
 
   return (

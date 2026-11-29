@@ -1,314 +1,110 @@
-import { Link } from 'react-router-dom'
+import { Link } from "react-router-dom";
 
-
-function ConnectFormDraft({handleSubmit, initialDetails}) {
+function ConnectFormDraft({ handleSubmit, formData }) {
   return (
-    <form onSubmit={handleSubmit} className="isolate lg:px-8">
-      <div className="overflow-hidden mx-auto mt-5 max-w-5xl max-sm:px-2">
-        <div className=" sm:p-6">
+    <form onSubmit={handleSubmit} className="isolate">
+      <div className="overflow-hidden mx-auto mt-2 max-w-5xl">
+        <div className="sm:p-6 bg-white rounded-xl border border-gray-100 shadow-sm">
           <div className="grid gap-6">
-            <div className="col-span-6 sm:col-span-3 ">
+            <div className="col-span-6 ">
               <div className="col-span-6">
                 <label
                   htmlFor="selected-service"
-                  className="truncate block text-sm max-sm:text-xs font-normal leading-6 text-gray-900 "
+                  className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1"
                 >
-                  Service Options{" "}
-                  <span className="required-field text-red-700">*</span>
+                  Service Selected
                 </label>
-                <select
-                  value={initialDetails.selectedService}
-                  readOnly
-                  disabled
-                  id="selected-service"
-                  autoComplete="off"
-                  className="truncate mt-2 block w-full rounded-md border border-gray-300 border-1 pr-3.5 pl-3 py-2 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 montserrat-font bg-transparent bg-none max-sm:text-xs text-gray-900  montserrat-font "
-                >
-                  {/* <option value="selected-service">
-                    {initialDetails.selectedService}
-                  </option> */}
-                  <option value={initialDetails.selectedService}>
-                    {initialDetails.selectedService}
-                  </option>
-                </select>
+                <div className="p-3 bg-gray-50 rounded-md border border-gray-200 text-sm font-semibold text-gray-900 montserrat-font">
+                  {formData.selectedService}
+                </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-6">
+              <div className="grid grid-cols-2 gap-6 mt-4">
                 <div>
                   <label
                     htmlFor="first-name"
-                    className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-2"
+                    className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1"
                   >
-                    First name{" "}
-                    <span className="required-field text-red-700">*</span>
+                    First name
                   </label>
-
-                  <input
-                    required
-                    value={initialDetails.name}
-                    readOnly
-                    disabled
-                    type="text"
-                    name="first-name"
-                    id="first-name"
-                    placeholder="N/A"
-                    autoComplete="given-name"
-                    className="truncate mt-2 block w-full rounded-md border border-gray-300 border-1 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
-                  />
+                  <div className="p-3 bg-gray-50 rounded-md border border-gray-200 text-sm text-gray-900 montserrat-font">
+                    {formData.name || "N/A"}
+                  </div>
                 </div>
                 <div className="col-span-1">
                   <label
                     htmlFor="last-name"
-                    className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-2"
+                    className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1"
                   >
                     Last name
                   </label>
-                  <input
-                    value={initialDetails.last}
-                    readOnly
-                    disabled
-                    required
-                    type="text"
-                    name="last-name"
-                    id="last-name"
-                    placeholder="N/A"
-                    autoComplete="family-name"
-                    className="truncate mt-2 block w-full rounded-md border-1 border border-gray-300 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
-                  />
-                </div>
-              </div>
-
-              {/* Phone number & Email Start */}
-
-              <div>
-                <label
-                  htmlFor="email-address"
-                  className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-3 "
-                >
-                  Email address{" "}
-                  <span className="required-field text-red-700">*</span>
-                </label>
-                <input
-                  value={initialDetails.email}
-                  readOnly
-                  disabled
-                  required
-                  type="text"
-                  name="email-address"
-                  id="email-address"
-                  placeholder="N/A"
-                  autoComplete="email"
-                  className="truncate mt-2 block w-full rounded-md border-1 border border-gray-300 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="phone-number"
-                  className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-3"
-                >
-                  Phone Number {""}
-                  <span className="required-field text-red-700">*</span>
-                </label>
-                <div className="relative mt-2.5">
-                  <div className="absolute inset-y-0 flex items-center">
-                    <select
-                      id="country"
-                      name="country"
-                      value={initialDetails.country}
-                      readOnly
-                      disabled
-                      autoComplete="off"
-                      className=" h-full rounded-md border-0 bg-transparent bg-none py-0 pl-3.5 pr-2 text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm max-sm:text-xs montserrat-font"
-                    >
-                      <option value="US">US</option>
-                      <option value="CA">CA</option>
-                      <option value="EU">EU</option>
-                    </select>
+                  <div className="p-3 bg-gray-50 rounded-md border border-gray-200 text-sm text-gray-900 montserrat-font">
+                    {formData.last || "N/A"}
                   </div>
-                  <input
-                    value={initialDetails.phone}
-                    readOnly
-                    disabled
-                    type="tel"
-                    name="phone-number"
-                    id="phone-number"
-                    placeholder="N/A"
-                    autoComplete="tel"
-                    className="truncate montserrat-font block w-full rounded-md border border-1 border-gray-300 px-3.5 py-2 pl-20 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 max-sm:text-xs montserrat-font"
-                  />
                 </div>
               </div>
 
-              {/* Business Name */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                <div>
+                  <label
+                    htmlFor="email-address"
+                    className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1"
+                  >
+                    Email address
+                  </label>
+                  <div className="p-3 bg-gray-50 rounded-md border border-gray-200 text-sm text-gray-900 montserrat-font truncate">
+                    {formData.email || "N/A"}
+                  </div>
+                </div>
 
-              {/* <label
-                htmlFor="company"
-                className="block text-sm max-sm:text-xs font-normal leading-6 text-gray-900 mt-3 "
-              >
-                Business Name
-              </label>
-              <input
-                value={initialDetails.company}
-                readOnly
-                disabled
-                required
-                type="text"
-                name="company"
-                id="company"
-                autoComplete="off"
-                placeholder="N/A"
-                className="truncate mt-2 block w-full rounded-md border border-gray-300 border-1 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
-              /> */}
+                <div>
+                  <label
+                    htmlFor="phone-number"
+                    className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1"
+                  >
+                    Phone Number
+                  </label>
+                  <div className="p-3 bg-gray-50 rounded-md border border-gray-200 text-sm text-gray-900 montserrat-font">
+                    {formData.country} {formData.phone || "N/A"}
+                  </div>
+                </div>
+              </div>
 
-              {/* Project Examples */}
-
-              {/* <div className="col-span-6 sm:col-span-3">
+              <div className="mt-4">
                 <label
-                  htmlFor="project-examples"
-                  className="block text-sm max-sm:text-xs font-normal leading-6 text-gray-900 mt-3"
+                  htmlFor="service-details"
+                  className="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1"
                 >
-                  Project Examples{" "}
+                  Project Details
                 </label>
-                <input
-                  value={initialDetails.examples}
-                  readOnly
-                  disabled
-                  type="text"
-                  name="project-examples"
-                  id="project-examples"
-                  autoComplete="url"
-                  placeholder="N/A"
-                  className="truncate mt-2 block w-full rounded-md border-1 border border-gray-300 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
-                />
-              </div> */}
-
-              {/* Budget Range */}
-
-              {/* <div className="col-span-6 sm:col-span-3">
-                <div>
-                  <label
-                    htmlFor="budget"
-                    className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-3"
-                  >
-                    Budget Range{" "}
-                    <span className="required-field text-red-700">*</span>
-                  </label>
-                  <input
-                    value={initialDetails.budget}
-                    readOnly
-                    disabled
-                    type="text"
-                    name="budget"
-                    id="budget"
-                    autoComplete="off"
-                    placeholder="N/A"
-                    className="truncate mt-2 block w-full rounded-md border-1 border border-gray-300 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
-                  />
+                <div className="p-3 bg-gray-50 rounded-md border border-gray-200 text-sm text-gray-900 montserrat-font whitespace-pre-wrap min-h-[100px]">
+                  {formData.message || "N/A"}
                 </div>
-              </div> */}
-
-              {/* Project Timeline & Prefered contact start*/}
-              {/* 
-              <div className="col-span-6 sm:col-span-3 grid grid-cols-2 gap-3">
-                <div>
-                  <label
-                    htmlFor="project-timeline"
-                    className="truncate block text-sm max-sm:text-xs font-normal leading-6 text-gray-900 mt-3"
-                  >
-                    Timeline{" "}
-                    <span className="required-field text-red-700">*</span>
-                  </label>
-                  <input
-                    value={initialDetails.timeline}
-                    readOnly
-                    disabled
-                    type="text"
-                    name="project-timeline"
-                    id="project-timeline"
-                    autoComplete="off"
-                    placeholder="N/A"
-                    className="truncate mt-2 block w-full rounded-md border-1 border border-gray-300 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="preferred-contact"
-                    className="truncate max-sm:text-xs block text-sm font-normal leading-6 text-gray-900 mt-3"
-                  >
-                    Contact
-                  </label>
-                  <input
-                    value={initialDetails.preferredContact}
-                    readOnly
-                    disabled
-                    type="text"
-                    name="preferred-contact"
-                    id="preferred-contact"
-                    autoComplete="off"
-                    placeholder="N/A"
-                    className="truncate mt-2 block w-full rounded-md border-1 border border-gray-300 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
-                  />
-                </div>
-              </div> */}
-
-              {/* Project Timeline & Prefered contact end*/}
-
-              <label
-                htmlFor="service-details"
-                className="block max-sm:text-xs text-sm font-normal leading-6 text-gray-900 mt-3"
-              >
-                Details
-                <span className="required-field text-red-700"> *</span>
-              </label>
-              <div className="mt-2.5 shadow-md sm:col-span-2">
-                <textarea
-                  value={initialDetails.message}
-                  readOnly
-                  disabled
-                  required
-                  type="text"
-                  name="service-details"
-                  id="service-details"
-                  autoComplete="off"
-                  placeholder="N/A"
-                  className="block w-full rounded-md border-1 border border-gray-300 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 max-sm:text-xs sm:text-sm sm:leading-6 montserrat-font"
-                  cols="0"
-                  rows="5"
-                  maxLength="280"
-                />
               </div>
             </div>
           </div>
-          {/* Step 3: Checkbox for privacy policy */}
-          <div className="col-span-6 mt-6">
-            <label className="flex items-center ">
-              <input
-                type="checkbox"
-                id="privacyPolicyCheckbox"
-                name="privacyPolicyCheckbox"
-                autoComplete="off"
-                disabled
-                checked={initialDetails.privacyPolicyChecked}
-                className="truncate form-checkbox h-5 w-5 accent-emerald-400"
-              />
-              <span className="ml-2  max-sm:text-xs text-sm text-gray-900">
-                By selecting this, you agree to our{" "}
-                <Link className="text-[#8A1DFF] max-sm:text-xs" to="/privacy">
-                  privacy policy.
-                </Link>
-              </span>
-            </label>
+
+          <div className="col-span-6 mt-6 flex items-center gap-2 p-3 bg-emerald-50 rounded-lg border border-emerald-100">
+            <div
+              className={`h-2 w-2 rounded-full ${formData.privacyPolicyChecked ? "bg-emerald-500" : "bg-red-500"}`}
+            ></div>
+            <span className="text-xs text-gray-600 font-medium montserrat-font">
+              {formData.privacyPolicyChecked
+                ? "Privacy Policy Agreed"
+                : "Privacy Policy NOT Agreed"}
+            </span>
           </div>
-          {/* <CardElement /> */}
-          <div className="mt-10">
+
+          <div className="mt-8">
             <button
               type="submit"
-              // onClick={handleSubmit}
-              className="block w-4/6 mx-auto rounded-md px-3.5 py-2.5 text-center text-sm font-normal text-white shadow-sm bg-[#8A1DFF] hover:bg-[#6A1FCC]"
+              className="block w-full rounded-full px-8 py-4 text-center text-base font-bold text-white shadow-xl bg-[#8A1DFF] hover:bg-[#6A1FCC] transition-all hover:scale-[1.02] active:scale-95"
             >
-              Submit
+              Confirm & Send Message
             </button>
+            <p className="mt-4 text-center text-xs text-gray-400 montserrat-font">
+              Secure submission via encrypted connection
+            </p>
           </div>
         </div>
       </div>
@@ -316,4 +112,4 @@ function ConnectFormDraft({handleSubmit, initialDetails}) {
   );
 }
 
-export default ConnectFormDraft
+export default ConnectFormDraft;
