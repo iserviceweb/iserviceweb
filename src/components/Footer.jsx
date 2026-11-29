@@ -47,7 +47,7 @@ function Footer() {
                 </li>
                 <li className="mb-4">
                   <Link to="/terms" className="hover:underline">
-                    {isMobile ? <p>Terms</p> : <p>Term of Services</p>}
+                    {isMobile ? <p>Terms</p> : <p>Terms of Service</p>}
                   </Link>
                 </li>
               </ul>

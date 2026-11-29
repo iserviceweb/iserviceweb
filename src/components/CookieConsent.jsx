@@ -72,11 +72,13 @@ const CookieConsentBanner = () => {
     const cookies = getCookies();
     // console.log("Cookies:", cookies);
 
-      if (cookies.userAcceptedCookies) {
-        setBannerVisible(false);
-        loadGoogleAnalytics();
-        deferTidioUntilInteraction();
-      }
+    if (cookies.userAcceptedCookies) {
+      setBannerVisible(false);
+      loadGoogleAnalytics();
+      deferTidioUntilInteraction();
+    } else if (cookies.userDeclinedCookies) {
+      setBannerVisible(false);
+    }
   
   }, []); // The empty dependency array ensures that this effect runs only once when the component mounts.
 
@@ -90,8 +92,7 @@ const CookieConsentBanner = () => {
     setBannerVisible(false);
   };
   const handleClose = () => {
-    // Trigger the same action as accepting cookies
-    handleAccept();
+    handleDecline();
   };
 
   const handleDecline = () => {
