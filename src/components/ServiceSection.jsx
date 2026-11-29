@@ -1,185 +1,190 @@
 import brand_ui from "../assets/brand_ui.png";
 import brand_hero from "../assets/brand_hero.png";
 import { Link } from "react-router-dom";
-import { InformationCircleIcon,} from "@heroicons/react/20/solid";
-import { useState,useRef, useEffect} from "react";
+import { InformationCircleIcon } from "@heroicons/react/20/solid";
+import { useState, useRef, useEffect } from "react";
 
-
-const info = [
-  "Keep your website current with design tweaks, content updates, and feature improvements. We make sure your site stays fresh and effective",
-  "Diagnose and resolve website issues, enhance load times, and ensure smooth functionality across all devices",
-  "Verify that your website performs flawlessly on desktops, tablets, and mobile devices, maintaining usability and design integrity",
-  "Protect your website with regular CMS updates, plugin maintenance, and security checks",
-  "Manage domain connections, transfers, and professional email setups We also provide guidance on hosting configurations",
-  "Evaluate your current website, identify areas for improvement, and develop tailored strategies to enhance performance and user experience",
-  "Maintain open communication, answer your questions, and guide you through updates or website improvements",
+const SERVICES = [
+  {
+    name: "Troubleshooting & Performance Optimization",
+    description:
+      "Diagnose and resolve website issues, enhance load times, and ensure smooth functionality across all devices.",
+  },
+  {
+    name: "Responsive & Functional Design Checks",
+    description:
+      "Verify that your website performs flawlessly on desktops, tablets, and mobile devices, maintaining usability and design integrity.",
+  },
+  {
+    name: "Website Maintenance & Updates",
+    description:
+      "Keep your website current with design tweaks, content updates, and feature improvements. We make sure your site stays fresh and effective.",
+  },
+  {
+    name: "Security & CMS Management",
+    description:
+      "Protect your website with regular CMS updates, plugin maintenance, and security checks.",
+  },
+  {
+    name: "Domain & Hosting Support",
+    description:
+      "Manage domain connections, transfers, and professional email setups. We also provide guidance on hosting configurations.",
+  },
+  {
+    name: "Consultation & Strategy",
+    description:
+      "Evaluate your current website, identify areas for improvement, and develop tailored strategies to enhance performance and user experience.",
+  },
+  {
+    name: "Client Support",
+    description:
+      "Maintain open communication, answer your questions, and guide you through updates or website improvements.",
+  },
 ];
 
-const product = {
-  name: "Keep Your Website Running Smoothly",
-  title: "Services",
-  breadcrumbs: [{ name: " Home " }],
-  images: [
-    {
-      src: brand_ui,
-      alt: "Full Home Screen",
-    },
-    {
-      src: brand_hero,
-      alt: "Modern hero video on webpage",
-    },
-  ],
-  services: [
-    "Troubleshooting & Performance Optimization",
-    "Responsive & Functional Design Checks",
-    "Website Maintenance & Updates",
-    "Security & CMS Management",
-    "Domain & Hosting Support",
-    "Consultation & Strategy",
-    "Client Support",
-  ],
-  details: (
-    <p>
-      Interested in keeping your website running smoothly and up-to-date? We
-      specialize in maintaining, updating, and improving existing websites to
-      ensure they stay functional, secure, and optimized.{" "}
-      <a
-        href="#/service-scope"
-        className="text-[#8A1DFF] hover:text-[#6A1FCC] font-semibold"
-      >
-        See our full service scope
-      </a>{" "}
-      or contact us for a personalized plan tailored to your website’s needs.
-    </p>
-  ),
-};
-
-
-
+const IMAGES = [
+  {
+    src: brand_ui,
+    alt: "Full Home Screen",
+  },
+  {
+    src: brand_hero,
+    alt: "Modern hero video on webpage",
+  },
+];
 
 function ServiceSection() {
-
-
-  const [hoverService, setHoverService] = useState(null);
-
-  const popupRef = useRef(null);
+  const [openServiceIndex, setOpenServiceIndex] = useState(null);
+  const activeItemRef = useRef(null);
 
   useEffect(() => {
+    if (openServiceIndex === null) return;
+
     function handleOutside(e) {
-      if (popupRef.current && !popupRef.current.contains(e.target)) {
-        setHoverService(null);
+      if (activeItemRef.current && !activeItemRef.current.contains(e.target)) {
+        setOpenServiceIndex(null);
       }
     }
 
+    function handleKeyDown(e) {
+      if (e.key === "Escape") {
+        setOpenServiceIndex(null);
+      }
+    }
+
+    const closeOnScroll = () => setOpenServiceIndex(null);
+
     document.addEventListener("mousedown", handleOutside);
     document.addEventListener("touchstart", handleOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("scroll", closeOnScroll, { passive: true });
 
     return () => {
       document.removeEventListener("mousedown", handleOutside);
       document.removeEventListener("touchstart", handleOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("scroll", closeOnScroll);
     };
-  }, []);
-
-useEffect(() => {
-  if (!hoverService) return;
-
-  const closeOnScroll = () => setHoverService(null);
-  window.addEventListener("scroll", closeOnScroll, { passive: true });
-
-  return () => window.removeEventListener("scroll", closeOnScroll);
-}, [hoverService]);
-
+  }, [openServiceIndex]);
 
   return (
     <div className="bg-[#FBFCFD]">
       <div className="pt-6">
         <nav aria-label="Breadcrumb">
-          <ol
-            role="list"
-            className="mx-auto flex max-w-2xl items-center space-x-2 px-4 sm:px-6 lg:max-w-7xl lg:px-8"
-          >
-            {product.breadcrumbs.map((breadcrumb) => (
-              <li key={breadcrumb.name}>
-                <div className="flex items-center montserrat-font">
-                  <p className="mr-2 text-sm font-medium text-gray-900">
-                    {breadcrumb.name}
-                  </p>
-                  <svg
-                    width={16}
-                    height={20}
-                    viewBox="0 0 16 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                    className="h-5 w-4 text-gray-300"
-                  >
-                    <path d="M5.697 4.34L8.98 16.532h1.327L7.025 4.341H5.697z" />
-                  </svg>
-                </div>
-              </li>
-            ))}
-            <li className="text-sm ">
-              <p className="font-medium text-gray-500">{product.title}</p>
+          <ol className="mx-auto flex max-w-2xl items-center space-x-2 px-4 sm:px-6 lg:max-w-7xl lg:px-8 montserrat-font">
+            <li>
+              <div className="flex items-center">
+                <Link
+                  to="/"
+                  className="mr-2 text-sm font-medium text-gray-900 hover:text-[#6A1FCC] hover:underline"
+                >
+                  Home
+                </Link>
+                <svg
+                  width={16}
+                  height={20}
+                  viewBox="0 0 16 20"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  className="h-5 w-4 text-gray-300"
+                >
+                  <path d="M5.697 4.34L8.98 16.532h1.327L7.025 4.341H5.697z" />
+                </svg>
+              </div>
+            </li>
+            <li className="text-sm" aria-current="page">
+              <span className="font-medium text-gray-500">Services</span>
             </li>
           </ol>
         </nav>
 
         {/* Image gallery */}
-
-        <div className="mx-auto mt-6 max-w-2xl sm:px-6 lg:grid lg:max-w-7xl lg:grid-cols-2 lg:gap-x-8 lg:px-8">
-          <div className="aspect-h-4 aspect-w-3 hidden overflow-hidden rounded-lg lg:block shadow-lg ">
+        <div className="mx-auto mt-6 max-w-2xl px-4 sm:px-6 lg:grid lg:max-w-7xl lg:grid-cols-2 lg:gap-x-8 lg:px-8">
+          <div className="overflow-hidden rounded-lg shadow-lg">
             <img
-              src={product.images[0].src}
-              alt={product.images[0].alt}
-              className=""
+              src={IMAGES[0].src}
+              alt={IMAGES[0].alt}
+              className="h-full w-full object-cover"
             />
           </div>
-          <div className="hidden lg:grid lg:grid-cols-1 lg:gap-y-8">
-            <div className="aspect-h-4 aspect-w-3 hidden overflow-hidden rounded-lg lg:block shadow-lg">
-              <img
-                src={product.images[1].src}
-                alt={product.images[1].alt}
-                className=""
-              />
-            </div>
+          <div className="hidden overflow-hidden rounded-lg shadow-lg lg:block">
+            <img
+              src={IMAGES[1].src}
+              alt={IMAGES[1].alt}
+              className="h-full w-full object-cover"
+            />
           </div>
         </div>
 
-        {/* Product info */}
+        {/* Service info */}
         <div className="mx-auto max-w-2xl px-4 pb-16 pt-10 sm:px-6 lg:grid lg:max-w-7xl lg:grid-cols-3 lg:grid-rows-[auto,auto,1fr] lg:gap-x-8 lg:px-8 lg:pb-24 lg:pt-16">
           <div className="lg:col-span-2 lg:border-r lg:border-gray-200 lg:pr-8">
-            <h1 className="text-2xl font-normal tracking-tight text-gray-900 sm:text-3xl">
-              {product.name}
-            </h1>
+            <h2 className="text-2xl font-normal tracking-tight text-gray-900 sm:text-3xl">
+              Keep Your Website Running Smoothly
+            </h2>
           </div>
 
           <div className="mt-4 lg:row-span-3 lg:mt-0">
-            <div className="mt-6">
-              <div className="mt-4 space-y-6 montserrat-font">
-                <p className="text-sm text-gray-600 font-thin">
-                  {product.details}
-                </p>
-              </div>
+            <div className="mt-6 space-y-6 montserrat-font">
+              <p className="text-sm leading-6 text-gray-600">
+                Interested in keeping your website running smoothly and
+                up-to-date? We specialize in maintaining, updating, and
+                improving existing websites to ensure they stay functional,
+                secure, and optimized.{" "}
+                <Link
+                  to="/service-scope"
+                  className="font-semibold text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline"
+                >
+                  See our full service scope
+                </Link>{" "}
+                or{" "}
+                <Link
+                  to="/connect"
+                  className="font-semibold text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline"
+                >
+                  contact us
+                </Link>{" "}
+                for a personalized plan tailored to your website’s needs.
+              </p>
             </div>
 
-            <form className="mt-10">
+            <div className="mt-10">
               <Link
                 to="/pricing"
-                className="mt-10 flex w-full items-center justify-center rounded-md border border-transparent bg-[#8A1DFF] px-8 py-3 text-base font-medium text-white hover:bg-[#6A1FCC] focus:outline-none focus:ring-2 focus:ring-[#8A1DFF] focus:ring-offset-2"
+                className="flex w-full items-center justify-center rounded-md border border-transparent bg-[#8A1DFF] px-8 py-3 text-base font-medium text-white transition-colors hover:bg-[#6A1FCC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A1DFF] focus-visible:ring-offset-2 montserrat-font"
               >
-                view our prices
+                View Our Prices
               </Link>
-            </form>
+            </div>
           </div>
 
-          <div className="py-10 lg:col-span-2 lg:col-start-1 lg:border-r lg:border-gray-200 lg:pb-16 lg:pr-8 lg:pt-6 ">
-            {/* Description  */}
-
+          <div className="py-10 lg:col-span-2 lg:col-start-1 lg:border-r lg:border-gray-200 lg:pb-16 lg:pr-8 lg:pt-6">
             <div className="space-y-6">
-              <p className="font-normal text-gray-500 montserrat-font">
+              <p className="font-normal text-gray-600 montserrat-font">
                 Need a new website? We can help with that too —{" "}
                 <Link
                   to="/connect"
-                  className="text-[#8a1dff] underline hover:underline focus:underline font-medium"
+                  className="font-medium text-[#8a1dff] underline hover:text-[#6A1FCC] focus:underline"
                 >
                   contact us
                 </Link>{" "}
@@ -188,37 +193,52 @@ useEffect(() => {
             </div>
 
             <div className="mt-10">
-              <h2 className="text-base font-medium text-gray-900 montserrat-font">
-                {" "}
+              <h3 className="text-base font-medium text-gray-900 montserrat-font">
                 Services We Specialize In
-              </h2>
+              </h3>
 
               <div className="mt-4 montserrat-font">
                 <ul className="space-y-2 px-8 max-sm:px-2 text-sm">
-                  {product.services.map((service, index) => (
-                    <li
-                      key={service}
-                      className="text-gray-400 flex justify-between items-center relative"
-                    >
-                      <span className="text-gray-600">{service}</span>
+                  {SERVICES.map((service, index) => {
+                    const isOpen = openServiceIndex === index;
+                    return (
+                      <li
+                        key={service.name}
+                        ref={isOpen ? activeItemRef : null}
+                        className="relative flex items-center justify-between text-gray-600"
+                      >
+                        <span>{service.name}</span>
 
-                      <InformationCircleIcon
-                        className="ml-2 h-5 w-5 flex-shrink-0  text-[#8A1DFF] hover:text-[#6A1FCC]"
-                        onClick={() =>
-                          setHoverService(hoverService === index ? null : index)
-                        }
-                      />
-                      {hoverService === index && (
-                        <div
-                          ref={popupRef}
-                          className="absolute opacity-95 bg-[#F2E9FF] p-2 text-sm rounded shadow-md max-w-xs text-[#1C1C1E] z-10 border-l-2 border-[#8A1DFF] "
+                        <button
+                          type="button"
+                          aria-label={`More info about ${service.name}`}
+                          aria-expanded={isOpen}
+                          onClick={() =>
+                            setOpenServiceIndex(isOpen ? null : index)
+                          }
+                          className="ml-2 shrink-0 rounded-full p-0.5 text-[#8A1DFF] transition-colors hover:text-[#6A1FCC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A1DFF]"
                         >
-                          <p className="font-semibold">{service}:</p>{" "}
-                          {info[index]}
-                        </div>
-                      )}
-                    </li>
-                  ))}
+                          <InformationCircleIcon
+                            aria-hidden="true"
+                            className="h-5 w-5"
+                          />
+                        </button>
+
+                        {isOpen && (
+                          <div
+                            role="region"
+                            aria-label={service.name}
+                            className="absolute right-0 top-full z-20 mt-2 w-72 max-w-[calc(100vw-3rem)] rounded border-l-2 border-[#8A1DFF] bg-[#F2E9FF] p-3 text-sm text-[#1C1C1E] shadow-md"
+                          >
+                            <p className="font-semibold">{service.name}:</p>
+                            <p className="mt-1 text-xs leading-5 text-gray-800">
+                              {service.description}
+                            </p>
+                          </div>
+                        )}
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             </div>
