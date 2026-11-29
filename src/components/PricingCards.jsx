@@ -204,59 +204,22 @@ function PricingCards({ monthlyPrice }) {
             ))}
           </div>
 
+        </div>
+
+        <div className="mt-5 flex items-center justify-center gap-5" aria-label="Pricing plan navigation">
           <button
             type="button"
-            onClick={() =>
-              setActivePlanIndex((index) => Math.max(0, index - 1))
-            }
+            onClick={() => setActivePlanIndex((index) => Math.max(0, index - 1))}
             aria-label="Previous pricing plan"
-            className="absolute top-[75%] left-6 -translate-y-1/2 rounded-full bg-slate-300/50 p-1 text-black shadow-lg backdrop-blur-lg hover:bg-slate-400/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A1DFF]"
+            disabled={activePlanIndex === 0}
+            className="rounded-full bg-white/10 p-2 text-white shadow-sm backdrop-blur-sm transition-colors hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth={2}
-              stroke="currentColor"
-              aria-hidden="true"
-              className="h-8 w-8 max-sm:h-6 max-sm:w-6"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M15 19l-7-7 7-7"
-              />
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" className="h-5 w-5">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
             </svg>
           </button>
 
-          <button
-            type="button"
-            onClick={() =>
-              setActivePlanIndex((index) =>
-                Math.min(PRICING_DATA.length - 1, index + 1),
-              )
-            }
-            aria-label="Next pricing plan"
-            className="absolute top-[75%] right-6 -translate-y-1/2 rounded-full bg-slate-300/50 p-1 text-black shadow-lg backdrop-blur-lg hover:bg-slate-400/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A1DFF]"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth={2}
-              stroke="currentColor"
-              aria-hidden="true"
-              className="h-8 w-8 max-sm:h-6 max-sm:w-6"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M9 5l7 7-7 7"
-              />
-            </svg>
-          </button>
-
-          <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 flex gap-2">
+          <div className="flex items-center gap-3" aria-label="Choose a pricing plan">
             {PRICING_DATA.map((data, index) => (
               <button
                 key={data.name}
@@ -264,14 +227,26 @@ function PricingCards({ monthlyPrice }) {
                 aria-label={`Go to ${data.name}`}
                 aria-current={activePlanIndex === index ? "true" : undefined}
                 onClick={() => setActivePlanIndex(index)}
-                className={`h-1 rounded-full cursor-pointer transition-all ${
+                className={`h-3 w-3 rounded-full cursor-pointer transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#061741] ${
                   activePlanIndex === index
-                    ? "w-8 bg-white"
-                    : "w-4 bg-white/50"
+                    ? "scale-110 bg-white"
+                    : "bg-white/50 hover:bg-white/80"
                 }`}
               />
             ))}
           </div>
+
+          <button
+            type="button"
+            onClick={() => setActivePlanIndex((index) => Math.min(PRICING_DATA.length - 1, index + 1))}
+            aria-label="Next pricing plan"
+            disabled={activePlanIndex === PRICING_DATA.length - 1}
+            className="rounded-full bg-white/10 p-2 text-white shadow-sm backdrop-blur-sm transition-colors hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" className="h-5 w-5">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
         </div>
       </div>
 
