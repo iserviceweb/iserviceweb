@@ -77,13 +77,11 @@ function NavBar() {
                 alt="iserviceweb"
               />
             </Link>
-            <h1
-              className={`p-2 max-sm:text-lg text-2xl text-center text-[#030303] zen-dots-font font-bold ${
-                isServicesPage ? "none " : "none"
-              }`}
+            <span
+              className="p-2 max-sm:text-lg text-2xl text-center text-[#030303] zen-dots-font font-bold"
             >
               iserviceweb
-            </h1>
+            </span>
           </div>
           <button
             ref={mobileMenuButtonRef}
