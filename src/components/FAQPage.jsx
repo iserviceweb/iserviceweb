@@ -4,6 +4,7 @@ import {
   useEffect,
   useRef,
   useState,
+  useMemo,
 } from "react";
 import { Link } from "react-router-dom";
 
@@ -531,6 +532,25 @@ const FAQ_SEARCH_ALIASES = {
   websites: "website",
 };
 
+const FAQ_SUGGESTED_QUESTIONS = [
+  "What services do you offer?",
+  "How do I get a price estimate?",
+  "Can I cancel my subscription?",
+  "What is iServiceWeb?",
+  "How do you keep my website running efficiently?",
+  "What services are included in domain transfers?",
+  "How does iServiceWeb handle website creation?",
+  "What level of support is included with my plan?",
+  "How can I manage my subscription, payment method, or plan?",
+  "Can I switch from monthly to yearly billing?",
+  "How do I update my credit card or payment method?",
+  "How to book a Free Consultation",
+  "How can I contact iServiceWeb with a question?",
+  "Are hosting and domain services included in the pricing?",
+  "Can iServiceWeb help with website updates?",
+  "What is iServiceWeb's Refund Policy?",
+];
+
 const getFAQSearchTokens = (text) =>
   text
     .toLowerCase()
@@ -721,6 +741,12 @@ function FAQPage() {
   const [assistantResults, setAssistantResults] = useState(null);
   const [assistantTyping, setAssistantTyping] = useState(false);
   const assistantTimeoutRef = useRef(null);
+  const [suggestedQuestions, setSuggestedQuestions] = useState([]);
+
+  useEffect(() => {
+    const shuffle = [...FAQ_SUGGESTED_QUESTIONS].sort(() => Math.random() - 0.5);
+    setSuggestedQuestions(shuffle.slice(0, 3));
+  }, []);
 
   useEffect(
     () => () => window.clearTimeout(assistantTimeoutRef.current),
@@ -804,11 +830,7 @@ function FAQPage() {
             </button>
           </form>
           <div className="mt-4 flex flex-wrap gap-2">
-            {[
-              "What services do you offer?",
-              "How do I get a price estimate?",
-              "Can I cancel my subscription?",
-            ].map((question) => (
+            {suggestedQuestions.map((question) => (
               <button
                 key={question}
                 type="button"

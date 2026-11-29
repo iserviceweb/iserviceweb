@@ -193,7 +193,7 @@ function Connect() {
 
   return (
     <>
-      <div className=" text-center isolate px-6 pt-12  lg:px-8 relative  sm:pt-32  ">
+      <div className=" text-center isolate px-6 pt-20 lg:px-8 relative  ">
         <ConnectIntro />
       </div>
       <div className="bg-[#FBFCFD] isolate">

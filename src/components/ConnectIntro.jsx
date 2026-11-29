@@ -32,8 +32,8 @@ function ConnectIntro() {
         />
       </div>
 
-      <div className="pt-20 pb-8 lg:px-44 relative isolate">
-        <div className="mx-auto max-w-4xl  ">
+      <div className="pt-20 pb-8 relative isolate">
+        <div className="mx-auto max-w-2xl  ">
           <h2 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900">
             Start a Conversation
           </h2>
