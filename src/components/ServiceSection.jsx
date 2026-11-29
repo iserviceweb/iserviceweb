@@ -1,5 +1,5 @@
 import autoRepairWebsite from "../assets/Auto_Repair_Website.png";
-import autoRepairWebsiteRedesign from "../assets/Auto_Repair_website_2.jpeg";
+import autoRepairWebsiteRedesign from "../assets/Auto_Repair_website_2.png";
 import { Link } from "react-router-dom";
 import { InformationCircleIcon } from "@heroicons/react/20/solid";
 import { useState, useRef, useEffect } from "react";
@@ -134,7 +134,7 @@ function ServiceSection() {
                 className={`aspect-square overflow-hidden rounded-lg shadow-lg ${
                   index === 0
                     ? "border border-gray-400/50 bg-slate-200 bg-opacity-[0.11] backdrop-blur-xl"
-                    : "bg-gray-100"
+                    : "border border-gray-500/50 bg-slate-300 bg-opacity-[0.18] backdrop-blur-xl"
                 }`}
               >
                 <img
