@@ -202,11 +202,12 @@ function TermsOfServices() {
                   <ul className="list-disc ml-6">
                     <li>
                       {" "}
+                      Email: {" "}
                       <a
                         className="text-[#8A1DFF] underline decoration-[#8A1DFF] underline-offset-2 hover:text-[#6A1FCC]"
                         href="mailto:support@iserviceweb.io"
                       >
-                        Email: support@iserviceweb.io
+                        support@iserviceweb.io
                       </a>
                     </li>
                   </ul>{" "}
