@@ -15,10 +15,11 @@ function ConnectForm({ formData, errors, handleChange, handleSaveDraft }) {
   return (
     <form onSubmit={handleSaveDraft} className="isolate px-6 lg:px-8">
       <div className="overflow-hidden mx-auto mt-8 max-w-5xl max-sm:px-2">
-        <div className=" sm:p-6">
-          <div className="grid gap-6">
-            <div className="col-span-6 sm:col-span-3 ">
-              <div className="col-span-6">
+<div className=" sm:p-6">
+              <p className="text-sm text-gray-600 mb-6 montserrat-font text-center">All fields are required</p>
+              <div className="grid gap-6">
+              <div className="col-span-6 sm:col-span-3 ">
+                <div className="col-span-6">
                 <label
                   htmlFor="selected-service"
                   className="truncate block text-sm max-sm:text-xs leading-6 text-gray-900 montserrat-font font-semibold"
@@ -31,7 +32,13 @@ function ConnectForm({ formData, errors, handleChange, handleSaveDraft }) {
                   name="selectedService"
                   id="selected-service"
                   autoComplete="off"
-                  className="truncate mt-2 block w-full rounded-md border border-gray-300 border-1 pr-3.5 pl-3 py-2 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 montserrat-font bg-transparent bg-none max-sm:text-xs text-gray-900  montserrat-font "
+                  className="truncate mt-2 block w-full rounded-md border border-gray-300 border-1 pr-10 pl-3 py-2 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 montserrat-font bg-transparent bg-none max-sm:text-xs text-gray-900  montserrat-font appearance-none"
+                  style={{
+                    backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E")`,
+                    backgroundSize: '1.25rem 1.25rem',
+                    backgroundPosition: 'right 0.75rem center',
+                    backgroundRepeat: 'no-repeat'
+                  }}
                 >
                   <option value="General Question">General Question</option>
 
@@ -54,8 +61,7 @@ function ConnectForm({ formData, errors, handleChange, handleSaveDraft }) {
                     htmlFor="first-name"
                     className="block max-sm:text-xs text-sm leading-6 text-gray-900 mt-2 montserrat-font font-semibold"
                   >
-                    First name{" "}
-                    <span className="required-field text-red-700">*</span>
+                    First name
                   </label>
 
                   <input
@@ -80,8 +86,7 @@ function ConnectForm({ formData, errors, handleChange, handleSaveDraft }) {
                     htmlFor="last-name"
                     className="block max-sm:text-xs text-sm leading-6 text-gray-900 mt-2 montserrat-font font-semibold"
                   >
-                    Last name{" "}
-                    <span className="required-field text-red-700">*</span>
+                    Last name
                   </label>
                   <input
                     name="last"
@@ -109,8 +114,7 @@ function ConnectForm({ formData, errors, handleChange, handleSaveDraft }) {
                   htmlFor="email-address"
                   className="block max-sm:text-xs text-sm leading-6 text-gray-900 mt-2 montserrat-font font-semibold"
                 >
-                  Email address{" "}
-                  <span className="required-field text-red-700">*</span>
+                  Email address
                 </label>
                 <input
                   name="email"
@@ -136,8 +140,7 @@ function ConnectForm({ formData, errors, handleChange, handleSaveDraft }) {
                     htmlFor="phone-number"
                     className="block max-sm:text-xs text-sm leading-6 text-gray-900 mt-2 montserrat-font font-semibold"
                   >
-                    Phone Number{" "}
-                    <span className="required-field text-red-700">*</span>
+                    Phone Number
                   </label>
                   <div className="relative mt-2.5">
                     <div className="absolute inset-y-0 flex items-center">
@@ -150,7 +153,13 @@ function ConnectForm({ formData, errors, handleChange, handleSaveDraft }) {
                         name="country"
                         value={formData.country}
                         autoComplete="off"
-                        className=" h-full rounded-md border-0 bg-transparent bg-none py-0 pl-3.5 pr-2 text-gray-700 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm max-sm:text-xs montserrat-font"
+                        className=" h-full rounded-md border-0 bg-transparent bg-none py-0 pl-3.5 pr-8 text-gray-700 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm max-sm:text-xs montserrat-font appearance-none"
+                        style={{
+                          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E")`,
+                          backgroundSize: '1rem 1rem',
+                          backgroundPosition: 'right 0.5rem center',
+                          backgroundRepeat: 'no-repeat'
+                        }}
                       >
                         <option value="US">US</option>
                         <option value="CA">CA</option>
@@ -181,7 +190,6 @@ function ConnectForm({ formData, errors, handleChange, handleSaveDraft }) {
                 className="block max-sm:text-xs text-sm leading-6 text-gray-900 mt-3 montserrat-font font-semibold"
               >
                 Details
-                <span className="required-field text-red-700"> *</span>
               </label>
               <div className="mt-2.5 shadow-md sm:col-span-2">
                 <textarea

@@ -61,11 +61,22 @@ function Connect() {
     }
   }, [formData.selectedService, navigation]);
 
+  const formatPhone = (value) => {
+    const digits = value.replace(/\D/g, '').slice(0, 10);
+    if (digits.length <= 3) return digits;
+    if (digits.length <= 6) return `(${digits.slice(0, 3)}) ${digits.slice(3)}`;
+    return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+  };
+
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
+    let formattedValue = value;
+    if (name === 'phone' && type !== 'checkbox') {
+      formattedValue = formatPhone(value);
+    }
     setFormData((prev) => ({
       ...prev,
-      [name]: type === "checkbox" ? checked : value,
+      [name]: type === "checkbox" ? checked : formattedValue,
     }));
   };
 
