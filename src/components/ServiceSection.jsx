@@ -1,5 +1,5 @@
-import brand_ui from "../assets/brand_ui.png";
-import brand_hero from "../assets/brand_hero.png";
+import autoRepairWebsite from "../assets/Auto_Repair_Website.png";
+import autoRepairWebsiteRedesign from "../assets/Auto_Repair_website_2.jpeg";
 import { Link } from "react-router-dom";
 import { InformationCircleIcon } from "@heroicons/react/20/solid";
 import { useState, useRef, useEffect } from "react";
@@ -44,12 +44,14 @@ const SERVICES = [
 
 const IMAGES = [
   {
-    src: brand_ui,
-    alt: "Full Home Screen",
+    src: autoRepairWebsite,
+    label: "Before",
+    alt: "Outdated auto repair website with crowded banners and sidebars",
   },
   {
-    src: brand_hero,
-    alt: "Modern hero video on webpage",
+    src: autoRepairWebsiteRedesign,
+    label: "After",
+    alt: "Redesigned auto repair website with a clean black and yellow layout",
   },
 ];
 
@@ -120,20 +122,29 @@ function ServiceSection() {
 
         {/* Image gallery */}
         <div className="mx-auto mt-6 max-w-2xl px-4 sm:px-6 lg:grid lg:max-w-7xl lg:grid-cols-2 lg:gap-x-8 lg:px-8">
-          <div className="overflow-hidden rounded-lg shadow-lg">
-            <img
-              src={IMAGES[0].src}
-              alt={IMAGES[0].alt}
-              className="h-full w-full object-cover"
-            />
-          </div>
-          <div className="hidden overflow-hidden rounded-lg shadow-lg lg:block">
-            <img
-              src={IMAGES[1].src}
-              alt={IMAGES[1].alt}
-              className="h-full w-full object-cover"
-            />
-          </div>
+          {IMAGES.map((image, index) => (
+            <figure
+              key={image.label}
+              className={`${index === 0 ? "hidden lg:block" : ""}`}
+            >
+              <figcaption className="mb-2 text-sm font-semibold uppercase tracking-wide text-gray-600 montserrat-font">
+                {image.label}
+              </figcaption>
+              <div
+                className={`aspect-square overflow-hidden rounded-lg shadow-lg ${
+                  index === 0
+                    ? "border border-gray-400/50 bg-slate-200 bg-opacity-[0.11] backdrop-blur-xl"
+                    : "bg-gray-100"
+                }`}
+              >
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  className="h-full w-full object-contain"
+                />
+              </div>
+            </figure>
+          ))}
         </div>
 
         {/* Service info */}
