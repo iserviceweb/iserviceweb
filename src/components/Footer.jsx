@@ -135,6 +135,7 @@ function Footer() {
           </span>
           <a
             target="_blank"
+            rel="noopener noreferrer"
             href="https://www.linkedin.com/company/iserviceweb"
             className="text-gray-700 dark:text-gray-300 text-sm max-sm:text-[.7rem]"
           >

@@ -13,11 +13,6 @@ import {
 } from "@heroicons/react/24/outline";
 
 function NavBar() {
-  const [bannerVisible, setBannerVisible] = useState(true);
-
-  // const handleCloseBanner = () => {
-  //   setBannerVisible(false);
-  // };
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const mobileMenuButtonRef = useRef(null);
   const [mobileMenuButtonPosition, setMobileMenuButtonPosition] = useState(null);

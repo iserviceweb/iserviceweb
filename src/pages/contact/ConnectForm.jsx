@@ -1,4 +1,3 @@
-import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 
 const SERVICE_OPTIONS = [
@@ -23,41 +22,15 @@ function ConnectForm({
   setEmail,
   message,
   setMessage,
-  company,
-  setCompany,
   country,
   setCountry,
   phone,
   setPhone,
-  budget,
-  setBudget,
-  timeline,
-  setTimeline,
-  examples,
-  setExamples,
-  preferredContact,
-  setPreferedContact,
   selectedService,
   setSelectedService,
   privacyPolicyChecked,
   setPrivacyPolicyChecked,
 }) {
-  const [isSmallScreen, setIsSmallScreen] = useState(window.innerWidth < 640);
-  // const [selectedService, setSelectedService] = useState("");
-
-  useEffect(() => {
-    const handleResize = () => {
-      setIsSmallScreen(window.innerWidth < 640);
-    };
-
-    // Add event listener for window resize
-    window.addEventListener("resize", handleResize);
-
-    // Clean up the event listener when the component unmounts
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
 
   return (
     <form onSubmit={handleSaveDraft} className="isolate px-6 lg:px-8">

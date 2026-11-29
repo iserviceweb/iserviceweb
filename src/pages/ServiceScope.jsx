@@ -160,7 +160,7 @@ function ServiceScope() {
                 >
                   contact us
                 </a>{" "}
-                and select <strong>"Custom Website Build"</strong> to schedule a
+                and select <strong>&quot;Custom Website Build&quot;</strong> to schedule a
                 discovery call and receive a detailed proposal tailored to your
                 business goals.
               </p>
@@ -230,9 +230,9 @@ function ServiceScope() {
                 creations, or complex third-party integrations.
               </li>
               <li>
-                <strong>Defining a "Task":</strong> Maintenance tasks refer to
+                <strong>Defining a &quot;Task&quot;:</strong> Maintenance tasks refer to
                 discrete updates (text changes, image swaps, or CSS tweaks) that
-                fit within your plan's allocated time.
+                fit within your plan&apos;s allocated time.
               </li>
               <li>
                 <strong>Platform Migrations:</strong> Moving to a new CMS,
@@ -254,7 +254,7 @@ function ServiceScope() {
               </li>
               <li>
                 <strong>Project vs. Maintenance:</strong> Any request exceeding
-                the scope of "routine maintenance" or your plan's allotted time
+                the scope of &quot;routine maintenance&quot; or your plan&apos;s allotted time
                 will be quoted as a separate project or billed at an hourly
                 rate.
               </li>

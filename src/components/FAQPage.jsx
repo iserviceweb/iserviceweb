@@ -452,13 +452,13 @@ const FAQ_Answers = [
         question: "How can I contact iServiceWeb with a question?",
         answer: (
           <>
-            "To ask a general question, click the{" "}
+            &quot;To ask a general question, click the{" "}
             <a href="#/connect" className="text-[#8A1DFF] hover:underline">
               Contact Us{" "}
             </a>{" "}
             button on the website, then select “General Question” from the
             service dropdown. Once your message is submitted, we’ll respond
-            promptly to address your inquiry or provide guidance as needed.",
+            promptly to address your inquiry or provide guidance as needed.&quot;
           </>
         ),
       },
@@ -759,8 +759,8 @@ function FAQPage() {
           </h1>
           <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
             Find answers to common questions about our maintenance plans, web
-            development process, and how we keep your site secure. Can't find
-            what you're looking for?{" "}
+            development process, and how we keep your site secure. Can&apos;t find
+            what you&apos;re looking for?{" "}
             <a
               href="#/connect"
               className="text-[#8a1dff] underline hover:underline focus:underline font-medium"

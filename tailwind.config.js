@@ -6,7 +6,6 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Zen Dots"', ...defaultTheme.fontFamily.sans],
         sans: ['"Montserrat"', ...defaultTheme.fontFamily.sans],
       },
     },
