@@ -9,6 +9,7 @@ const FeaturePricing = lazy(() => import("./pages/FeaturePricing"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsOfService = lazy(() => import("./pages/TermsOfService"));
 const ServiceScope = lazy(() => import("./pages/ServiceScope"));
+const CaseStudy = lazy(() => import("./pages/CaseStudy"));
 const NavBar = lazy(() => import("./components/NavBar"));
 const Footer = lazy(() => import("./components/Footer"));
 // const Subscribe = lazy(() => import("./pages/Subscribe"));
@@ -30,6 +31,7 @@ function App() {
             <Route path="/faq" element={<FAQPage />} />
             <Route path="/pricing" element={<FeaturePricing />} />
             <Route path="/service-scope" element={<ServiceScope />} />
+            <Route path="/case-study" element={<CaseStudy />} />
           </Routes>
         </Suspense>
       </main>

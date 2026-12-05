@@ -1,7 +1,8 @@
 import {
+  ChartBarIcon,
+  CheckCircleIcon,
   CloudArrowUpIcon,
   GlobeAltIcon,
-  ServerIcon,
 } from "@heroicons/react/20/solid";
 import ui_work from "../assets/isw_main_homepage.webp";
 import ui_work_desktop from "../assets/isw_main_homepage_912.webp";
@@ -9,22 +10,28 @@ import ui_work_small from "../assets/isw_main_homepage_640.webp";
 
 const features = [
   {
-    name: "Website maintenance.",
+    name: "Ongoing website maintenance.",
     description:
       " Keep your website fresh and functional. We ensure it's always up-to-date and responsive.",
     icon: CloudArrowUpIcon,
   },
   {
-    name: "Website Creation.",
+    name: "Web production & landing pages.",
     description:
-      "Unlock your online potential. We create custom websites with user-friendly designs.",
+      "Build user-friendly websites and focused landing pages for your business.",
     icon: GlobeAltIcon,
   },
   {
-    name: "Domain Transfer.",
+    name: "A/B testing & conversion optimization.",
     description:
-      "Effortless domain name transfers. Seamlessly move your domains to our platform.",
-    icon: ServerIcon,
+      "Test page experiences, learn from user behavior, and improve conversion paths.",
+    icon: ChartBarIcon,
+  },
+  {
+    name: "SEO & accessibility basics.",
+    description:
+      "Strengthen foundational search visibility, accessibility, and cross-device usability.",
+    icon: CheckCircleIcon,
   },
 ];
 

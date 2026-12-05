@@ -6,6 +6,7 @@ import {
   Bars3Icon,
   BookOpenIcon,
   ChatBubbleLeftRightIcon,
+  ChartBarIcon,
   CurrencyDollarIcon,
   HomeIcon,
   SparklesIcon,
@@ -36,6 +37,7 @@ function NavBar() {
     { name: "Services", to: "/services", icon: WrenchScrewdriverIcon },
     { name: "Pricing", to: "/pricing", icon: CurrencyDollarIcon },
     { name: "Our Story", to: "/about", icon: BookOpenIcon },
+    { name: "Case Study", to: "/case-study", icon: ChartBarIcon },
     ...(!isFAQPage
       ? [{ name: "FAQ AI", to: "/faq", icon: SparklesIcon }]
       : []),

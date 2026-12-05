@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
 
 const SERVICE_OPTIONS = [
-  "SEO Services",
+  "Web Production & Landing Pages",
+  "A/B Testing & Conversion Optimization",
+  "SEO & Accessibility Basics",
   "Other Services",
   "Digital Marketing",
   "Free Consultation",

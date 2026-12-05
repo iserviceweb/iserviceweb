@@ -41,6 +41,11 @@ function Footer() {
                   </Link>
                 </li>
                 <li className="mb-4">
+                  <Link to="/case-study" className="hover:underline">
+                    Case Study
+                  </Link>
+                </li>
+                <li className="mb-4">
                   <Link to="/privacy" className="hover:underline">
                     {isMobile ? <p>Privacy</p> : <p> Privacy Policy</p>}
                   </Link>

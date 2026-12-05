@@ -116,8 +116,8 @@ function ServiceScope() {
                 for high-priority design, layout, or functional updates.
               </li>
               <li>
-                <strong>Direct Access:</strong> Same-day emergency support via
-                text or phone during business hours for urgent issues.
+                <strong>Urgent Support:</strong> Same-day support by text or
+                phone during business hours for urgent issues.
               </li>
               <li>
                 <strong>Strategic Growth:</strong> Monthly 30-minute
@@ -137,32 +137,35 @@ function ServiceScope() {
             </ul>
             <br/>
               <p>
-                <strong>Note:</strong> Any large new features, full redesigns,
-                or significant functionality changes are not included in monthly
-                maintenance plans and will require a separate project quote.
+                <strong>Note:</strong> Maintenance plan inclusions are limited
+                to the services and hours listed above. New pages or landing
+                pages, full redesigns, A/B test setup, conversion optimization
+                projects, and significant functionality changes require a
+                separate project quote unless explicitly included in a written
+                agreement.
               </p>
             <section className="mt-12 montserrat-font">
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">
-                Custom Website Development
+                Project-Based Website Services
               </h2>
               <p className="text-gray-700 leading-relaxed">
-                Looking for something built from the ground up? We offer fully
-                custom website builds for clients with unique requirements—from
-                complex web apps and e-commerce stores to bespoke high-end
-                designs. Since every project is unique, pricing is based on your
-                specific scope and technical complexity.
+                Beyond ongoing maintenance, we offer web production and custom
+                website builds, focused landing pages, A/B testing and
+                conversion optimization, and foundational SEO and accessibility
+                improvements. These services are scoped and quoted separately
+                based on the project requirements.
               </p>
               <p className="mt-4 text-gray-700">
-                If you have a specific vision in mind, please{" "}
+                For a project estimate, please{" "}
                 <a
                   href="#/connect"
                   className="text-[#5A00CC] hover:text-[#6A1FCC] font-semibold underline"
                 >
                   contact us
                 </a>{" "}
-                and select <strong>&quot;Custom Website Build&quot;</strong> to schedule a
-                discovery call and receive a detailed proposal tailored to your
-                business goals.
+                with your goals, desired deliverables, and timeline. We’ll
+                review the scope and provide a tailored proposal before work
+                begins.
               </p>
             </section>
           </section>
@@ -226,8 +229,14 @@ function ServiceScope() {
             </p>
             <ul className="list-disc list-inside mt-2 space-y-1 ">
               <li>
-                <strong>New Features:</strong> Large-scale redesigns, new page
-                creations, or complex third-party integrations.
+                <strong>New Pages & Features:</strong> New landing pages,
+                large-scale redesigns, significant functionality changes, or
+                complex third-party integrations.
+              </li>
+              <li>
+                <strong>Testing & Optimization Projects:</strong> A/B test
+                setup and conversion experiments are separate projects, except
+                for work explicitly included in a written agreement.
               </li>
               <li>
                 <strong>Defining a &quot;Task&quot;:</strong> Maintenance tasks refer to
@@ -240,8 +249,10 @@ function ServiceScope() {
               </li>
               <li>
                 <strong>Professional Services:</strong> Hosting setup,
-                professional email (Google Workspace/Outlook), or marketing/SEO
-                strategy.
+                professional email (Google Workspace/Outlook), marketing/SEO
+                strategy, and standalone accessibility or SEO audits. The
+                monthly technical SEO audit listed in Premium remains included
+                in that plan.
               </li>
               <li>
                 <strong>Third-Party Costs:</strong> Any costs for plugins,

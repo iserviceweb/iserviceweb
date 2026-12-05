@@ -58,19 +58,28 @@ const PricingFAQs = [
     answer: (
       <>
         <p>
-          We approach custom website builds as a structured process, not a
-          one-off build. Each project starts with understanding your goals,
-          audience, and requirements. From there, we design and develop a custom
-          website focused on usability, performance, and long-term
-          maintainability.
+          Web production, landing pages, A/B testing and conversion
+          optimization, and foundational SEO or accessibility improvements are
+          scoped as projects outside monthly maintenance unless included in a
+          written agreement.
         </p>
         <p className="mt-4">
-          Websites are built to be responsive, scalable, and aligned with your
-          business needs, with careful attention to structure, content flow, and
-          technical foundations. You are involved at key stages to ensure
-          clarity and alignment before launch.
+          Projects begin with intake, prioritization, and scoping. Depending on
+          the work, the process can include Excalidraw wireframes, Figma design,
+          implementation, cross-browser and device QA, and launch.
         </p>
       </>
+    ),
+  },
+  {
+    question: "Are landing pages or A/B tests included in a maintenance plan?",
+    answer: (
+      <p>
+        No. New landing pages, A/B test setup, and conversion experiments are
+        separately scoped and quoted unless explicitly included in a written
+        agreement. Premium includes a monthly technical SEO audit; it does not
+        include A/B test implementation.
+      </p>
     ),
   },
   {
@@ -107,12 +116,15 @@ const PricingFAQs = [
     question: "What level of support is included with my plan?",
     answer: (
       <p>
-        Support is tailored to the plan you choose. All plans include reliable
-        communication, timely assistance for website-related issues, and
-        guidance within the scope of your selected services. Higher-tier plans
-        may include ongoing updates, priority support, and proactive
-        maintenance. Specific support details are outlined clearly during
-        onboarding so you know exactly what is included.
+        Support varies by plan. Essential includes business-hours response for
+        monitoring alerts and capped troubleshooting; Standard includes a
+        response within 24 hours; Premium includes same-day urgent support by
+        text or phone during business hours. Included update hours and limits
+        also vary. See the{" "}
+        <Link to="/service-scope" className={LINK_CLASS}>
+          full service scope
+        </Link>{" "}
+        for details.
       </p>
     ),
   },

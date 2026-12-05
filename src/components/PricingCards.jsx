@@ -283,21 +283,20 @@ export const PRICING_DATA = [
     name: "Essential Maintenance",
     iconComponent: <GiOverkill className="h-8 w-8 max-sm:h-6" />,
     benefits: [
-      "Monthly Health Audit",
-      "2 Quick-Fix Updates (30 mins each)",
-      "Uptime Monitoring (business-hours response)",
-      "Mobile & Browser Check",
-      "Priority Bug Fixes (up to 30 mins per issue)",
+      "Monthly SSL, security-header & platform-stability audit",
+      "2 quick-fix or content updates/month (up to 30 mins each)",
+      "Uptime, domain & hosting alerts (business-hours response)",
+      "Mobile responsiveness & browser compatibility checks",
+      "Bug-fix troubleshooting (up to 30 mins per issue)",
       {
-        text: "View details",
+        text: "View plan details",
         info: (
           <>
-            This plan keeps your website stable, secure, and functional. It
-            includes 2 quick content or minor updates per month (up to 30
-            minutes each), business-hours monitoring, and priority bug fixes (up
-            to 30 minutes per issue). It’s a hands-off solution for owners who
-            want professional oversight and a safety net without paying for
-            full-scale development.
+            Includes a monthly SSL, security-header, and platform-stability
+            audit; two quick-fix or content updates per month (up to 30 minutes
+            each); uptime, domain, and hosting alerts with business-hours
+            response; regular mobile and browser checks; and troubleshooting
+            for existing features (up to 30 minutes per issue).
           </>
         ),
       },
@@ -312,20 +311,18 @@ export const PRICING_DATA = [
     iconComponent: <GiSamusHelmet className="h-8 w-8 max-sm:h-6" />,
     benefits: [
       "Up to 3 hours/month for minor layout, design, or functional updates",
-      "Speed & Perf Optimization",
-      "Platform & Plugin Updates",
-      "Security Hardening",
-      "24hr Priority Support",
+      "Monthly speed and performance optimization",
+      "Plugin, theme & third-party integration updates",
+      "Malware scans and database backups",
+      "Priority response within 24 hours",
       {
-        text: "View details",
+        text: "View plan details",
         info: (
           <>
-            This plan is for businesses that need regular site improvements.
-            With up to 3 hours per month for minor layout, design, or functional
-            updates, we can implement small changes or adjustments each month to
-            keep your site secure, fast, and consistently improved. Priority
-            24-hour response support and proactive maintenance ensure your
-            website never feels stagnant.
+            Includes up to three hours per month for minor layout, design, or
+            functional updates; monthly speed and performance optimization;
+            plugin, theme, and third-party integration updates; proactive
+            malware scans and database backups; and a response within 24 hours.
           </>
         ),
       },
@@ -340,20 +337,19 @@ export const PRICING_DATA = [
     iconComponent: <GiAstronautHelmet className="h-8 w-8 max-sm:h-6" />,
     benefits: [
       "Up to 8 hours/month for high-priority updates",
-      "Same-Day Emergency Support (urgent issues only)",
-      "Technical SEO Audits",
-      "Monthly Strategy Consultation (30 mins)",
-      "Advanced Code Review",
+      "Same-day urgent support during business hours",
+      "Monthly technical SEO audit",
+      "Monthly 30-minute strategy consultation",
+      "Monthly site stability review",
       {
-        text: "View details",
+        text: "View plan details",
         info: (
           <>
-            This is our highest level of commitment. Beyond technical updates,
-            we act as your digital partners—providing up to 8 hours/month for
-            high-priority updates, same-day emergency support for urgent issues,
-            and 30-minute monthly strategy consultations. Ongoing technical SEO
-            audits and site stability reviews ensure your website scales
-            securely and efficiently with your business.
+            Includes up to eight hours per month for high-priority updates;
+            same-day urgent support during business hours; a monthly technical
+            SEO audit covering broken links, metadata, and search visibility; a
+            30-minute strategy consultation; and a site stability review for
+            security, updates, and platform health.
           </>
         ),
       },

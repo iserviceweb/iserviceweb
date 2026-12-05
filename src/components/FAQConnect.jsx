@@ -13,27 +13,34 @@ import { useState } from "react";
             style={{ listStyleType: "decimal", paddingLeft: "1.5rem" }}
           >
             <li>
-              Review the options on our
-              <a className="text-[#8A1DFF] hover:underline" href="#/pricing"> Pricing page</a>, which outline the Essential,
-              Standard, and Premium plans.
+              Review the Essential, Standard, and Premium options on our{" "}
+              <a className="text-[#8A1DFF] hover:underline" href="#/pricing">
+                Pricing page
+              </a>
+              .
             </li>
             <li>
-              Consider your current website needs and the level of ongoing
-              maintenance, updates, and support you require.
+              Compare the included update hours, support response, and plan
+              limits with your website needs.
             </li>
             <li>
-              Select the plan that best matches your goals and submit your
-              choice through the contact form.
+              Choose monthly or yearly billing and subscribe through the plan
+              card.
             </li>
             <li>
-              Once submitted, we’ll follow up to confirm the plan and discuss
-              any additional details to ensure it meets your needs.
+              If your needs go beyond a maintenance plan, contact us to scope a
+              separate project.
             </li>
           </ol>
           <br />
-          All plans include ongoing technical support and maintenance, so you
-          can focus on your business while we keep your website running
-          smoothly.
+          Included services and response times differ by plan. Review the{" "}
+          <a
+            href="#/service-scope"
+            className="text-[#8A1DFF] hover:underline"
+          >
+            service scope
+          </a>{" "}
+          for full details and exclusions.
         </>
       ),
     },

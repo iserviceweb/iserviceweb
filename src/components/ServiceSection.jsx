@@ -6,17 +6,27 @@ import { useState, useRef, useEffect } from "react";
 
 const SERVICES = [
   {
+    name: "Web Production & Landing Pages",
+    description:
+      "Plan, build, and refine websites and focused landing pages for your business goals.",
+  },
+  {
+    name: "A/B Testing & Conversion Optimization",
+    description:
+      "Compare page experiences, measure completed actions, and use the findings to reduce friction and improve conversions.",
+  },
+  {
     name: "Troubleshooting & Performance Optimization",
     description:
       "Diagnose and resolve website issues, enhance load times, and ensure smooth functionality across all devices.",
   },
   {
-    name: "Responsive & Functional Design Checks",
+    name: "SEO & Accessibility Basics",
     description:
-      "Verify that your website performs flawlessly on desktops, tablets, and mobile devices, maintaining usability and design integrity.",
+      "Apply foundational on-page SEO and accessibility practices, alongside responsive and cross-browser checks.",
   },
   {
-    name: "Website Maintenance & Updates",
+    name: "Ongoing Website Maintenance",
     description:
       "Keep your website current with design tweaks, content updates, and feature improvements. We make sure your site stays fresh and effective.",
   },

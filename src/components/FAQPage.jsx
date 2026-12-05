@@ -35,18 +35,15 @@ const FAQ_Answers = [
         question: "What services do you offer?",
         answer: (
           <>
-            We provide website maintenance, technical support, and ongoing
-            improvements for existing websites. Our core services include
-            updates, troubleshooting, performance optimization, backend
-            configuration, domain and email setup guidance, and long term
-            technical upkeep.
+            We provide ongoing website maintenance and technical support, as
+            well as web production and landing pages. Project-based services
+            include A/B testing and conversion optimization, plus foundational
+            SEO and accessibility improvements.
             <br />
             <br />
-            While many platforms make it easy to create a website, keeping it
-            secure, functional, and up to date requires ongoing attention. We
-            also build websites when needed, but our primary focus is
-            maintaining and supporting websites after launch so clients are not
-            left managing issues on their own.
+            Maintenance subscriptions have defined hours and benefits.
+            Project-based work is scoped and quoted separately unless it is
+            explicitly included in a written agreement.
           </>
         ),
       },
@@ -168,18 +165,61 @@ const FAQ_Answers = [
         question: "How does iServiceWeb handle website creation?",
         answer: (
           <>
-            We approach website creation as a structured process, not a one off
-            build. Each project starts with understanding your goals, audience,
-            and requirements. From there, we design and develop a custom website
-            focused on usability, performance, and long term maintainability.
+            We start with request intake and prioritization, then scope the work
+            and document a production plan. When appropriate, we create
+            wireframes in Excalidraw and designs in Figma before building the
+            site.
             <br />
             <br />
-            Websites are built to be responsive, scalable, and aligned with your
-            business needs, with careful attention to structure, content flow,
-            and technical foundations. You are involved at key stages to ensure
-            clarity and alignment before launch.
+            Before launch, we check the experience across browsers and devices.
+            After launch, ongoing maintenance can help keep the site current
+            and functional.
           </>
         ),
+      },
+      {
+        question: "What is included in each maintenance plan?",
+        answer: (
+          <>
+            <p>
+              <strong>Essential:</strong> monthly security and platform-health
+              checks, two updates of up to 30 minutes each, monitoring, device
+              and browser checks, and capped troubleshooting.
+            </p>
+            <p className="mt-3">
+              <strong>Standard:</strong> up to three hours of minor updates per
+              month, performance optimization, platform updates, malware scans
+              and backups, and a response within 24 hours.
+            </p>
+            <p className="mt-3">
+              <strong>Premium:</strong> up to eight hours of high-priority
+              updates, same-day urgent support during business hours, a monthly
+              technical SEO audit, a 30-minute strategy consultation, and a
+              site-stability review.
+            </p>
+            <p className="mt-3">
+              See the{" "}
+              <Link
+                to="/service-scope"
+                className="text-[#8A1DFF] hover:underline"
+              >
+                full service scope
+              </Link>{" "}
+              for exact limits and exclusions.
+            </p>
+          </>
+        ),
+      },
+      {
+        question:
+          "Are A/B testing and conversion projects included in maintenance?",
+        answer:
+          "No. A/B test setup and conversion optimization are project-based services and are quoted separately unless explicitly included in a written agreement. The Premium plan includes a monthly technical SEO audit, but not A/B test implementation.",
+      },
+      {
+        question: "What is your process for website projects?",
+        answer:
+          "We intake and prioritize requests, scope the work and document a production plan, wireframe in Excalidraw and design in Figma when appropriate, build, check across browsers and devices, launch, and provide ongoing maintenance as needed. The exact stages depend on the project scope.",
       },
       {
         question: "What should I do if I encounter issues with my website?",
@@ -205,7 +245,7 @@ const FAQ_Answers = [
       {
         question: "What level of support is included with my plan?",
         answer:
-          "Support is tailored to the plan you choose. All plans include reliable communication, timely assistance for website related issues, and guidance within the scope of your selected services. Higher tier plans may include ongoing updates, priority support, and proactive maintenance. Specific support details are outlined clearly during onboarding so you know exactly what is included.",
+          "Support varies by plan. Essential includes business-hours response for monitoring alerts and capped troubleshooting; Standard includes a response within 24 hours; Premium includes same-day urgent support by text or phone during business hours. Each plan's included hours and limits apply, and out-of-scope work is quoted separately.",
       },
       {
         question: "How can I get a price estimate for a custom website build?",
@@ -406,26 +446,32 @@ const FAQ_Answers = [
               style={{ listStyleType: "decimal", paddingLeft: "1.5rem" }}
             >
               <li>
-                Review the options on our Pricing page, which outline the
-                Essential, Standard, and Premium plans.
+                Review the Essential, Standard, and Premium options on our{" "}
+                <a href="#/pricing" className="text-[#8A1DFF] hover:underline">
+                  Pricing page
+                </a>
+                .
               </li>
               <li>
-                Consider your current website needs and the level of ongoing
-                maintenance, updates, and support you require.
+                Compare the included update hours, support response, and plan
+                limits with your website needs.
               </li>
               <li>
-                Select the plan that best matches your goals and submit your
-                choice through the contact form.
+                Choose monthly or yearly billing and subscribe through the plan
+                card.
               </li>
               <li>
-                Once submitted, we’ll follow up to confirm the plan and discuss
-                any additional details to ensure it meets your needs.
+                If your needs go beyond a maintenance plan, contact us to scope
+                a separate project.
               </li>
             </ol>
             <br />
-            All plans include ongoing technical support and maintenance, so you
-            can focus on your business while we keep your website running
-            smoothly.
+            Included update hours and support response times vary by plan.
+            Please review the{" "}
+            <a href="#/service-scope" className="text-[#8A1DFF] hover:underline">
+              service scope
+            </a>{" "}
+            before choosing.
           </>
         ),
       },
@@ -540,6 +586,9 @@ const FAQ_SUGGESTED_QUESTIONS = [
   "How do you keep my website running efficiently?",
   "What services are included in domain transfers?",
   "How does iServiceWeb handle website creation?",
+  "What is included in each maintenance plan?",
+  "Are A/B testing and conversion projects included in maintenance?",
+  "What is your process for website projects?",
   "What level of support is included with my plan?",
   "How can I manage my subscription, payment method, or plan?",
   "Can I switch from monthly to yearly billing?",
