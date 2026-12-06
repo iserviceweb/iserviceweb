@@ -71,15 +71,15 @@
   color: transparent;
   background: conic-gradient(
     from var(--faq-ai-angle, 0deg),
-    #8a1dff,
-    #bfc3ff,
+    #006b8f,
+    #1d4ed8,
     #6a1fcc,
-    #5a00cc,
-    #8a1dff
+    #a21caf,
+    #006b8f
   );
   background-clip: text;
   -webkit-background-clip: text;
-  filter: drop-shadow(0 0 1px rgb(106 31 204 / 30%));
+  filter: drop-shadow(0 0 1px rgb(65 105 225 / 25%));
   animation: faq-ai-color-rotation 6s linear infinite;
 }
 
@@ -104,11 +104,11 @@
   background: conic-gradient(
     from var(--faq-assistant-angle),
     transparent 0deg 280deg,
-    rgb(90 0 204 / 20%) 300deg,
-    #5a00cc 318deg,
-    #8a1dff 332deg,
-    #bfc3ff 342deg,
-    rgb(106 31 204 / 75%) 352deg,
+    rgb(0 183 219 / 20%) 300deg,
+    #00b7db 314deg,
+    #4263ff 326deg,
+    #8a1dff 338deg,
+    #c026d3 350deg,
     transparent 360deg
   );
   -webkit-mask: linear-gradient(#fff 0 0) content-box,

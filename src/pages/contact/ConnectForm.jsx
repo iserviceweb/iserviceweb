@@ -13,7 +13,28 @@ const SERVICE_OPTIONS = [
   // "Valentine’s Special Offer. Ends: March 31, 2026",
 ];
 
+const SERVICE_GUIDANCE = {
+  "Web Production & Landing Pages":
+    "Tell us what you’re looking to build or update, and which pages or features matter most.",
+  "A/B Testing & Conversion Optimization":
+    "What page or conversion goal would you like to improve? Share any test ideas or results you already have.",
+  "SEO & Accessibility Basics":
+    "Tell us which pages or search visibility or accessibility concerns you’d like help with.",
+  "Digital Marketing":
+    "Share your marketing goals, audience, and channels you’d like to explore.",
+  "Custom Website Build":
+    "Share your goals, desired pages or features, and timeline so we can prepare a tailored quote.",
+  "Website Maintenance Plans":
+    "Tell us about your website and the ongoing support you’re looking for.",
+  "Cancel/Change Maintenance Plan":
+    "Briefly describe the maintenance plan change or cancellation you’re requesting.",
+  "Free Consultation":
+    "Choose a time to book your free consultation. You can return here without losing your details.",
+};
+
 function ConnectForm({ formData, errors, handleChange, handleSaveDraft }) {
+  const serviceGuidance = SERVICE_GUIDANCE[formData.selectedService];
+
   return (
     <form onSubmit={handleSaveDraft} className="isolate px-6 lg:px-8">
       <div className="overflow-hidden mx-auto mt-8 max-w-5xl max-sm:px-2">
@@ -54,6 +75,14 @@ function ConnectForm({ formData, errors, handleChange, handleSaveDraft }) {
                   <span className="text-xs  error-color tracking-wider font-normal">
                     {errors.selectedService}
                   </span>
+                )}
+                {serviceGuidance && (
+                  <p
+                    className="mt-2 text-sm text-gray-600 montserrat-font"
+                    aria-live="polite"
+                  >
+                    {serviceGuidance}
+                  </p>
                 )}
               </div>
 

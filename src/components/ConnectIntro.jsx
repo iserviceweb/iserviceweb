@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-function ConnectIntro() {
+function ConnectIntro({ isCustomWebsiteInquiry, isBookingInquiry }) {
   const [isSmallScreen, setIsSmallScreen] = useState(window.innerWidth < 640);
 
   useEffect(() => {
@@ -35,13 +35,23 @@ function ConnectIntro() {
       <div className="pt-20 pb-8 relative isolate">
         <div className="mx-auto max-w-2xl  ">
           <h2 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900">
-            Start a Conversation
+            {isBookingInquiry
+              ? "Book your free consultation"
+              : isCustomWebsiteInquiry
+                ? "Let’s plan your custom website"
+                : "Start a Conversation"}
           </h2>
 
           <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
-            {isSmallScreen
-              ? "Let’s connect. Request a free consultation or send us a question below. Once submitted, our team will review your details and respond promptly. We’re excited to collaborate and help your business grow."
-              : "We’re excited to help you take the next step in your digital journey. Use the form below to request a free consultation or send us a general inquiry. Once submitted, our team will promptly review your information to provide the best possible guidance for your project. We believe in building lasting partnerships, and we can’t wait to see what we can achieve together."}
+            {isBookingInquiry
+              ? "Book a free call to discuss your website goals and questions. We’ll talk through how our maintenance or development services may fit and identify possible next steps."
+              : isCustomWebsiteInquiry
+                ? isSmallScreen
+                  ? "Share your goals, key pages or features, and timeline. We’ll review your project and follow up about a tailored quote."
+                  : "Tell us about your goals, the pages or features you need, and your timeline. We’ll review your project and follow up with a tailored quote. Custom website projects are scoped separately from maintenance plans."
+                : isSmallScreen
+                  ? "Let’s connect. Request a free consultation or send us a question below. Once submitted, our team will review your details and respond promptly. We’re excited to collaborate and help your business grow."
+                  : "We’re excited to help you take the next step in your digital journey. Use the form below to request a free consultation or send us a general inquiry. Once submitted, our team will promptly review your information to provide the best possible guidance for your project. We believe in building lasting partnerships, and we can’t wait to see what we can achieve together."}
           </p>
         </div>
       </div>

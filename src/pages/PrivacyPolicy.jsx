@@ -1,12 +1,12 @@
 import { Link } from "react-router-dom";
 
-const EFFECTIVE_DATE = new Date("2026-11-29").toLocaleDateString("en-US", {
+const EFFECTIVE_DATE = new Date("2026-12-06").toLocaleDateString("en-US", {
   year: "numeric",
   month: "2-digit",
   day: "2-digit",
   timeZone: "UTC",
 });
-const VERSION = "1.03";
+const VERSION = "1.04";
 
 const LINK_CLASS =
   "text-[#8A1DFF] underline decoration-[#8A1DFF] underline-offset-2 hover:text-[#6A1FCC] hover:decoration-[#6A1FCC]";
@@ -168,38 +168,14 @@ function PrivacyPolicy() {
               <dt className={DT_CLASS}>Third-Party Service Providers</dt>
               <dd className={DD_CLASS}>
                 <p>
-                  We do not sell your personal information or disclose it to
-                  third-party advertisers or unrelated business partners. We
-                  share data only with trusted third-party service providers
-                  needed to run our website and deliver services, or when
-                  required by law:
+                  We use third-party service providers to operate our website
+                  and services. Stripe processes payments and billing; Firebase
+                  stores contact-form inquiries; EmailJS sends confirmation
+                  emails; Calendly provides appointment scheduling; and Google
+                  Analytics and Tidio provide analytics and live chat when you
+                  accept cookies. We do not sell personal information and may
+                  disclose it when required by law.
                 </p>
-                <ul className="list-disc ml-6 mt-2 space-y-1">
-                  <li>
-                    <strong>Stripe:</strong> Processes one-time payments,
-                    recurring subscriptions, and customer billing profiles.
-                  </li>
-                  <li>
-                    <strong>Google Firebase (Cloud Firestore):</strong> Stores
-                    service inquiries submitted through our contact form.
-                  </li>
-                  <li>
-                    <strong>EmailJS:</strong> Sends automated confirmation
-                    emails when you submit a contact request.
-                  </li>
-                  <li>
-                    <strong>Calendly:</strong> Provides the embedded scheduling
-                    calendar when you choose to book a free consultation.
-                  </li>
-                  <li>
-                    <strong>Google Analytics:</strong> Provides website traffic
-                    and performance analytics when you accept cookies.
-                  </li>
-                  <li>
-                    <strong>Tidio:</strong> Provides live-chat support when you
-                    accept cookies.
-                  </li>
-                </ul>
               </dd>
             </div>
 

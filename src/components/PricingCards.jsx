@@ -1,7 +1,11 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { GiOverkill, GiSamusHelmet, GiAstronautHelmet } from "react-icons/gi";
 import { BsInfoCircleFill } from "react-icons/bs";
+import {
+  GlobeAltIcon,
+  ShieldCheckIcon,
+  WrenchScrewdriverIcon,
+} from "@heroicons/react/24/outline";
 
 function PricingCard({
   data,
@@ -253,7 +257,7 @@ function PricingCards({ monthlyPrice }) {
       {/* Custom Website Build Button */}
       <div className="relative z-10 mx-6 mb-10 flex justify-center py-4">
         <Link
-          to="/connect"
+          to="/connect?service=custom-website"
           className="w-full max-w-xl rounded-2xl bg-[#8a1dff] px-8 py-5 max-sm:px-4 max-sm:py-4 text-center text-xl max-sm:text-[1rem] font-semibold text-white shadow-lg transition-all duration-300 hover:bg-[#6f16cc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white montserrat-font"
         >
           Need a Custom Website Built? Get a Quote
@@ -281,7 +285,9 @@ const RightIcon = () => {
 export const PRICING_DATA = [
   {
     name: "Essential Maintenance",
-    iconComponent: <GiOverkill className="h-8 w-8 max-sm:h-6" />,
+    iconComponent: (
+      <ShieldCheckIcon className="h-8 w-8 text-[#1D4ED8] transition-colors group-hover:text-[#67E8F9] max-sm:h-6 max-sm:w-6" />
+    ),
     benefits: [
       "Monthly SSL, security-header & platform-stability audit",
       "2 quick-fix or content updates/month (up to 30 mins each)",
@@ -308,7 +314,9 @@ export const PRICING_DATA = [
   },
   {
     name: "Standard Maintenance",
-    iconComponent: <GiSamusHelmet className="h-8 w-8 max-sm:h-6" />,
+    iconComponent: (
+      <WrenchScrewdriverIcon className="h-8 w-8 text-[#6A1FCC] transition-colors group-hover:text-[#BFC3FF] max-sm:h-6 max-sm:w-6" />
+    ),
     benefits: [
       "Up to 3 hours/month for minor layout, design, or functional updates",
       "Monthly speed and performance optimization",
@@ -334,7 +342,9 @@ export const PRICING_DATA = [
   },
   {
     name: "Premium Maintenance",
-    iconComponent: <GiAstronautHelmet className="h-8 w-8 max-sm:h-6" />,
+    iconComponent: (
+      <GlobeAltIcon className="h-8 w-8 text-[#A21CAF] transition-colors group-hover:text-[#F0ABFC] max-sm:h-6 max-sm:w-6" />
+    ),
     benefits: [
       "Up to 8 hours/month for high-priority updates",
       "Same-day urgent support during business hours",

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import Loader from "../components/Loader";
 import Modals from "../components/Modals";
 import ConnectIntro from "../components/ConnectIntro";
@@ -10,7 +10,13 @@ import ConnectFormDraft from "./contact/ConnectFormDraft";
 import { HiPencil } from "react-icons/hi2";
 
 function Connect() {
-  const [formData, setFormData] = useState({
+  const [searchParams] = useSearchParams();
+  const hasCustomWebsiteRequest =
+    searchParams.get("service") === "custom-website";
+  const initialSelectedService = hasCustomWebsiteRequest
+    ? "Custom Website Build"
+    : "General Question";
+  const [formData, setFormData] = useState(() => ({
     name: "",
     last: "",
     email: "",
@@ -20,17 +26,20 @@ function Connect() {
     timeline: "",
     examples: "",
     preferredContact: "",
-    selectedService: "General Question",
+    selectedService: initialSelectedService,
     message: "",
     country: "US",
     privacyPolicyChecked: false,
-  });
+  }));
 
   const [isEditing, setIsEditing] = useState(true);
   const [showBookingComponent, setShowBookingComponent] = useState(false);
   const [showSuccessMessage, setShowSuccessMessage] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [errors, setErrors] = useState({});
+  const isCustomWebsiteInquiry =
+    hasCustomWebsiteRequest &&
+    formData.selectedService === "Custom Website Build";
 
   const navigation = useNavigate();
   const phoneNumberWithCountry = `${formData.country}-${formData.phone}`;
@@ -51,11 +60,6 @@ function Connect() {
   }, []);
 
   useEffect(() => {
-    if (formData.selectedService === "Free Consultation") {
-      setShowBookingComponent(true);
-    } else {
-      setShowBookingComponent(false);
-    }
     if (formData.selectedService === "Subscribe Now") {
       navigation("/pricing");
     }
@@ -73,6 +77,9 @@ function Connect() {
     let formattedValue = value;
     if (name === 'phone' && type !== 'checkbox') {
       formattedValue = formatPhone(value);
+    }
+    if (name === "selectedService") {
+      setShowBookingComponent(value === "Free Consultation");
     }
     setFormData((prev) => ({
       ...prev,
@@ -102,6 +109,10 @@ function Connect() {
 
   const handleSaveDraft = (e) => {
     if (e) e.preventDefault();
+    if (formData.selectedService === "Free Consultation") {
+      setShowBookingComponent(true);
+      return;
+    }
     if (validate()) {
       setIsEditing(false);
     }
@@ -145,7 +156,7 @@ function Connect() {
         timeline: "",
         examples: "",
         preferredContact: "",
-        selectedService: "General Question",
+        selectedService: initialSelectedService,
         message: "",
         country: "US",
         privacyPolicyChecked: false,
@@ -194,7 +205,10 @@ function Connect() {
   return (
     <>
       <div className=" text-center isolate px-6 pt-20 lg:px-8 relative  ">
-        <ConnectIntro />
+        <ConnectIntro
+          isCustomWebsiteInquiry={isCustomWebsiteInquiry}
+          isBookingInquiry={showBookingComponent}
+        />
       </div>
       <div className="bg-[#FBFCFD] isolate">
         {!showBookingComponent && (
@@ -244,7 +258,9 @@ function Connect() {
           </div>
         )}
         <div className="overflow-hidden mx-auto  max-w-5xl px-6 ">
-          {showBookingComponent && <BookConsultation />}
+          {showBookingComponent && (
+            <BookConsultation onBack={() => setShowBookingComponent(false)} />
+          )}
         </div>
         {isLoading && (
           <div className="flex items-center justify-center fixed inset-0 z-50 bg-black bg-opacity-50">

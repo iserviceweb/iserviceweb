@@ -83,7 +83,7 @@ function Intro() {
             <div className="mt-7 flex justify-center">
               <Link
                 to="/faq"
-                className="faq-assistant-cta inline-flex items-center gap-2 rounded-full border border-[#8A1DFF]/40 bg-gradient-to-r from-[#F2E9FF] to-[#E9D5FF] px-5 py-3 text-sm font-semibold text-[#5A00CC] shadow-sm transition-all hover:from-[#E9D5FF] hover:to-[#D9C2FF] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8A1DFF]"
+                className="faq-assistant-cta inline-flex items-center gap-2 rounded-full border border-[#8A1DFF]/40 bg-gradient-to-r from-[#E2F8FC] to-[#F2E9FF] px-5 py-3 text-sm font-semibold text-[#5A00CC] shadow-sm transition-all hover:from-[#D3F4FB] hover:to-[#E9D5FF] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8A1DFF]"
               >
                 <SparklesIcon
                   aria-hidden="true"

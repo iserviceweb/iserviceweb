@@ -564,6 +564,8 @@ const FAQ_SEARCH_ALIASES = {
   cancellations: "cancellation",
   cost: "price",
   costs: "price",
+  efficiency: "efficient",
+  efficiently: "efficient",
   estimate: "price",
   estimates: "price",
   maintain: "maintenance",
@@ -780,7 +782,7 @@ const findFAQMatches = (query) => {
   return matches
     .filter((faq) => {
       const key = faq.question.toLowerCase();
-      if (faq.score < 2 || seenQuestions.has(key)) return false;
+      if (faq.score <= 0 || seenQuestions.has(key)) return false;
       seenQuestions.add(key);
       return true;
     })
