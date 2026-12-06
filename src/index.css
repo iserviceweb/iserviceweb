@@ -54,6 +54,12 @@
   inherits: false;
 }
 
+@property --faq-assistant-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
 @keyframes faq-ai-color-rotation {
   to {
     --faq-ai-angle: 360deg;
@@ -77,44 +83,40 @@
   animation: faq-ai-color-rotation 6s linear infinite;
 }
 
-@keyframes faq-assistant-shadow-sweep {
-  0%,
-  15% {
-    opacity: 0;
-    transform: translateX(-130%);
-  }
-  35%,
-  70% {
-    opacity: 0.6;
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(300%);
+@keyframes faq-assistant-border-glow {
+  to {
+    --faq-assistant-angle: 360deg;
   }
 }
 
 .faq-assistant-cta {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
 }
 
 .faq-assistant-cta::after {
-  position: absolute;
-  inset: -40% auto -40% -20%;
-  z-index: 0;
-  width: 45%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgb(138 29 255 / 40%),
-    rgb(106 31 204 / 55%),
-    rgb(79 70 229 / 40%),
-    transparent
-  );
-  filter: blur(10px);
-  animation: faq-assistant-shadow-sweep 5s ease-in-out infinite;
   content: "";
+  position: absolute;
+  inset: -3px;
+  z-index: 0;
+  padding: 2px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--faq-assistant-angle),
+    transparent 0deg 280deg,
+    rgb(90 0 204 / 20%) 300deg,
+    #5a00cc 318deg,
+    #8a1dff 332deg,
+    #bfc3ff 342deg,
+    rgb(106 31 204 / 75%) 352deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  filter: blur(3px);
+  animation: faq-assistant-border-glow 3s linear infinite;
   pointer-events: none;
 }
 

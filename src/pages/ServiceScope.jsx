@@ -1,4 +1,5 @@
 import web_design_concept from "../assets/web_design_concept.png";
+import { Link } from "react-router-dom";
 
 function ServiceScope() {
   return (
@@ -157,12 +158,12 @@ function ServiceScope() {
               </p>
               <p className="mt-4 text-gray-700">
                 For a project estimate, please{" "}
-                <a
-                  href="#/connect"
+                <Link
+                  to="/connect"
                   className="text-[#5A00CC] hover:text-[#6A1FCC] font-semibold underline"
                 >
                   contact us
-                </a>{" "}
+                </Link>{" "}
                 with your goals, desired deliverables, and timeline. We’ll
                 review the scope and provide a tailored proposal before work
                 begins.

@@ -1,5 +1,5 @@
-import { lazy, Suspense } from "react";
-import { Route, Routes } from "react-router-dom";
+import { lazy, Suspense, useEffect } from "react";
+import { Route, Routes, useLocation } from "react-router-dom";
 import FAQPage from "./components/FAQPage";
 const Home = lazy(() => import("./pages/Home"));
 const About = lazy(() => import("./pages/About"));
@@ -15,9 +15,20 @@ const Footer = lazy(() => import("./components/Footer"));
 // const Subscribe = lazy(() => import("./pages/Subscribe"));
 const CookieConsentBanner = lazy(() => import("./components/CookieConsent"));
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+}
+
 function App() {
   return (
     <>
+      <ScrollToTop />
       <NavBar />
       <main id="main-content">
         <Suspense fallback={<div>Loading...</div>}>

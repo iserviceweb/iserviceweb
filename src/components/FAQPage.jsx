@@ -253,9 +253,9 @@ const FAQ_Answers = [
           <>
             Pricing for custom websites depends on your specific requirements.
             To receive a personalized quote, fill out our{" "}
-            <a href="#/connect" className="text-[#8A1DFF] hover:underline">
+            <Link to="/connect" className="text-[#8A1DFF] hover:underline">
               service request form{" "}
-            </a>
+            </Link>
             with details about your project. Our team will review your goals,
             project scope, timeline, and any existing assets before recommending
             the most appropriate estimate.
@@ -447,9 +447,9 @@ const FAQ_Answers = [
             >
               <li>
                 Review the Essential, Standard, and Premium options on our{" "}
-                <a href="#/pricing" className="text-[#8A1DFF] hover:underline">
+                <Link to="/pricing" className="text-[#8A1DFF] hover:underline">
                   Pricing page
-                </a>
+                </Link>
                 .
               </li>
               <li>
@@ -468,9 +468,12 @@ const FAQ_Answers = [
             <br />
             Included update hours and support response times vary by plan.
             Please review the{" "}
-            <a href="#/service-scope" className="text-[#8A1DFF] hover:underline">
+            <Link
+              to="/service-scope"
+              className="text-[#8A1DFF] hover:underline"
+            >
               service scope
-            </a>{" "}
+            </Link>{" "}
             before choosing.
           </>
         ),
@@ -481,9 +484,9 @@ const FAQ_Answers = [
           <>
             Booking a free consultation is simple. You can schedule it directly
             through our{" "}
-            <a href="#/connect" className="text-[#8A1DFF] hover:underline">
+            <Link to="/connect" className="text-[#8A1DFF] hover:underline">
               contact form{" "}
-            </a>
+            </Link>
             and selecting “Free Consultation” from the service dropdown. Once we
             receive your request, we’ll follow up to confirm a time and gather
             any details needed to make the session productive.
@@ -500,9 +503,9 @@ const FAQ_Answers = [
         answer: (
           <>
             &quot;To ask a general question, click the{" "}
-            <a href="#/connect" className="text-[#8A1DFF] hover:underline">
+            <Link to="/connect" className="text-[#8A1DFF] hover:underline">
               Contact Us{" "}
-            </a>{" "}
+            </Link>{" "}
             button on the website, then select “General Question” from the
             service dropdown. Once your message is submitted, we’ll respond
             promptly to address your inquiry or provide guidance as needed.&quot;
@@ -836,12 +839,12 @@ function FAQPage() {
             Find answers to common questions about our maintenance plans, web
             development process, and how we keep your site secure. Can&apos;t find
             what you&apos;re looking for?{" "}
-            <a
-              href="#/connect"
+            <Link
+              to="/connect"
               className="text-[#8a1dff] underline hover:underline focus:underline font-medium"
             >
               Reach out to us directly.
-            </a>{" "}
+            </Link>{" "}
           </p>
         </div>
         <section className="mx-auto mt-8 max-w-2xl rounded-2xl border border-[#E7D7FF] bg-white p-5 shadow-sm sm:p-6">

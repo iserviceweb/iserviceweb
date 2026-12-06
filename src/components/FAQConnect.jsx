@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
   const ConnectFAQs = [
     {
@@ -14,9 +15,9 @@ import { useState } from "react";
           >
             <li>
               Review the Essential, Standard, and Premium options on our{" "}
-              <a className="text-[#8A1DFF] hover:underline" href="#/pricing">
+              <Link className="text-[#8A1DFF] hover:underline" to="/pricing">
                 Pricing page
-              </a>
+              </Link>
               .
             </li>
             <li>
@@ -34,12 +35,12 @@ import { useState } from "react";
           </ol>
           <br />
           Included services and response times differ by plan. Review the{" "}
-          <a
-            href="#/service-scope"
+          <Link
+            to="/service-scope"
             className="text-[#8A1DFF] hover:underline"
           >
             service scope
-          </a>{" "}
+          </Link>{" "}
           for full details and exclusions.
         </>
       ),
