@@ -9,6 +9,13 @@ import ConnectForm from "./contact/ConnectForm";
 import ConnectFormDraft from "./contact/ConnectFormDraft";
 import { HiPencil } from "react-icons/hi2";
 
+const PROJECT_INQUIRY_SERVICES = new Set([
+  "Web Production & Landing Pages",
+  "A/B Testing & Conversion Optimization",
+  "SEO & Accessibility Basics",
+  "Custom Website Build",
+]);
+
 function Connect() {
   const [searchParams] = useSearchParams();
   const hasCustomWebsiteRequest =
@@ -35,6 +42,7 @@ function Connect() {
   const [isEditing, setIsEditing] = useState(true);
   const [showBookingComponent, setShowBookingComponent] = useState(false);
   const [showSuccessMessage, setShowSuccessMessage] = useState(false);
+  const [isProjectInquiry, setIsProjectInquiry] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [errors, setErrors] = useState({});
   const isCustomWebsiteInquiry =
@@ -146,6 +154,7 @@ function Connect() {
       });
       await sendConfirmationEmail();
 
+      setIsProjectInquiry(PROJECT_INQUIRY_SERVICES.has(formData.selectedService));
       setFormData({
         name: "",
         last: "",
@@ -268,7 +277,11 @@ function Connect() {
           </div>
         )}
         {!isLoading && showSuccessMessage && (
-          <Modals open={showSuccessMessage} setOpen={setShowSuccessMessage} />
+          <Modals
+            open={showSuccessMessage}
+            setOpen={setShowSuccessMessage}
+            isProjectInquiry={isProjectInquiry}
+          />
         )}
         <FAQConnect />
         {/* <div className="px-0 pt-0 pb-0  lg:px-0">

@@ -3,6 +3,7 @@ import {
   BoltIcon,
   LightBulbIcon,
 } from "@heroicons/react/20/solid";
+import { Link } from "react-router-dom";
 import iswTeam320 from "../assets/isw_team_320.webp";
 import iswTeam640 from "../assets/isw_team_640.webp";
 import iswTeam960 from "../assets/isw_team_960.webp";
@@ -55,26 +56,59 @@ function AboutInfo() {
               </h1>
 
               <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
-                Most people can start a website, but few have the time to
-                maintain one. At iServiceWeb, we specialize in the ongoing
-                updates, security, and optimization that keep your brand
-                competitive.
+                Most businesses need more than a successful launch. iServiceWeb
+                helps keep websites secure, current, and performing well—and
+                helps clients build what comes next.
               </p>
-              <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
-                By combining professional development with ready-made digital
-                products and expert tools, we ensure your online presence
-                remains seamless. Our collaborative team of developers brings
-                diverse expertise to every project, treating your business goals
-                as our own. With years of experience in the digital ecosystem,
-                we are dedicated to delivering solutions that help you stand out
-                and stay ahead.
+
+              <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                <div className="rounded-2xl border border-gray-200 bg-white/80 p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F2E9FF] text-[#5A00CC]">
+                    <BoltIcon className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <h2 className="mt-4 text-lg font-semibold text-gray-900 montserrat-font">
+                    Ongoing website care
+                  </h2>
+                  <p className="mt-2 text-sm leading-6 text-gray-700 montserrat-font">
+                    Monthly maintenance for updates, security, performance, and
+                    technical support.
+                  </p>
+                </div>
+
+                <div className="rounded-2xl border border-[#8A1DFF]/20 bg-gradient-to-br from-[#E2F8FC] to-[#F2E9FF] p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/80 text-[#5A00CC]">
+                    <LightBulbIcon className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <h2 className="mt-4 text-lg font-semibold text-gray-900 montserrat-font">
+                    Standalone projects
+                  </h2>
+                  <p className="mt-2 text-sm leading-6 text-gray-700 montserrat-font">
+                    Custom builds, redesigns, landing pages, interactive
+                    features, and targeted optimization or SEO—for subscribed
+                    and non-subscribed clients.
+                  </p>
+                </div>
+              </div>
+
+              <p className="mt-6 text-base leading-7 text-gray-700 montserrat-font">
+                From ongoing care to a focused build, we work collaboratively
+                and shape each engagement around your goals.
               </p>
-              <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
-                We are dedicated to delivering unmatched service and producing
-                results that truly matter. At iServiceWeb, we believe your
-                success is our success, and we’re proud to be a trusted partner
-                in your digital journey.
-              </p>
+
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link
+                  to="/service-scope"
+                  className="inline-flex items-center rounded-md bg-[#8A1DFF] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#6A1FCC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8A1DFF] montserrat-font"
+                >
+                  Explore services
+                </Link>
+                <Link
+                  to="/case-study"
+                  className="inline-flex items-center rounded-md border border-[#8A1DFF]/40 bg-white px-4 py-2.5 text-sm font-semibold text-[#5A00CC] transition hover:bg-[#F4EEFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8A1DFF] montserrat-font"
+                >
+                  See a case study
+                </Link>
+              </div>
             </div>
           </div>
         </div>
