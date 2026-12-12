@@ -218,8 +218,25 @@ const FAQ_Answers = [
       },
       {
         question: "What is your process for website projects?",
-        answer:
-          "We intake and prioritize requests, scope the work and document a production plan, wireframe in Excalidraw and design in Figma when appropriate, build, check across browsers and devices, launch, and provide ongoing maintenance as needed. The exact stages depend on the project scope.",
+        answer: (
+          <>
+            <p>
+              Projects begin with a written estimate or Statement of Work and
+              start after written approval and any required deposit. We build
+              and test the agreed work, then demonstrate it on staging or in a
+              video walkthrough. Each estimate includes up to two revision
+              rounds within the agreed scope.
+            </p>
+            <p className="mt-3">
+              Staging demonstration marks engineering completion, even if live
+              publication is scheduled later. See the{" "}
+              <Link to="/service-scope" className="text-[#8A1DFF] hover:underline">
+                project delivery policy
+              </Link>{" "}
+              for invoicing, client holds, and other terms.
+            </p>
+          </>
+        ),
       },
       {
         question: "What should I do if I encounter issues with my website?",

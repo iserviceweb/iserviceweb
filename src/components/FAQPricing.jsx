@@ -64,9 +64,21 @@ const PricingFAQs = [
           written agreement.
         </p>
         <p className="mt-4">
-          Projects begin with intake, prioritization, and scoping. Depending on
-          the work, the process can include Excalidraw wireframes, Figma design,
-          implementation, cross-browser and device QA, and launch.
+          Each project begins with a written estimate or Statement of Work
+          describing its deliverables, timeline, and price. Work begins after
+          written approval and any required deposit. Depending on the project,
+          the process may include wireframes, design, implementation, and
+          cross-browser and device testing.
+        </p>
+        <p className="mt-4">
+          We demonstrate completed engineering work on staging or in a video
+          walkthrough. Estimates include up to two revision rounds within scope;
+          additional requests and re-testing after client or third-party CMS
+          changes are billed separately. See the{" "}
+          <Link to="/service-scope" className={LINK_CLASS}>
+            project delivery policy
+          </Link>{" "}
+          for staging, hold, and invoicing details.
         </p>
       </>
     ),

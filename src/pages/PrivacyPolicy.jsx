@@ -1,12 +1,12 @@
 import { Link } from "react-router-dom";
 
-const EFFECTIVE_DATE = new Date("2026-12-06").toLocaleDateString("en-US", {
+const EFFECTIVE_DATE = new Date("2026-12-12").toLocaleDateString("en-US", {
   year: "numeric",
   month: "2-digit",
   day: "2-digit",
   timeZone: "UTC",
 });
-const VERSION = "1.04";
+const VERSION = "1.05";
 
 const LINK_CLASS =
   "text-[#8A1DFF] underline decoration-[#8A1DFF] underline-offset-2 hover:text-[#6A1FCC] hover:decoration-[#6A1FCC]";
@@ -87,8 +87,13 @@ function PrivacyPolicy() {
               <dd className={DD_CLASS}>
                 <p>
                   Users cannot create accounts or upload public content on our
-                  website. We do not collect website login credentials,
-                  usernames, or passwords.
+                  website. For service delivery, clients may provide
+                  credentials or authorize access to their CMS or other
+                  third-party tools. This access is used only for work the
+                  client authorizes and only by the trusted iServiceWeb
+                  representative the client has approved. We do not retain
+                  client-provided passwords or credentials after the work
+                  requiring access is complete.
                 </p>
                 <p className="mt-4">
                   Customer billing profiles, subscriptions, and payment methods

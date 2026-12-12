@@ -1,12 +1,12 @@
 import { Link } from "react-router-dom";
 
-const EFFECTIVE_DATE = new Date("2026-11-29").toLocaleDateString("en-US", {
+const EFFECTIVE_DATE = new Date("2026-12-12").toLocaleDateString("en-US", {
   year: "numeric",
   month: "2-digit",
   day: "2-digit",
   timeZone: "UTC",
 });
-const VERSION = "1.03";
+const VERSION = "1.05";
 
 const LINK_CLASS =
   "text-[#8A1DFF] underline decoration-[#8A1DFF] underline-offset-2 hover:text-[#6A1FCC] hover:decoration-[#6A1FCC]";
@@ -92,11 +92,55 @@ function TermsOfService() {
               </dd>
             </div>
 
+            <div id="project-work" className={ROW_CLASS}>
+              <dt className={DT_CLASS}>Project Work &amp; Delivery</dt>
+              <dd className={DD_CLASS}>
+                <p>
+                  Project work is separate from routine maintenance unless a
+                  written agreement says otherwise. Each project begins with a
+                  written estimate or Statement of Work (SOW) describing the
+                  scope, deliverables, timeline, and pricing. Work begins after
+                  written approval and any required deposit.
+                </p>
+                <p className="mt-4">
+                  Unless the estimate or SOW states otherwise, project work
+                  includes up to two rounds of revisions within the approved
+                  scope. Additional features, layout changes, or re-testing
+                  following client or third-party changes inside the CMS are
+                  billed separately.
+                </p>
+                <p className="mt-4">
+                  Engineering work is complete once the agreed deliverable has
+                  been built, tested across devices, and demonstrated on a
+                  staging or development environment, or through a video
+                  walkthrough. A client&apos;s internal review or live publishing
+                  schedule does not delay engineering completion or milestone
+                  invoicing.
+                </p>
+                <p className="mt-4">
+                  Clients are responsible for providing required copy, media,
+                  access, and approvals within the agreed timeline and for
+                  designating an authorized decision-maker for project approvals
+                  and billing. If a project is delayed for more than 14 business
+                  days because required client content or feedback is missing,
+                  iServiceWeb may invoice completed work and close the active
+                  sprint. Resuming may require re-testing or scheduling
+                  adjustments.
+                </p>
+                <p className="mt-4">
+                  Project work is invoiced at agreed milestones or upon staging
+                  completion; ongoing project hours are billed monthly.
+                  Questions about itemized hours or deliverables must be
+                  raised within 7 business days for timely review. This invoice
+                  review period does not replace or shorten the formal dispute
+                  resolution process or claim periods described in these Terms.
+                </p>
+              </dd>
+            </div>
+
             <div id="return" className={ROW_CLASS}>
               <dt className={DT_CLASS}>Refund Policy</dt>
               <dd className={DD_CLASS}>
-                <p>Effective Date: {EFFECTIVE_DATE}</p>
-
                 <h2 className="text-base font-semibold mt-4 text-gray-900">
                   Refund Eligibility
                 </h2>
@@ -394,6 +438,30 @@ function TermsOfService() {
                   reproduce, distribute, or use our content without express
                   permission. If you believe your intellectual property rights
                   have been infringed upon on our website, please contact us.
+                </p>
+
+                <h2 className="text-base font-semibold mt-4 text-gray-900">
+                  Portfolio &amp; Marketing Use
+                </h2>
+                <p className="mt-1">
+                  Unless the applicable project agreement states otherwise, you
+                  grant iServiceWeb a perpetual, worldwide, non-exclusive,
+                  royalty-free license to display completed deliverables
+                  created by iServiceWeb for you, including screenshots and
+                  publicly available links, in our portfolio, case studies,
+                  website, social media, proposals, and other marketing
+                  materials. We may identify you by business name and use your
+                  logo solely to attribute and describe the work. This license
+                  does not transfer ownership of the deliverables or your
+                  underlying content to iServiceWeb.
+                </p>
+                <p className="mt-4">
+                  We may exercise this right after the work or relevant portion
+                  is publicly launched or otherwise made public by you. We will
+                  not disclose your confidential information, personal data,
+                  or unpublished work without your prior written consent. You
+                  represent that you have authority to grant rights to any
+                  names, logos, or materials you provide for attribution.
                 </p>
               </dd>
             </div>

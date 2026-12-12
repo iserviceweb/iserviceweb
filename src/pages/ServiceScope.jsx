@@ -1,5 +1,4 @@
 import web_design_concept from "../assets/web_design_concept.png";
-import { Link } from "react-router-dom";
 
 function ServiceScope() {
   return (
@@ -33,7 +32,7 @@ function ServiceScope() {
       </div>
 
       <div className="flex justify-between max-sm:px-0 px-4 mx-auto max-w-screen-xl lg:max-w-4xl md:max-w-2xl relative isolate  pt-12 lg:px-2 ">
-        <article className="mx-auto w-full format format-sm sm:format-base lg:format-lg format-blue dark:format-invert">
+        <article className="mx-auto w-full format format-sm sm:format-base lg:format-lg format-blue dark:format-invert text-gray-700">
           <header className="mb-4 lg:mb-6 not-format">
             <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] leading-normal tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900">
               Web Maintenance{" "}
@@ -41,10 +40,10 @@ function ServiceScope() {
                 Service Scope
               </span>
             </h1>
-            <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
-              This page defines exactly what is included in each monthly web
-              maintenance subscription, how to submit requests, and what is
-              considered out-of-scope.
+            <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-700 montserrat-font">
+              This page outlines what is included in our monthly website
+              maintenance plans, how to submit requests, and how project work
+              is scoped, delivered, and billed.
             </p>
           </header>
 
@@ -55,7 +54,10 @@ function ServiceScope() {
 
             {/* Essential Plan */}
             <h3 className="text-xl font-bold text-gray-900 mt-6">
-              Essential Maintenance — $100/month
+              Essential Maintenance{" "}
+              <span className="inline-flex whitespace-nowrap rounded-full border border-[#8A1DFF]/25 bg-gradient-to-r from-[#E2F8FC] to-[#F2E9FF] px-3 py-1 text-sm font-semibold text-[#5A00CC] align-middle">
+                $100/month
+              </span>
             </h3>
             <ul className="list-disc list-inside mt-2 ">
               <li>
@@ -82,7 +84,10 @@ function ServiceScope() {
 
             {/* Standard Plan */}
             <h3 className="text-xl font-bold text-gray-900 mt-6">
-              Standard Maintenance — $225/month
+              Standard Maintenance{" "}
+              <span className="inline-flex whitespace-nowrap rounded-full border border-[#8A1DFF]/25 bg-gradient-to-r from-[#E2F8FC] to-[#F2E9FF] px-3 py-1 text-sm font-semibold text-[#5A00CC] align-middle">
+                $225/month
+              </span>
             </h3>
             <ul className="list-disc list-inside mt-2 ">
               <li>
@@ -109,7 +114,10 @@ function ServiceScope() {
 
             {/* Premium Plan */}
             <h3 className="text-xl font-bold text-gray-900 mt-6">
-              Premium Maintenance — $450/month
+              Premium Maintenance{" "}
+              <span className="inline-flex whitespace-nowrap rounded-full border border-[#8A1DFF]/25 bg-gradient-to-r from-[#E2F8FC] to-[#F2E9FF] px-3 py-1 text-sm font-semibold text-[#5A00CC] align-middle">
+                $450/month
+              </span>
             </h3>
             <ul className="list-disc list-inside mt-2 ">
               <li>
@@ -145,36 +153,70 @@ function ServiceScope() {
                 separate project quote unless explicitly included in a written
                 agreement.
               </p>
-            <section className="mt-12 montserrat-font">
-              <h2 className="text-2xl font-semibold text-gray-900 mb-4">
-                Project-Based Website Services
-              </h2>
-              <p className="text-gray-700 leading-relaxed">
-                Beyond ongoing maintenance, we offer web production and custom
-                website builds, focused landing pages, A/B testing and
-                conversion optimization, and foundational SEO and accessibility
-                improvements. These services are scoped and quoted separately
-                based on the project requirements.
+          </section>
+
+          <section className="mt-12 montserrat-font">
+            <h2 className="text-2xl font-semibold text-gray-900 mb-4">
+              Out-of-Scope / Exclusions
+            </h2>
+            <p className="">
+              The following are{" "}
+              not included in any maintenance plan and will require a separate
+              project quote:
+            </p>
+            <div className="mt-2 space-y-3 text-gray-700">
+              <p>
+                <strong>New Pages & Features:</strong> New landing pages,
+                large-scale redesigns, significant functionality changes, or
+                complex third-party integrations.
               </p>
-              <p className="mt-4 text-gray-700">
-                For a project estimate, please{" "}
-                <Link
-                  to="/connect"
-                  className="text-[#5A00CC] hover:text-[#6A1FCC] font-semibold underline"
-                >
-                  contact us
-                </Link>{" "}
-                with your goals, desired deliverables, and timeline. We’ll
-                review the scope and provide a tailored proposal before work
-                begins.
+              <p>
+                <strong>Testing & Optimization Projects:</strong> A/B test
+                setup and conversion experiments are separate projects, except
+                for work explicitly included in a written agreement.
               </p>
-            </section>
+              <p>
+                <strong>Defining a &quot;Task&quot;:</strong> Maintenance tasks refer to
+                discrete updates (text changes, image swaps, or CSS tweaks) that
+                fit within your plan&apos;s allocated time.
+              </p>
+              <p>
+                <strong>Platform Migrations:</strong> Moving to a new CMS,
+                domain transfers, or major architecture changes.
+              </p>
+              <p>
+                <strong>Professional Services:</strong> Hosting setup,
+                professional email (Google Workspace/Outlook), marketing/SEO
+                strategy, and standalone accessibility or SEO audits. The
+                monthly technical SEO audit listed in Premium remains included
+                in that plan.
+              </p>
+              <p>
+                <strong>Third-Party Costs:</strong> Any costs for plugins,
+                themes, licenses, or software are the responsibility of the
+                client.
+              </p>
+              <p>
+                <strong>Large-scale Content:</strong> Extensive copywriting or
+                original graphic design/branding assets.
+              </p>
+              <p>
+                <strong>Project vs. Maintenance:</strong> Any request exceeding
+                the scope of &quot;routine maintenance&quot; or your plan&apos;s allotted time
+                will be quoted as a separate project or billed at an hourly
+                rate.
+              </p>
+            </div>
+            <p className="mt-4 ">
+              Extra work will always require client approval before it is
+              performed or billed.
+            </p>
           </section>
 
           <figure className="my-8 montserrat-font">
             <img
               src={web_design_concept}
-              alt="Website maintenance illustration"
+              alt="Web design concept illustration"
               className="rounded-lg shadow-lg w-full max-w-2xl mx-auto"
               width={1536}
               height={1024}
@@ -183,7 +225,108 @@ function ServiceScope() {
 
           <section className="mt-12 montserrat-font">
             <h2 className="text-2xl font-semibold text-gray-900 mb-4">
-              Request Submission & Turnaround
+              Project-Based Website Services &amp; Delivery Policy
+            </h2>
+            <p className="text-gray-700 leading-relaxed">
+              Beyond ongoing monthly maintenance plans, iServiceWeb provides
+              custom website builds, redesigns, landing pages, interactive
+              feature development, and targeted optimization or SEO projects
+              for non-subscribed and subscribed clients alike. Because project
+              work falls outside routine monthly maintenance, it is governed
+              by the following strict delivery and billing terms:
+            </p>
+
+            <section className="mt-8">
+              <h3 className="text-xl font-semibold text-gray-900 mb-4">
+                How We Work
+              </h3>
+              <ol className="list-decimal list-inside space-y-3 text-gray-700">
+                <li>
+                <strong>Define the project:</strong> We agree on the
+                deliverables, timeline, and price in a written estimate or
+                Statement of Work before work begins.
+                </li>
+                <li>
+                <strong>Build and test:</strong> We develop the agreed work,
+                test it across devices, and demonstrate it on staging or in a
+                video walkthrough.
+                </li>
+                <li>
+                <strong>Review and refine:</strong> You provide feedback and
+                receive up to two revision rounds within the agreed scope.
+                Additional requests are handled as separately billed work.
+                </li>
+                <li>
+                <strong>Complete and bill:</strong> Staging demonstration
+                marks engineering completion; invoicing follows the agreed
+                milestones even if your team schedules live publication later.
+                </li>
+              </ol>
+            </section>
+
+            <section className="mt-8">
+              <h3 className="text-xl font-semibold text-gray-900 mb-4">
+                Delivery &amp; Billing Terms
+              </h3>
+              <div className="space-y-4 text-gray-700">
+                <p>
+                  <strong>Defined Scope &amp; Pre-Approval:</strong> Every
+                  project begins with a written estimate or Statement of Work
+                  (SOW) outlining deliverables, timeline, and estimated hours
+                  or fixed pricing. Work does not begin until written approval
+                  (and any required deposit) is received.
+                </p>
+                <p>
+                  <strong>What Counts as Project Work (vs. Maintenance):</strong>{" "}
+                  Any multi-step build, custom CMS structure, interactive
+                  component/modal, new page, third-party integration, or
+                  cumulative requests exceeding routine plan hours are billed
+                  as project work.
+                </p>
+                <p>
+                  <strong>
+                    Staging Completion &amp; &quot;Built vs. Published&quot; Rule:
+                  </strong>{" "}
+                  A deliverable is considered complete once it has been built,
+                  tested across devices, and demonstrated on a
+                  staging/development environment (or via video walkthrough).
+                  If a client requests a hold on publishing to the live site
+                  while awaiting internal review, final copy, or team assets,
+                  the engineering work is still billable upon staging
+                  completion.
+                </p>
+                <p>
+                  <strong>Client Delays &amp; Hold Policy:</strong> Clients are
+                  responsible for providing required copy, media, credentials,
+                  and approvals within the agreed timeline. If a project is
+                  paused or delayed for more than 14 business days due to
+                  missing client content or feedback, iServiceWeb reserves the
+                  right to invoice for all completed work to date and close the
+                  active sprint. Resuming work after an extended hold may
+                  require re-testing or scheduling adjustments.
+                </p>
+                <p>
+                  <strong>Revisions &amp; Additional Requests:</strong> Project
+                  estimates include up to two (2) rounds of revisions within
+                  the original scope. Additional feature requests, layout
+                  changes, or re-testing caused by third-party/client edits
+                  inside the CMS (such as Webflow) are tracked and billed
+                  separately.
+                </p>
+                <p>
+                  <strong>Single Point of Contact:</strong> For project
+                  approvals and billing, the client must designate an
+                  authorized decision-maker. Once work is approved or
+                  demonstrated on staging, invoices are due per the stated
+                  invoice terms regardless of internal client launch schedules.
+                </p>
+              </div>
+            </section>
+          </section>
+
+          <section className="mt-12 montserrat-font">
+            <h2 className="text-2xl font-semibold text-gray-900 mb-4">
+              Request Submission &amp; Turnaround
             </h2>
 
             <p className="">
@@ -197,21 +340,21 @@ function ServiceScope() {
               </a>{" "}
               with the following:
             </p>
-            <ul className="list-disc list-inside mt-4 space-y-3 ">
-              <li>
+            <div className="mt-4 space-y-3 text-gray-700">
+              <p>
                 <strong>Essential Plan:</strong> Initial response within 48
                 hours. Task completion typically within 3–5 business days.
-              </li>
-              <li>
+              </p>
+              <p>
                 <strong>Standard Plan:</strong> Initial response within 24
                 hours. Task completion typically within 1–2 business days.
-              </li>
-              <li>
+              </p>
+              <p>
                 <strong>Premium Plan:</strong> Priority response within 12 hours
                 (same-day). Task completion typically within 24 hours for minor
                 updates.
-              </li>
-            </ul>
+              </p>
+            </div>
             <p className="mt-4 text-sm ">
               *Note: Complex functional changes or large-scale updates may
               require additional time regardless of tier, which will be
@@ -219,107 +362,62 @@ function ServiceScope() {
             </p>
           </section>
 
-          <section className="mt-12 montserrat-font">
-            <h2 className="text-2xl font-semibold text-gray-900 mb-4">
-              Out-of-Scope / Exclusions
-            </h2>
-            <p className="">
-              The following are{" "}
-              <strong>not included in any maintenance plan</strong> and will
-              require a separate project quote:
-            </p>
-            <ul className="list-disc list-inside mt-2 space-y-1 ">
-              <li>
-                <strong>New Pages & Features:</strong> New landing pages,
-                large-scale redesigns, significant functionality changes, or
-                complex third-party integrations.
-              </li>
-              <li>
-                <strong>Testing & Optimization Projects:</strong> A/B test
-                setup and conversion experiments are separate projects, except
-                for work explicitly included in a written agreement.
-              </li>
-              <li>
-                <strong>Defining a &quot;Task&quot;:</strong> Maintenance tasks refer to
-                discrete updates (text changes, image swaps, or CSS tweaks) that
-                fit within your plan&apos;s allocated time.
-              </li>
-              <li>
-                <strong>Platform Migrations:</strong> Moving to a new CMS,
-                domain transfers, or major architecture changes.
-              </li>
-              <li>
-                <strong>Professional Services:</strong> Hosting setup,
-                professional email (Google Workspace/Outlook), marketing/SEO
-                strategy, and standalone accessibility or SEO audits. The
-                monthly technical SEO audit listed in Premium remains included
-                in that plan.
-              </li>
-              <li>
-                <strong>Third-Party Costs:</strong> Any costs for plugins,
-                themes, licenses, or software are the responsibility of the
-                client.
-              </li>
-              <li>
-                <strong>Large-scale Content:</strong> Extensive copywriting or
-                original graphic design/branding assets.
-              </li>
-              <li>
-                <strong>Project vs. Maintenance:</strong> Any request exceeding
-                the scope of &quot;routine maintenance&quot; or your plan&apos;s allotted time
-                will be quoted as a separate project or billed at an hourly
-                rate.
-              </li>
-            </ul>
-            <p className="mt-4 ">
-              Extra work will <strong>always require client approval</strong>{" "}
-              before it is performed or billed.
-            </p>
-          </section>
-
           <section className="mt-8 montserrat-font border-t pt-8">
             <h2 className="text-2xl font-semibold text-gray-900 mb-4">
               Billing & Policy
             </h2>
-            <ul className="list-disc list-inside space-y-2 ">
-              <li>
+            <div className="space-y-3 text-gray-700">
+              <p>
                 <strong>Automatic Billing:</strong> Subscriptions are billed
                 monthly or yearly via Stripe. Yearly plans include a $50
                 discount.
-              </li>
-              <li>
+              </p>
+              <p>
                 <strong>No Rollover Policy:</strong> To ensure consistent
                 availability for all partners, unused monthly hours or tasks do
                 not roll over to the following month.
-              </li>
-              <li>
+              </p>
+              <p>
                 <strong>Management:</strong> Clients may manage their
                 subscription at any time—update payment methods, upgrade,
                 downgrade, or cancel via the client portal.
-              </li>
-            </ul>
+              </p>
+              <p>
+                <strong>Project Invoicing &amp; Dispute Window:</strong> Project
+                work is billed upon milestone or staging completion (or monthly
+                for ongoing project hours). Any questions regarding itemized
+                hours or deliverables must be raised within 7 business days of
+                invoice receipt.
+              </p>
+            </div>
           </section>
 
           <section className="mt-12 montserrat-font">
             <h2 className="text-2xl font-semibold text-gray-900 mb-4">
               Client Responsibilities
             </h2>
-            <ul className="list-disc list-inside mt-2 space-y-2">
-              <li>
+            <div className="mt-2 space-y-3 text-gray-700">
+              <p>
                 <strong>Platform Access:</strong> Provide necessary credentials
                 (CMS login, GitHub, Webflow, or FTP/SFTP) to perform updates.
-              </li>
-              <li>
+              </p>
+              <p>
                 <strong>Clear Briefing:</strong> Provide specific instructions,
                 copy, and high-resolution files for all requested content
                 changes.
-              </li>
-              <li>
+              </p>
+              <p>
                 <strong>Site Integrity:</strong> Ensure the website is in a
                 maintainable state and notify me of any third-party changes made
                 to the code.
-              </li>
-            </ul>
+              </p>
+              <p>
+                <strong>Authorized Billing &amp; Approval Contact:</strong>{" "}
+                Designate a primary point of contact for project sign-offs and
+                invoice approvals, and provide final content/assets on schedule
+                so completed staging work is not held indefinitely.
+              </p>
+            </div>
           </section>
 
           <section className="mt-12 mb-12 montserrat-font">
