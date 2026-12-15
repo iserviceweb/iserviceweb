@@ -1,7 +1,11 @@
 import autoRepairWebsite from "../assets/Auto_Repair_Website.png";
 import autoRepairWebsiteRedesign from "../assets/Auto_Repair_website_2.png";
 import { Link } from "react-router-dom";
-import { InformationCircleIcon } from "@heroicons/react/20/solid";
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  InformationCircleIcon,
+} from "@heroicons/react/20/solid";
 import { useState, useRef, useEffect } from "react";
 
 const SERVICES = [
@@ -67,7 +71,31 @@ const IMAGES = [
 
 function ServiceSection() {
   const [openServiceIndex, setOpenServiceIndex] = useState(null);
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
   const activeItemRef = useRef(null);
+  const touchStartX = useRef(null);
+
+  const showAdjacentImage = (direction) => {
+    setActiveImageIndex(
+      (currentIndex) =>
+        (currentIndex + direction + IMAGES.length) % IMAGES.length,
+    );
+  };
+
+  const handleImageTouchStart = (event) => {
+    touchStartX.current = event.touches[0]?.clientX ?? null;
+  };
+
+  const handleImageTouchEnd = (event) => {
+    const startX = touchStartX.current;
+    const endX = event.changedTouches[0]?.clientX;
+    touchStartX.current = null;
+    if (startX === null || endX === undefined) return;
+
+    const distance = endX - startX;
+    if (Math.abs(distance) < 50) return;
+    showAdjacentImage(distance < 0 ? 1 : -1);
+  };
 
   useEffect(() => {
     if (openServiceIndex === null) return;
@@ -131,30 +159,46 @@ function ServiceSection() {
         </nav>
 
         {/* Image gallery */}
-        <div className="mx-auto mt-6 max-w-2xl px-4 sm:px-6 lg:grid lg:max-w-7xl lg:grid-cols-2 lg:gap-x-8 lg:px-8">
-          {IMAGES.map((image, index) => (
-            <figure
-              key={image.label}
-              className={`${index === 0 ? "hidden lg:block" : ""}`}
-            >
-              <figcaption className="mb-2 text-sm font-semibold uppercase tracking-wide text-gray-600 montserrat-font">
-                {image.label}
-              </figcaption>
-              <div
-                className={`aspect-square overflow-hidden rounded-lg shadow-lg ${
-                  index === 0
-                    ? "border border-gray-400/50 bg-slate-200 bg-opacity-[0.11] backdrop-blur-xl"
-                    : "border border-gray-500/50 bg-slate-300 bg-opacity-[0.18] backdrop-blur-xl"
-                }`}
+        <div className="mx-auto mt-6 max-w-2xl px-4 sm:px-6 lg:max-w-7xl lg:px-8">
+          <div
+            className="touch-pan-y lg:hidden"
+            onTouchStart={handleImageTouchStart}
+            onTouchEnd={handleImageTouchEnd}
+          >
+            <ServiceImage image={IMAGES[activeImageIndex]} />
+            <div className="mt-4 flex items-center justify-center gap-5">
+              <button
+                type="button"
+                aria-label="Show previous service image"
+                onClick={() => showAdjacentImage(-1)}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#8A1DFF]/25 bg-white text-[#8A1DFF] shadow-sm transition hover:bg-[#F4EEFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A1DFF]"
               >
-                <img
-                  src={image.src}
-                  alt={image.alt}
-                  className="h-full w-full object-contain"
-                />
-              </div>
-            </figure>
-          ))}
+                <ChevronLeftIcon className="h-5 w-5" aria-hidden="true" />
+              </button>
+              <p
+                aria-live="polite"
+                aria-atomic="true"
+                className="min-w-24 text-center text-sm font-medium text-gray-600 montserrat-font"
+              >
+                {IMAGES[activeImageIndex].label} · {activeImageIndex + 1} of{" "}
+                {IMAGES.length}
+              </p>
+              <button
+                type="button"
+                aria-label="Show next service image"
+                onClick={() => showAdjacentImage(1)}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#8A1DFF]/25 bg-white text-[#8A1DFF] shadow-sm transition hover:bg-[#F4EEFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A1DFF]"
+              >
+                <ChevronRightIcon className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          <div className="hidden lg:grid lg:grid-cols-2 lg:gap-x-8">
+            {IMAGES.map((image) => (
+              <ServiceImage key={image.label} image={image} />
+            ))}
+          </div>
         </div>
 
         {/* Service info */}
@@ -267,6 +311,31 @@ function ServiceSection() {
         </div>
       </div>
     </div>
+  );
+}
+
+function ServiceImage({ image }) {
+  const isBeforeImage = image.label === "Before";
+
+  return (
+    <figure>
+      <figcaption className="mb-2 text-sm font-semibold uppercase tracking-wide text-gray-600 montserrat-font">
+        {image.label}
+      </figcaption>
+      <div
+        className={`aspect-square overflow-hidden rounded-lg shadow-lg ${
+          isBeforeImage
+            ? "border border-gray-400/50 bg-slate-200 bg-opacity-[0.11] backdrop-blur-xl"
+            : "border border-gray-500/50 bg-slate-300 bg-opacity-[0.18] backdrop-blur-xl"
+        }`}
+      >
+        <img
+          src={image.src}
+          alt={image.alt}
+          className="h-full w-full object-contain"
+        />
+      </div>
+    </figure>
   );
 }
 

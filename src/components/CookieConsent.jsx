@@ -112,26 +112,15 @@ const CookieConsentBanner = () => {
           </h2>
 
           <p className="mt-2 text-xs leading-5 text-gray-600 dark:text-gray-300 montserrat-font sm:mt-4 sm:text-sm">
-            <span className="sm:hidden">
-              We use cookies to improve your experience.{" "}
-              <Link
-                to="/privacy"
-                className="font-semibold text-[#5A00CC] underline underline-offset-2 hover:text-[#4A0FAF]"
-              >
-                Details
-              </Link>
-            </span>
-            <span className="hidden sm:inline">
-              We use cookies to ensure that we give you the best experience on our
-              website.{" "}
-              <Link
-                to="/privacy"
-                className="font-semibold text-[#5A00CC] underline underline-offset-2 hover:text-[#4A0FAF]"
-              >
-                Read cookies policies
-              </Link>
-              .
-            </span>
+            Some cookies are needed to run this site. If you accept, we also use
+            cookies for analytics and live chat.{" "}
+            <Link
+              to="/privacy"
+              className="font-semibold text-[#5A00CC] underline underline-offset-2 hover:text-[#4A0FAF]"
+            >
+              Privacy
+            </Link>
+            .
           </p>
 
           <div className="flex items-center justify-end mt-3 gap-x-4 shrink-0 flex-row-reverse sm:justify-between sm:mt-4">

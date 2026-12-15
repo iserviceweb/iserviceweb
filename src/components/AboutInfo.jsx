@@ -12,7 +12,7 @@ import iswTeam1821 from "../assets/isw_team_1821.webp";
 
 function AboutInfo() {
   return (
-    <div className=" relative isolate overflow-hidden bg-[#FBFCFD] px-6 py-24 sm:py-32 lg:px-0">
+    <div className="relative isolate overflow-hidden bg-[#FBFCFD]">
       <div className="absolute inset-0 -z-10 overflow-hidden">
         <svg
           className="absolute left-[max(50%,25rem)] top-0 h-[64rem] w-[128rem] -translate-x-1/2 stroke-gray-200 [mask-image:radial-gradient(64rem_64rem_at_top,white,transparent)]"
@@ -44,135 +44,157 @@ function AboutInfo() {
           />
         </svg>
       </div>
-      <div className="mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 lg:mx-0 lg:max-w-none lg:grid-cols-2 lg:items-start lg:gap-y-10">
-        <div className="lg:col-span-2 lg:col-start-1 lg:row-start-1 lg:mx-auto lg:grid lg:w-full lg:max-w-7xl lg:grid-cols-2 lg:gap-x-8 lg:px-8">
-          <div className="lg:pr-4">
-            <div className="lg:max-w-lg relative isolate  pt-12  lg:px-2 ">
-              <p className="text-sm font-semibold text-[#8A1DFF] mb-2 tracking-tight">
-                About iServiceWeb
-              </p>
-              <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem]  max-sm:text-[1.72rem] font-normal text-gray-900 leading-tight">
-                Beyond the Launch
-              </h1>
 
-              <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
-                Most businesses need more than a successful launch. iServiceWeb
-                helps keep websites secure, current, and performing well—and
-                helps clients build what comes next.
-              </p>
+      <section className="bg-[#E2F8FC]/60 px-6 pb-16 pt-24 text-center sm:pb-20 sm:pt-28 lg:px-8">
+        <div className="mx-auto max-w-3xl">
+          <p className="mb-2 text-sm font-semibold tracking-tight text-[#8A1DFF]">
+            About iServiceWeb
+          </p>
+          <h1 className="text-[1.72rem] font-normal leading-tight text-gray-900 sm:text-[2rem] md:text-[3rem] lg:text-6xl">
+            Beyond the Launch
+          </h1>
+          <p className="montserrat-font mt-6 text-lg leading-8 text-gray-600 max-sm:text-[1rem]">
+            Most businesses need more than a successful launch. They need a
+            website that stays current, secure, and useful as their needs
+            change. iServiceWeb provides monthly maintenance and technical
+            support to help keep sites dependable.
+          </p>
+          <p className="montserrat-font mt-4 text-lg leading-8 text-gray-600 max-sm:text-[1rem]">
+            For needs beyond routine care, we take on standalone projects for
+            subscribed and non-subscribed clients—from custom builds, redesigns,
+            and landing pages to interactive features and targeted optimization
+            or SEO. We work with each client to understand their goals, agree on
+            scope, and choose practical next steps.
+          </p>
+        </div>
+      </section>
 
-              <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                <div className="rounded-2xl border border-gray-200 bg-white/80 p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F2E9FF] text-[#5A00CC]">
-                    <BoltIcon className="h-5 w-5" aria-hidden="true" />
-                  </div>
-                  <h2 className="mt-4 text-lg font-semibold text-gray-900 montserrat-font">
-                    Ongoing website care
-                  </h2>
-                  <p className="mt-2 text-sm leading-6 text-gray-700 montserrat-font">
-                    Monthly maintenance for updates, security, performance, and
-                    technical support.
-                  </p>
+      <section
+        aria-labelledby="about-services-title"
+        className="px-6 pb-16 pt-10 sm:pb-20 sm:pt-12 lg:px-8"
+      >
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-x-12 gap-y-12 lg:grid-cols-2">
+          <div>
+            <h2
+              id="about-services-title"
+              className="mb-6 text-2xl font-normal tracking-tight text-gray-900 sm:text-3xl"
+            >
+              Our core services
+            </h2>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="rounded-2xl border border-gray-200 bg-white/80 p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F2E9FF] text-[#5A00CC]">
+                  <BoltIcon className="h-5 w-5" aria-hidden="true" />
                 </div>
-
-                <div className="rounded-2xl border border-[#8A1DFF]/20 bg-gradient-to-br from-[#E2F8FC] to-[#F2E9FF] p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/80 text-[#5A00CC]">
-                    <LightBulbIcon className="h-5 w-5" aria-hidden="true" />
-                  </div>
-                  <h2 className="mt-4 text-lg font-semibold text-gray-900 montserrat-font">
-                    Standalone projects
-                  </h2>
-                  <p className="mt-2 text-sm leading-6 text-gray-700 montserrat-font">
-                    Custom builds, redesigns, landing pages, interactive
-                    features, and targeted optimization or SEO—for subscribed
-                    and non-subscribed clients.
-                  </p>
-                </div>
+                <h3 className="montserrat-font mt-4 text-lg font-semibold text-gray-900">
+                  Ongoing website care
+                </h3>
+                <p className="montserrat-font mt-2 text-sm leading-6 text-gray-700">
+                  Monthly maintenance for updates, security, performance, and
+                  technical support.
+                </p>
               </div>
 
-              <p className="mt-6 text-base leading-7 text-gray-700 montserrat-font">
-                From ongoing care to a focused build, we work collaboratively
-                and shape each engagement around your goals.
-              </p>
-
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Link
-                  to="/service-scope"
-                  className="inline-flex items-center rounded-md bg-[#8A1DFF] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#6A1FCC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8A1DFF] montserrat-font"
-                >
-                  Explore services
-                </Link>
-                <Link
-                  to="/case-study"
-                  className="inline-flex items-center rounded-md border border-[#8A1DFF]/40 bg-white px-4 py-2.5 text-sm font-semibold text-[#5A00CC] transition hover:bg-[#F4EEFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8A1DFF] montserrat-font"
-                >
-                  See a case study
-                </Link>
+              <div className="rounded-2xl border border-[#8A1DFF]/20 bg-gradient-to-br from-[#E2F8FC] to-[#F2E9FF] p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/80 text-[#5A00CC]">
+                  <LightBulbIcon className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <h3 className="montserrat-font mt-4 text-lg font-semibold text-gray-900">
+                  Standalone projects
+                </h3>
+                <p className="montserrat-font mt-2 text-sm leading-6 text-gray-700">
+                  Custom builds, redesigns, landing pages, interactive features,
+                  and targeted optimization or SEO—for subscribed and
+                  non-subscribed clients.
+                </p>
               </div>
             </div>
-          </div>
-        </div>
-        <div className="md:mx-auto lg:mt-24 lg:py-20 lg:sticky lg:top-4 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <img
-            className="max-sm:w-[14rem] max-sm:mx-auto max-md:mx-auto sm:w-[22rem] lg:w-[150%] lg:-translate-x-48 lg:max-w-none rounded-xl"
-            src={iswTeam1280}
-            srcSet={`${iswTeam320} 320w, ${iswTeam640} 640w, ${iswTeam960} 960w, ${iswTeam1280} 1280w, ${iswTeam1821} 1821w`}
-            sizes="(max-width: 639px) 14rem, (max-width: 1023px) 22rem, 75vw"
-            alt="Our Team"
-            width={1821}
-            height={1024}
-          />
-        </div>
-        <div className="lg:col-span-2 lg:col-start-1 lg:row-start-2 lg:mx-auto lg:grid lg:w-full lg:max-w-7xl lg:grid-cols-2 lg:gap-x-8 lg:px-8">
-          <div className="lg:pr-4">
-            <div className="max-w-xl text-base leading-7 text-gray-700 lg:max-w-lg">
-              <h2 className="text-sm font-semibold text-[#8A1DFF] mb-2 tracking-tight">
-                Why iServiceWeb?
-              </h2>
-              <ul role="list" className="mt-8 space-y-8 text-gray-600">
-                <li className="flex gap-x-3">
-                  <LightBulbIcon
-                    className="mt-1 h-5 w-5 flex-none text-[#8A1DFF]"
-                    aria-hidden="true"
-                  />
-                  <span className="montserrat-font">
-                    <strong className="font-semibold text-gray-900">
-                      Innovation:
-                    </strong>{" "}
-                    Cutting-edge digital solutions using the latest tools and
-                    technologies.
-                  </span>
-                </li>
-                <li className="flex gap-x-3">
-                  <ArrowsPointingInIcon
-                    className="mt-1 h-5 w-5 flex-none text-[#8A1DFF]"
-                    aria-hidden="true"
-                  />
-                  <span className="montserrat-font">
-                    <strong className="font-semibold text-gray-900">
-                      Client-Focus:
-                    </strong>{" "}
-                    Tailored solutions to meet your unique needs.
-                  </span>
-                </li>
-                <li className="flex gap-x-3">
-                  <BoltIcon
-                    className="mt-1 h-5 w-5 flex-none text-[#8A1DFF]"
-                    aria-hidden="true"
-                  />
-                  <span className="montserrat-font">
-                    <strong className="font-semibold text-gray-900">
-                      Empowering Growth:
-                    </strong>{" "}
-                    Solutions and resources designed to help you succeed and
-                    scale.
-                  </span>
-                </li>
-              </ul>
+
+            <p className="montserrat-font mt-6 text-base leading-7 text-gray-700">
+              From ongoing care to a focused build, we work collaboratively and
+              shape each engagement around your goals.
+            </p>
+
+            <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <Link
+                to="/service-scope"
+                className="montserrat-font flex h-11 w-full items-center justify-center rounded-md bg-[#8A1DFF] px-4 text-center text-sm font-semibold text-white shadow-sm transition hover:bg-[#6A1FCC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8A1DFF]"
+              >
+                Explore services
+              </Link>
+              <Link
+                to="/case-study"
+                className="montserrat-font flex h-11 w-full items-center justify-center rounded-md border border-[#8A1DFF]/40 bg-white px-4 text-center text-sm font-semibold text-[#5A00CC] transition hover:bg-[#F4EEFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8A1DFF]"
+              >
+                See a case study
+              </Link>
             </div>
           </div>
+
+          <div className="mx-auto w-full max-w-2xl lg:max-w-none">
+            <img
+              className="aspect-[3/2] w-full rounded-xl object-cover object-right shadow-xl ring-1 ring-gray-400/10"
+              src={iswTeam1280}
+              srcSet={`${iswTeam320} 320w, ${iswTeam640} 640w, ${iswTeam960} 960w, ${iswTeam1280} 1280w, ${iswTeam1821} 1821w`}
+              sizes="(max-width: 639px) 100vw, (max-width: 1023px) 100vw, 45vw"
+              alt="Our Team"
+              width={1821}
+              height={1024}
+              loading="lazy"
+            />
+          </div>
         </div>
-      </div>
+      </section>
+
+      <section className="bg-white/70 px-6 py-16 sm:py-20 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <h2 className="text-2xl font-normal tracking-tight text-gray-900 sm:text-3xl">
+            Why iServiceWeb?
+          </h2>
+          <ul
+            role="list"
+            className="mt-8 grid gap-8 text-gray-600 md:grid-cols-3"
+          >
+            <li className="flex gap-x-3">
+              <LightBulbIcon
+                className="mt-1 h-5 w-5 flex-none text-[#8A1DFF]"
+                aria-hidden="true"
+              />
+              <span className="montserrat-font">
+                <strong className="font-semibold text-gray-900">
+                  Innovation:
+                </strong>{" "}
+                Cutting-edge digital solutions using the latest tools and
+                technologies.
+              </span>
+            </li>
+            <li className="flex gap-x-3">
+              <ArrowsPointingInIcon
+                className="mt-1 h-5 w-5 flex-none text-[#8A1DFF]"
+                aria-hidden="true"
+              />
+              <span className="montserrat-font">
+                <strong className="font-semibold text-gray-900">
+                  Client-Focus:
+                </strong>{" "}
+                Tailored solutions to meet your unique needs.
+              </span>
+            </li>
+            <li className="flex gap-x-3">
+              <BoltIcon
+                className="mt-1 h-5 w-5 flex-none text-[#8A1DFF]"
+                aria-hidden="true"
+              />
+              <span className="montserrat-font">
+                <strong className="font-semibold text-gray-900">
+                  Empowering Growth:
+                </strong>{" "}
+                Solutions and resources designed to help you succeed and scale.
+              </span>
+            </li>
+          </ul>
+        </div>
+      </section>
     </div>
   );
 }

@@ -1,30 +1,20 @@
 import { Link } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { SparklesIcon } from "@heroicons/react/24/outline";
 
 const pageTitles = [
-  "Enhance Your Online Presence Today.",
-  "Let Us Improve Your Website.",
-  "Website Issues? Look No Further.",
-  "Your Trusted Web Services Partner.",
-  "Need a Website? We’ve Got You Covered.",
-  "Optimize Your Website’s Performance.",
-  "Your Website, Our Priority.",
-  "Maintain Your Website with Ease.",
+  "Website maintenance and custom projects for your business.",
+  "Build a new website. Keep it working after launch.",
+  "From custom builds to ongoing website care.",
+  "Keep your website current while you focus on your business.",
+  "Website support for what your business needs next.",
+  "Build, maintain, and improve your website with iServiceWeb.",
 ];
 
 function Intro() {
   const [pageTitle] = useState(
     () => pageTitles[Math.floor(Math.random() * pageTitles.length)],
   );
-
-  useEffect(() => {
-    const previousTitle = document.title;
-    document.title = pageTitle;
-    return () => {
-      document.title = previousTitle;
-    };
-  }, [pageTitle]);
 
   return (
     <div className="bg-[#FBFCFD]">
@@ -44,13 +34,11 @@ function Intro() {
         <div className="mx-auto max-w-4xl pt-20 pb-12 sm:pt-20 sm:pb-12 lg:py-44">
           <div className="mb-6 flex justify-center text-center sm:mb-8">
             <Link
-              to="/connect"
+              to="/connect?service=free-consultation"
               className="inline-flex flex-wrap items-center justify-center gap-x-3 rounded-lg bg-gradient-to-r from-[#7C3AED] to-[#4F46E5] px-3 py-1 text-xs leading-6 text-white montserrat-font transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7C3AED]"
             >
-              <span className="font-semibold">Free consultation</span>
-              <span className="whitespace-nowrap font-semibold underline underline-offset-2">
-                Talk to an expert <span aria-hidden="true">&rarr;</span>
-              </span>
+              <span className="font-semibold">Book a free consultation</span>
+              <span aria-hidden="true">&rarr;</span>
             </Link>
           </div>
           <div className="text-center">
@@ -83,13 +71,13 @@ function Intro() {
             <div className="mt-7 flex justify-center">
               <Link
                 to="/faq"
-                className="faq-assistant-cta inline-flex items-center gap-2 rounded-full border border-[#8A1DFF]/40 bg-gradient-to-r from-[#E2F8FC] to-[#F2E9FF] px-5 py-3 text-sm font-semibold text-[#5A00CC] shadow-sm transition-all hover:from-[#D3F4FB] hover:to-[#E9D5FF] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8A1DFF]"
+                className="faq-assistant-cta inline-flex items-center gap-2 rounded-full border border-[#8A1DFF]/40 bg-gradient-to-r from-[#E2F8FC] to-[#F2E9FF] px-5 py-3 text-sm font-semibold text-[#5A00CC] transition-all hover:from-[#D3F4FB] hover:to-[#E9D5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8A1DFF]"
               >
                 <SparklesIcon
                   aria-hidden="true"
-                  className="relative z-10 h-4 w-4"
+                  className="h-4 w-4"
                 />
-                <span className="relative z-10 montserrat-font">
+                <span className="montserrat-font">
                   Try our FAQ assistant
                 </span>
               </Link>

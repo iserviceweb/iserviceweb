@@ -60,7 +60,7 @@ export default function Modals({ open, setOpen, isProjectInquiry = false }) {
                       <div className="mt-2">
                         <p className="text-sm text-gray-500 montserrat-font">
                           {isProjectInquiry
-                            ? "Thank you for your project inquiry. We’ll review your brief and follow up to confirm the scope, timing, and any details needed. If we’re aligned, we’ll send a written estimate or Statement of Work for your approval. Work begins after written approval and any required deposit; we’ll then confirm the schedule and kickoff steps."
+                            ? "Thank you for your project inquiry. We’ll review the information you shared and follow up to confirm the project scope and timing. If we’re aligned, we’ll send a written estimate or Statement of Work for your approval. Work begins after written approval and any required deposit; we’ll then confirm the schedule and kickoff steps."
                             : "Thank you! One of our trusted team memebers will contact you within 24-72 hours to begin your website journey. 😀"}
                         </p>
                       </div>

@@ -20,9 +20,13 @@ function Connect() {
   const [searchParams] = useSearchParams();
   const hasCustomWebsiteRequest =
     searchParams.get("service") === "custom-website";
+  const hasFreeConsultationRequest =
+    searchParams.get("service") === "free-consultation";
   const initialSelectedService = hasCustomWebsiteRequest
     ? "Custom Website Build"
-    : "General Question";
+    : hasFreeConsultationRequest
+      ? "Free Consultation"
+      : "General Question";
   const [formData, setFormData] = useState(() => ({
     name: "",
     last: "",
@@ -40,7 +44,9 @@ function Connect() {
   }));
 
   const [isEditing, setIsEditing] = useState(true);
-  const [showBookingComponent, setShowBookingComponent] = useState(false);
+  const [showBookingComponent, setShowBookingComponent] = useState(
+    hasFreeConsultationRequest,
+  );
   const [showSuccessMessage, setShowSuccessMessage] = useState(false);
   const [isProjectInquiry, setIsProjectInquiry] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -48,6 +54,8 @@ function Connect() {
   const isCustomWebsiteInquiry =
     hasCustomWebsiteRequest &&
     formData.selectedService === "Custom Website Build";
+  const isBookingInquiry =
+    showBookingComponent || formData.selectedService === "Free Consultation";
 
   const navigation = useNavigate();
   const phoneNumberWithCountry = `${formData.country}-${formData.phone}`;
@@ -216,7 +224,7 @@ function Connect() {
       <div className=" text-center isolate px-6 pt-20 lg:px-8 relative  ">
         <ConnectIntro
           isCustomWebsiteInquiry={isCustomWebsiteInquiry}
-          isBookingInquiry={showBookingComponent}
+          isBookingInquiry={isBookingInquiry}
         />
       </div>
       <div className="bg-[#FBFCFD] isolate">
