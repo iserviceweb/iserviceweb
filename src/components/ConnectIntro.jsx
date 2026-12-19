@@ -50,8 +50,8 @@ function ConnectIntro({ isCustomWebsiteInquiry, isBookingInquiry }) {
                   ? "Share your goals, key pages or features, and timeline. We’ll review your project and follow up about a tailored quote."
                   : "Tell us about your goals, the pages or features you need, and your timeline. We’ll review your project and follow up with a tailored quote. Custom website projects are scoped separately from maintenance plans."
                 : isSmallScreen
-                  ? "Let’s connect. Request a free consultation or send us a question below. Once submitted, our team will review your details and respond promptly. We’re excited to collaborate and help your business grow."
-                  : "We’re excited to help you take the next step in your digital journey. Use the form below to request a free consultation or send us a general inquiry. Once submitted, our team will promptly review your information to provide the best possible guidance for your project. We believe in building lasting partnerships, and we can’t wait to see what we can achieve together."}
+                  ? "Tell us what you need, and we’ll get back to you promptly."
+                  : "Have a question or project in mind? Tell us a little about what you need, and our team will follow up with the best next step."}
           </p>
         </div>
       </div>

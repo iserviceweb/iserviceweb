@@ -5,40 +5,40 @@ import { StarIcon } from "@heroicons/react/24/solid";
 const sampleTestimonials = [
   {
     quote:
-      "'I just love my website updates, Thank you for simplifying my website.'",
+      "I just love my website updates, Thank you for simplifying my website.",
     role: "Contractor",
   },
   {
-    quote: "'Exceptional developer with loads of talent, Thank you!'",
+    quote: "Exceptional developer with loads of talent, Thank you!",
     role: "Senior Engineer",
   },
   {
     quote:
-      "'iServiceWeb improved my website, and now my business looks more professional and runs smoother.'",
+      "iServiceWeb improved my website, and now my business looks more professional and runs smoother.",
     role: "Founder of Startup",
   },
   {
-    quote: "'Our website traffic increased after their optimization services.'",
+    quote: "Our website traffic increased after their optimization services.",
     role: "Marketing Manager",
   },
   {
-    quote: "'The maintenance support is top notch and fast.'",
+    quote: "The maintenance support is top notch and fast.",
     role: "Small Business Owner",
   },
   {
-    quote: "'Their team helped me launch my online store effortlessly.'",
+    quote: "Their team helped me launch my online store effortlessly.",
     role: "Entrepreneur",
   },
   {
-    quote: "'I saved so much time with their website management.'",
+    quote: "I saved so much time with their website management.",
     role: "Freelancer",
   },
   {
-    quote: "'Designs are modern, responsive, and very professional.'",
+    quote: "Designs are modern, responsive, and very professional.",
     role: "Creative Director",
   },
   {
-    quote: "'I recommend their services to anyone starting a business.'",
+    quote: "I recommend their services to anyone starting a business.",
     role: "Startup Founder",
   },
 ];
@@ -67,7 +67,7 @@ function Testimonials() {
           results with us.
         </p>
       </div>
-      <div className="grid gap-4 lg:grid-cols-3 lg:flex-row justify-evenly">
+      <div className="mx-auto mt-8 grid max-w-6xl gap-6 px-3 sm:px-4 lg:grid-cols-3 lg:gap-8">
         {renderTestimonials.map((testimonial, index) => (
           <TestimonialCard
             key={testimonial.role}
@@ -115,23 +115,31 @@ function Testimonials() {
 function TestimonialCard({ quote, role, className = "" }) {
   return (
     <article
-      className={`mx-auto mt-10 flex flex-col items-center justify-center rounded-lg border border-[#8A1DFF]/20 bg-[#F4EEFF] p-6 text-center shadow-lg max-sm:min-h-[18rem] ${className}`}
+      className={`mx-auto flex h-full w-full flex-col rounded-2xl border border-gray-200 bg-white p-5 shadow-[0_14px_40px_-28px_rgba(45,27,78,0.35)] sm:p-6 ${className}`}
     >
-      <blockquote className="px-2 text-base font-normal italic leading-8 text-gray-900 montserrat-font sm:px-4 sm:text-xl sm:leading-9">
+      <span
+        className="mb-3 flex h-8 w-8 items-center justify-center rounded-full bg-[#F4EEFF] text-xl font-semibold leading-none text-[#7C24D8]"
+        aria-hidden="true"
+      >
+        “
+      </span>
+      <blockquote className="text-left text-base font-normal leading-7 text-gray-800 montserrat-font">
         {quote}
       </blockquote>
-      <div
-        className="mt-6 flex gap-1 text-amber-400"
-        role="img"
-        aria-label="Rated five out of five stars"
-      >
-        {Array.from({ length: 5 }, (_, index) => (
-          <StarIcon key={index} className="h-5 w-5" aria-hidden="true" />
-        ))}
-      </div>
-      <p className="mt-4 text-xs text-gray-600">
-        <span className="font-semibold">{role}</span>
-      </p>
+      <footer className="mt-auto flex items-center justify-between gap-3 border-t border-gray-100 pt-4">
+        <p className="text-xs font-semibold text-gray-600 montserrat-font sm:text-sm">
+          {role}
+        </p>
+        <div
+          className="flex shrink-0 gap-0.5 text-amber-400"
+          role="img"
+          aria-label="Rated five out of five stars"
+        >
+          {Array.from({ length: 5 }, (_, index) => (
+            <StarIcon key={index} className="h-4 w-4" aria-hidden="true" />
+          ))}
+        </div>
+      </footer>
     </article>
   );
 }

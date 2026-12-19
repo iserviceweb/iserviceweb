@@ -8,6 +8,7 @@ import FAQConnect from "../components/FAQConnect";
 import ConnectForm from "./contact/ConnectForm";
 import ConnectFormDraft from "./contact/ConnectFormDraft";
 import { HiPencil } from "react-icons/hi2";
+import contactLandscape from "../assets/contact-landscape.webp";
 
 const PROJECT_INQUIRY_SERVICES = new Set([
   "Web Production & Landing Pages",
@@ -221,21 +222,57 @@ function Connect() {
 
   return (
     <>
-      <div className=" text-center isolate px-6 pt-20 lg:px-8 relative  ">
-        <ConnectIntro
-          isCustomWebsiteInquiry={isCustomWebsiteInquiry}
-          isBookingInquiry={isBookingInquiry}
-        />
-      </div>
+      {(isCustomWebsiteInquiry || isBookingInquiry) && (
+        <div className=" text-center isolate px-6 pt-20 lg:px-8 relative  ">
+          <ConnectIntro
+            isCustomWebsiteInquiry={isCustomWebsiteInquiry}
+            isBookingInquiry={isBookingInquiry}
+          />
+        </div>
+      )}
       <div className="bg-[#FBFCFD] isolate">
         {!showBookingComponent && (
           <div>
-            <ConnectForm
-              formData={formData}
-              errors={errors}
-              handleChange={handleChange}
-              handleSaveDraft={handleSaveDraft}
-            />
+            {!isCustomWebsiteInquiry && !isBookingInquiry ? (
+              <div className="mx-auto grid max-w-7xl items-start gap-4 px-2 pb-10 pt-16 sm:px-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-8 lg:px-8 lg:pb-16 lg:pt-24">
+                <aside className="px-4 pt-4 lg:self-start lg:pt-0">
+                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#7C24D8] montserrat-font sm:text-sm">
+                    We’re here to help
+                  </p>
+                  <h1 className="mt-3 text-4xl font-normal tracking-tight text-gray-950 sm:text-5xl xl:text-6xl">
+                    Let’s Talk
+                  </h1>
+                  <p className="mt-3 max-w-lg text-base leading-7 text-gray-600 montserrat-font lg:hidden">
+                    Tell us what you need, and we’ll get back to you promptly.
+                  </p>
+                  <p className="mt-5 hidden max-w-lg text-lg leading-8 text-gray-600 montserrat-font lg:block">
+                    Have a question or project in mind? Tell us a little about
+                    what you need, and our team will follow up with the best
+                    next step.
+                  </p>
+                  <div className="mt-6 hidden overflow-hidden rounded-3xl border border-white/80 shadow-[0_24px_70px_-44px_rgba(47,76,66,0.5)] lg:block">
+                    <img
+                      src={contactLandscape}
+                      alt="Morning light over a mountain lake and forest"
+                      className="block h-[700px] w-full object-cover xl:h-[720px]"
+                    />
+                  </div>
+                </aside>
+                <ConnectForm
+                  formData={formData}
+                  errors={errors}
+                  handleChange={handleChange}
+                  handleSaveDraft={handleSaveDraft}
+                />
+              </div>
+            ) : (
+              <ConnectForm
+                formData={formData}
+                errors={errors}
+                handleChange={handleChange}
+                handleSaveDraft={handleSaveDraft}
+              />
+            )}
 
             {!isEditing && (
               <div
