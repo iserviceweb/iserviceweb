@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createChatHandler } from "./chat.mjs";
+import { createChatHandler } from "../netlify/functions/chat.mjs";
 
 class MemoryFirestore {
   constructor() {

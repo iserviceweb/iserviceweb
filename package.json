@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint . --max-warnings 0",
-    "test:chatbot": "node --test netlify/functions/chat.test.mjs",
+    "test:chatbot": "node --test tests/chat.test.mjs",
     "preview": "vite preview",
     "postinstall": "patch-package"
   },
