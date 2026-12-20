@@ -54,7 +54,7 @@ function ServiceIntro() {
         </svg>
       </div>
 
-      <div className="relative isolate px-6 pt-12 sm:py-28 lg:px-44 lg:py-20">
+      <div className="relative isolate mx-auto max-w-7xl px-6 pt-12 sm:py-28 lg:px-44 lg:py-20">
         <div className="mx-auto max-w-2xl lg:mx-0">
           <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] max-sm:text-[1.72rem] tracking-tighter font-normal text-black">
             Our Services
