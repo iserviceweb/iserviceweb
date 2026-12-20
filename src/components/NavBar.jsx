@@ -44,6 +44,10 @@ function NavBar() {
     { name: "Contact", to: "/connect", icon: ChatBubbleLeftRightIcon },
   ];
 
+  const desktopCenterLinks = NAV_LINKS.filter((item) => item.name !== "Contact");
+  const contactLinkClass =
+    "text-sm font-semibold leading-6 flex items-center whitespace-nowrap px-3 py-1 bg-[#8A1DFF] text-white rounded-md hover:bg-[#6A1FCC] hover:scale-105 shadow-lg transition-all";
+
   const renderNavLinkLabel = (name) =>
     name === "FAQ AI" ? (
       <>
@@ -57,7 +61,7 @@ function NavBar() {
     <div>
       <header className="absolute inset-x-0 top-0 z-50">
         <div
-          className={`relative flex items-center justify-start bg-opacity-50 px-4 py-2 backdrop-blur-xl md:justify-between md:px-8 ${
+          className={`relative flex items-center justify-start bg-opacity-50 px-4 py-2 backdrop-blur-xl md:justify-between md:px-8 xl:grid xl:grid-cols-[1fr_auto_1fr] xl:gap-x-4 ${
             isServicesPage
               ? " bg-opacity-[0.11] backdrop-blur-xl drop-shadow-lg"
               : "none"
@@ -69,7 +73,7 @@ function NavBar() {
           }
         >
           <span className="sr-only">iserviceweb</span>
-          <div className="flex items-center md:flex-1">
+          <div className="flex items-center md:flex-1 xl:flex-none xl:justify-self-start">
             <Link to="/" className="-m-1.5 p-1.5">
               <img
                 className={`max-sm:h-6 max-sm:w-6 h-8 w-8 ${
@@ -106,26 +110,31 @@ function NavBar() {
             />
           </button>
           <nav
-            className="hidden items-center gap-x-4 montserrat-font md:flex"
+            className="hidden items-center gap-x-4 montserrat-font md:flex xl:justify-self-center"
             aria-label="Global"
           >
-            {NAV_LINKS.map((item) => (
+            {desktopCenterLinks.map((item) => (
               <Link
                 key={item.name}
                 to={item.to}
-                className={`text-sm font-semibold leading-6 flex items-center px-3 py-1 rounded-md transition-all ${
-                  item.name === "Contact"
-                    ? "bg-[#8A1DFF] text-white rounded-md hover:bg-[#6A1FCC] hover:scale-105 shadow-lg transition-all"
-                    : isServicesPage
-                      ? "text-gray-900 hover:text-slate-700 hover:drop-shadow-lg hover:scale-105 shadow-black active:text-transparent focus:underline underline-offset-2"
-                      : "text-gray-900 hover:text-slate-600 hover:drop-shadow-lg hover:scale-105 shadow-black active:bg-transparent focus:underline underline-offset-2"
-                }
-      `}
+                className={`text-sm font-semibold leading-6 flex items-center whitespace-nowrap px-3 py-1 rounded-md transition-all ${
+                  isServicesPage
+                    ? "text-gray-900 hover:text-slate-700 hover:drop-shadow-lg hover:scale-105 shadow-black active:text-transparent focus:underline underline-offset-2"
+                    : "text-gray-900 hover:text-slate-600 hover:drop-shadow-lg hover:scale-105 shadow-black active:bg-transparent focus:underline underline-offset-2"
+                }`}
               >
-        {renderNavLinkLabel(item.name)}
+                {renderNavLinkLabel(item.name)}
               </Link>
             ))}
+            <Link to="/connect" className={`${contactLinkClass} xl:hidden`}>
+              Contact
+            </Link>
           </nav>
+          <div className="hidden items-center montserrat-font xl:flex xl:justify-self-end">
+            <Link to="/connect" className={contactLinkClass}>
+              Contact
+            </Link>
+          </div>
         </div>
 
         <Dialog

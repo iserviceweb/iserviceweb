@@ -2,11 +2,10 @@ import {
   cloneElement,
   isValidElement,
   useEffect,
-  useRef,
   useState,
-  useMemo,
 } from "react";
 import { Link } from "react-router-dom";
+import AIChatbot from "./AIChatbot";
 
 const FAQ_Answers = [
   {
@@ -808,21 +807,12 @@ const findFAQMatches = (query) => {
 
 function FAQPage() {
   const [expandedQuestion, setExpandedQuestion] = useState(null);
-  const [assistantQuery, setAssistantQuery] = useState("");
-  const [assistantResults, setAssistantResults] = useState(null);
-  const [assistantTyping, setAssistantTyping] = useState(false);
-  const assistantTimeoutRef = useRef(null);
   const [suggestedQuestions, setSuggestedQuestions] = useState([]);
 
   useEffect(() => {
     const shuffle = [...FAQ_SUGGESTED_QUESTIONS].sort(() => Math.random() - 0.5);
     setSuggestedQuestions(shuffle.slice(0, 3));
   }, []);
-
-  useEffect(
-    () => () => window.clearTimeout(assistantTimeoutRef.current),
-    []
-  );
 
   const toggleFAQ = (questionText) => {
     // 2. Logic: If clicking the same one, close it. Otherwise, open the new one.
@@ -831,30 +821,14 @@ function FAQPage() {
     );
   };
 
-  const respondToQuestion = (question) => {
-    window.clearTimeout(assistantTimeoutRef.current);
-    setAssistantQuery(question);
-    setAssistantResults(null);
-    setAssistantTyping(true);
-    assistantTimeoutRef.current = window.setTimeout(() => {
-      setAssistantResults(findFAQMatches(question));
-      setAssistantTyping(false);
-    }, 250);
-  };
-
-  const handleAssistantSubmit = (event) => {
-    event.preventDefault();
-    respondToQuestion(assistantQuery);
-  };
-
   return (
     <>
       <div className="relative isolate overflow-hidden bg-[#FBFCFD] px-6 pt-20 lg:overflow-visible mx-auto max-w-4xl lg:px-2">
-        <div className="mx-auto max-w-2xl pt-12 pb-8 sm:pt-20">
+        <div className="mx-auto max-w-3xl pt-12 pb-8 sm:pt-20">
           <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] leading-normal tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900 ">
             Everything you need to know.
           </h1>
-          <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
+          <p className="mt-6 max-w-2xl text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
             Find answers to common questions about our maintenance plans, web
             development process, and how we keep your site secure. Can&apos;t find
             what you&apos;re looking for?{" "}
@@ -866,104 +840,12 @@ function FAQPage() {
             </Link>{" "}
           </p>
         </div>
-        <section className="mx-auto mt-8 max-w-2xl rounded-2xl border border-[#E7D7FF] bg-white p-5 shadow-sm sm:p-6">
-          <h2 className="text-xl font-semibold text-gray-900">
-            Ask our FAQ <span className="faq-ai-gradient">AI</span> assistant
-          </h2>
-          <p className="mt-2 text-sm leading-6 text-gray-600 montserrat-font">
-            Ask a question and get the closest answer from our published FAQs.
-          </p>
-          <form
-            className="mt-4 flex flex-col gap-3 sm:flex-row"
-            onSubmit={handleAssistantSubmit}
-          >
-            <label className="sr-only" htmlFor="faq-assistant-question">
-              Ask a question
-            </label>
-            <input
-              id="faq-assistant-question"
-              type="search"
-              value={assistantQuery}
-              onChange={(event) => {
-                window.clearTimeout(assistantTimeoutRef.current);
-                setAssistantTyping(false);
-                setAssistantResults(null);
-                setAssistantQuery(event.target.value);
-              }}
-              placeholder="Try “How do I manage my subscription?”"
-              className="min-w-0 flex-1 rounded-lg border border-gray-300 px-4 py-3 text-sm text-gray-900 shadow-sm focus:border-[#8A1DFF] focus:outline-none focus:ring-2 focus:ring-[#8A1DFF]/30 montserrat-font"
-            />
-            <button
-              type="submit"
-              className="rounded-lg bg-[#8A1DFF] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#6A1FCC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8A1DFF]"
-            >
-              Ask
-            </button>
-          </form>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {suggestedQuestions.map((question) => (
-              <button
-                key={question}
-                type="button"
-                onClick={() => respondToQuestion(question)}
-                className="rounded-full border border-[#D9C2FF] px-3 py-1.5 text-left text-xs text-[#5A00CC] transition-colors hover:bg-[#F6F0FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8A1DFF] montserrat-font"
-              >
-                {question}
-              </button>
-            ))}
-          </div>
-          {(assistantTyping || assistantResults !== null) && (
-            <div
-              className="mt-5 space-y-4 border-t border-gray-100 pt-4"
-              aria-live="polite"
-            >
-              {assistantTyping ? (
-                <div
-                  className="flex items-center gap-2 text-sm text-gray-600 montserrat-font"
-                  role="status"
-                >
-                  <span>Finding the closest answer</span>
-                  <span className="inline-flex gap-1" aria-hidden="true">
-                    {[0, 1, 2].map((dot) => (
-                      <span
-                        key={dot}
-                        className="h-1.5 w-1.5 rounded-full bg-[#8A1DFF] motion-safe:animate-pulse motion-reduce:animate-none"
-                      />
-                    ))}
-                  </span>
-                </div>
-              ) : assistantResults.length > 0 ? (
-                assistantResults.map((faq) => (
-                  <article
-                    key={faq.question}
-                    className="rounded-lg bg-[#FBFCFD] p-4 montserrat-font"
-                  >
-                    <h3 className="font-semibold text-gray-900">
-                      {faq.question}
-                    </h3>
-                    <div className="mt-2 text-sm leading-6 text-gray-700">
-                      <TypedFAQAnswer answer={faq.answer} />
-                    </div>
-                  </article>
-                ))
-              ) : (
-                <p className="text-sm leading-6 text-gray-700 montserrat-font">
-                  I couldn’t find a close match in these FAQs. Try keywords
-                  like pricing, maintenance, domain, subscription, or refund,
-                  or{" "}
-                  <Link
-                    to="/connect"
-                    className="font-semibold text-[#6A1FCC] underline"
-                  >
-                    contact us
-                  </Link>{" "}
-                  for help.
-                </p>
-              )}
-            </div>
-          )}
-        </section>
-        <div className="mt-12 ">
+        <AIChatbot
+          suggestedQuestions={suggestedQuestions}
+          onSearchFAQ={findFAQMatches}
+          renderFAQAnswer={(answer) => <TypedFAQAnswer answer={answer} />}
+        />
+        <div className="mt-14 ">
           {FAQ_Answers.map((section, sectionIndex) => (
             <div key={sectionIndex} className="mb-12">
               <h2 className="text-2xl font-bold mb-4 text-gray-900">

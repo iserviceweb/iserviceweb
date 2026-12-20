@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import FAQPage from "./components/FAQPage";
-import AIChatbot from "./components/AIChatbot";
 const Home = lazy(() => import("./pages/Home"));
 const About = lazy(() => import("./pages/About"));
 const Services = lazy(() => import("./pages/Services"));
@@ -48,7 +47,6 @@ function App() {
         </Suspense>
       </main>
       <CookieConsentBanner />
-      <AIChatbot />
       <Footer />
     </>
   );
