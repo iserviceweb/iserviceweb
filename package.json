@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint . --max-warnings 0",
+    "test:chatbot": "node --test netlify/functions/chat.test.mjs",
     "preview": "vite preview",
     "postinstall": "patch-package"
   },
@@ -17,6 +18,7 @@
     "@material-tailwind/react": "^2.1.10",
     "emailjs-com": "^3.2.0",
     "firebase": "^10.4.0",
+    "firebase-admin": "^13.0.0",
     "patch-package": "^8.0.0",
     "postcss": "^8.4.31",
     "postinstall-postinstall": "^2.1.0",

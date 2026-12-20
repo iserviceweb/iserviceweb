@@ -181,6 +181,15 @@ function PrivacyPolicy() {
                   accept cookies. We do not sell personal information and may
                   disclose it when required by law.
                 </p>
+                <p className="mt-4">
+                  If you use the iServiceWeb AI assistant, your question and
+                  limited chat context are sent to Google Gemini to generate an
+                  answer. We do not store chat messages in Firebase. A random
+                  browser identifier is stored in local storage, and its hash
+                  and daily usage counts are stored in Firebase to enforce the
+                  assistant&apos;s limits. Please do not include sensitive or
+                  confidential information in chat messages.
+                </p>
               </dd>
             </div>
 

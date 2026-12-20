@@ -28,7 +28,7 @@ export default [
     },
   },
   {
-    files: ["backend/**/*.js", "*.config.js"],
+    files: ["backend/**/*.js", "netlify/**/*.mjs", "*.config.js"],
     languageOptions: {
       ecmaVersion: "latest",
       sourceType: "module",
