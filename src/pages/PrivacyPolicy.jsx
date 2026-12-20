@@ -19,7 +19,7 @@ const ROW_CLASS = "py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0";
 function PrivacyPolicy() {
   return (
     <div className="bg-[#FBFCFD]">
-      <div className="relative isolate mx-auto max-w-2xl px-6 py-16 sm:py-20 lg:px-8 lg:py-28">
+      <div className="relative isolate mx-auto max-w-2xl px-6 pt-32 pb-16 sm:pt-40 sm:pb-20 lg:px-8 lg:pt-40 lg:pb-28">
         <div className="pb-12 sm:pb-16">
           <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] max-sm:text-[1.72rem] leading-normal tracking-tighter font-normal text-gray-900">
             Privacy Policy

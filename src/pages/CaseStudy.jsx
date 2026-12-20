@@ -18,12 +18,12 @@ const approaches = [
 function CaseStudy() {
   return (
     <article className="bg-[#FBFCFD]">
-      <header className="bg-[#F4EEFF] px-6 pb-16 pt-32 sm:pb-20 sm:pt-40 lg:px-8">
+      <header className="bg-[#F4EEFF] px-6 pb-16 pt-24 sm:pb-20 sm:pt-32 lg:px-8">
         <div className="mx-auto max-w-5xl">
           <p className="text-sm font-semibold uppercase tracking-wide text-[#6A1FCC] montserrat-font">
             A/B test case study
           </p>
-          <h1 className="mt-4 max-w-4xl text-4xl font-normal tracking-tight text-gray-900 sm:text-5xl lg:text-6xl">
+          <h1 className="mt-3 max-w-4xl text-4xl font-normal tracking-tight text-gray-900 sm:text-5xl lg:text-6xl">
             <span className="sm:hidden">Intake Redesign: +50% Completions</span>
             <span className="hidden sm:inline">
               How a simpler intake form increased submissions by 50%

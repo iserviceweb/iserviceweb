@@ -230,12 +230,12 @@ function Connect() {
           />
         </div>
       )}
-      <div className="bg-[#FBFCFD] isolate">
+      <div className="bg-[#FAFAFA] isolate">
         {!showBookingComponent && (
           <div>
             {!isCustomWebsiteInquiry && !isBookingInquiry ? (
-              <div className="mx-auto grid max-w-7xl items-start gap-4 px-2 pb-10 pt-16 sm:px-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-8 lg:px-8 lg:pb-16 lg:pt-24">
-                <aside className="px-4 pt-4 lg:self-start lg:pt-0">
+              <div className="mx-auto grid max-w-7xl items-start gap-4 px-2 pb-10 pt-20 sm:px-6 sm:pt-28 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-8 lg:px-8 lg:pb-16 lg:pt-32">
+                <aside className="px-4 pt-5 lg:self-start lg:pt-0">
                   <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#7C24D8] montserrat-font sm:text-sm">
                     We’re here to help
                   </p>

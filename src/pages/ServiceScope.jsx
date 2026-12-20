@@ -2,7 +2,7 @@ import web_design_concept from "../assets/web_design_concept.png";
 
 function ServiceScope() {
   return (
-    <div className="relative isolate overflow-hidden bg-[#dbdfe2] mx-auto max-sm:py-20 sm:pt-20 lg:pt-44  px-6 py-24 sm:py-32  lg:overflow-visible lg:px-0">
+    <div className="relative isolate overflow-hidden bg-[#dbdfe2] mx-auto max-sm:py-20 sm:pt-20 lg:pt-20  px-6 py-24 sm:py-32  lg:overflow-visible lg:px-0">
       {/* Background pattern */}
       <div className="absolute inset-0 -z-10 w-full h-full  overflow-hidden">
         <svg
@@ -31,7 +31,7 @@ function ServiceScope() {
         </svg>
       </div>
 
-      <div className="flex justify-between max-sm:px-0 px-4 mx-auto max-w-screen-xl lg:max-w-4xl md:max-w-2xl relative isolate  pt-12 lg:px-2 ">
+      <div className="flex justify-between max-sm:px-0 px-4 mx-auto max-w-screen-xl lg:max-w-4xl md:max-w-2xl relative isolate pt-12 sm:pt-20 lg:pt-20 lg:px-2">
         <article className="mx-auto w-full format format-sm sm:format-base lg:format-lg format-blue dark:format-invert text-gray-700">
           <header className="mb-4 lg:mb-6 not-format">
             <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] leading-normal tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900">

@@ -73,7 +73,9 @@ function Testimonials() {
             key={testimonial.role}
             quote={testimonial.quote}
             role={testimonial.role}
-            className={index === activeTestimonialIndex ? "" : "max-sm:hidden"}
+            className={`max-sm:col-start-1 max-sm:row-start-1 ${
+              index === activeTestimonialIndex ? "" : "max-sm:invisible"
+            }`}
           />
         ))}
       </div>

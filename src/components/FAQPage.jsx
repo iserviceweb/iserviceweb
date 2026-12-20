@@ -850,7 +850,7 @@ function FAQPage() {
   return (
     <>
       <div className="relative isolate overflow-hidden bg-[#FBFCFD] px-6 pt-20 lg:overflow-visible mx-auto max-w-4xl lg:px-2">
-        <div className="mx-auto max-w-2xl pt-20 pb-8">
+        <div className="mx-auto max-w-2xl pt-12 pb-8 sm:pt-20">
           <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] leading-normal tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900 ">
             Everything you need to know.
           </h1>

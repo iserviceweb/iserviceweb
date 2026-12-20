@@ -31,7 +31,7 @@ function Intro() {
             }}
           />
         </div>
-        <div className="mx-auto max-w-4xl pt-20 pb-12 sm:pt-20 sm:pb-12 lg:py-44">
+        <div className="mx-auto max-w-4xl pt-6 pb-12 sm:pt-12 sm:pb-12 lg:pt-12 lg:pb-44">
           <div className="mb-6 flex justify-center text-center sm:mb-8">
             <Link
               to="/connect?service=free-consultation"

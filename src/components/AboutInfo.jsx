@@ -45,9 +45,9 @@ function AboutInfo() {
         </svg>
       </div>
 
-      <section className="bg-[#E2F8FC]/60 px-6 pb-16 pt-24 text-center sm:pb-20 sm:pt-28 lg:px-8">
+      <section className="bg-[#E2F8FC]/60 px-6 pb-16 pt-24 text-center sm:pb-20 sm:pt-32 lg:px-8">
         <div className="mx-auto max-w-3xl">
-          <p className="mb-2 text-sm font-semibold tracking-tight text-[#8A1DFF]">
+          <p className="mb-3 text-sm font-semibold tracking-tight text-[#8A1DFF]">
             About iServiceWeb
           </p>
           <h1 className="text-[1.72rem] font-normal leading-tight text-gray-900 sm:text-[2rem] md:text-[3rem] lg:text-6xl">

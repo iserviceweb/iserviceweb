@@ -7,7 +7,7 @@ const FeaturePricing = () => {
 
   return (
     <div id="pricing" className="relative isolate overflow-hidden sm:pt-32">
-      <div className="relative isolate px-6 pt-32 sm:pt-28 lg:px-44 lg:pt-20">
+      <div className="relative isolate px-6 pt-32 sm:pt-8 lg:px-44 lg:pt-8">
         <div className="mx-auto max-w-4xl">
           <h1 className="text-center lg:text-6xl md:text-5xl sm:text-[2rem] tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900">
             Choose a maintenance plan that’s right for you
