@@ -1,4 +1,8 @@
+import { Link } from "react-router-dom";
 import web_design_concept from "../assets/web_design_concept.png";
+
+const LINK_CLASS =
+  "font-medium text-[#5A00CC] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]";
 
 function ServiceScope() {
   return (
@@ -7,7 +11,7 @@ function ServiceScope() {
       <div className="absolute inset-0 -z-10 w-full h-full  overflow-hidden">
         <svg
           aria-hidden="true"
-          className="absolute top-0 left-[max(50%,25rem)] h-[64rem] w-[128rem] -translate-x-1/2 mask-[radial-gradient(64rem_64rem_at_top,white,transparent)] stroke-gray-200"
+          className="absolute top-0 left-[max(50%,25rem)] h-[64rem] w-[128rem] -translate-x-1/2 [mask-image:radial-gradient(64rem_64rem_at_top,white,transparent)] stroke-gray-200"
         >
           <defs>
             <pattern
@@ -32,8 +36,8 @@ function ServiceScope() {
       </div>
 
       <div className="flex justify-between max-sm:px-0 px-4 mx-auto max-w-screen-xl lg:max-w-4xl md:max-w-2xl relative isolate pt-12 sm:pt-20 lg:pt-20 lg:px-2">
-        <article className="mx-auto w-full format format-sm sm:format-base lg:format-lg format-blue dark:format-invert text-gray-700">
-          <header className="mb-4 lg:mb-6 not-format">
+        <article className="mx-auto w-full text-gray-700">
+          <header className="mb-4 lg:mb-6">
             <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] leading-normal tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900">
               Web Maintenance{" "}
               <span className="text-[#8A1DFF] font-semibold">
@@ -56,7 +60,7 @@ function ServiceScope() {
             <h3 className="text-xl font-bold text-gray-900 mt-6">
               Essential Maintenance{" "}
               <span className="inline-flex whitespace-nowrap rounded-full border border-[#8A1DFF]/25 bg-gradient-to-r from-[#E2F8FC] to-[#F2E9FF] px-3 py-1 text-sm font-semibold text-[#5A00CC] align-middle">
-                $100/month
+                $100/month &middot; $1,150/year
               </span>
             </h3>
             <ul className="list-disc list-inside mt-2 ">
@@ -86,7 +90,7 @@ function ServiceScope() {
             <h3 className="text-xl font-bold text-gray-900 mt-6">
               Standard Maintenance{" "}
               <span className="inline-flex whitespace-nowrap rounded-full border border-[#8A1DFF]/25 bg-gradient-to-r from-[#E2F8FC] to-[#F2E9FF] px-3 py-1 text-sm font-semibold text-[#5A00CC] align-middle">
-                $225/month
+                $225/month &middot; $2,650/year
               </span>
             </h3>
             <ul className="list-disc list-inside mt-2 ">
@@ -107,8 +111,8 @@ function ServiceScope() {
                 database backups to maintain site integrity.
               </li>
               <li>
-                <strong>Priority Support:</strong> Guaranteed response within 24
-                hours for all requests.
+                <strong>Priority Support:</strong> Response within 24 hours for
+                all requests.
               </li>
             </ul>
 
@@ -116,7 +120,7 @@ function ServiceScope() {
             <h3 className="text-xl font-bold text-gray-900 mt-6">
               Premium Maintenance{" "}
               <span className="inline-flex whitespace-nowrap rounded-full border border-[#8A1DFF]/25 bg-gradient-to-r from-[#E2F8FC] to-[#F2E9FF] px-3 py-1 text-sm font-semibold text-[#5A00CC] align-middle">
-                $450/month
+                $450/month &middot; $5,350/year
               </span>
             </h3>
             <ul className="list-disc list-inside mt-2 ">
@@ -187,9 +191,10 @@ function ServiceScope() {
               <p>
                 <strong>Professional Services:</strong> Hosting setup,
                 professional email (Google Workspace/Outlook), marketing/SEO
-                strategy, and standalone accessibility or SEO audits. The
-                monthly technical SEO audit listed in Premium remains included
-                in that plan.
+                strategy, and standalone accessibility or SEO audits. Setup
+                assistance for domains and hosting is available at standard
+                hourly rates. The monthly technical SEO audit listed in Premium
+                remains included in that plan.
               </p>
               <p>
                 <strong>Third-Party Costs:</strong> Any costs for plugins,
@@ -209,7 +214,21 @@ function ServiceScope() {
             </div>
             <p className="mt-4 ">
               Extra work will always require client approval before it is
-              performed or billed.
+              performed or billed. Need something outside your plan?{" "}
+              <Link
+                to="/connect?service=custom-website"
+                className={LINK_CLASS}
+              >
+                Request a project quote
+              </Link>{" "}
+              or{" "}
+              <Link
+                to="/connect?service=free-consultation"
+                className={LINK_CLASS}
+              >
+                book a free consultation
+              </Link>
+              .
             </p>
           </section>
 
@@ -330,17 +349,24 @@ function ServiceScope() {
             </h2>
 
             <p className="">
-              To ensure a prompt response, all maintenance requests must be
-              submitted via email to{" "}
+              To ensure a prompt response, all routine maintenance requests must
+              be submitted via email to{" "}
               <a
                 className="text-[#5A00CC] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
                 href="mailto:support@iserviceweb.io"
               >
                 <strong>support@iserviceweb.io</strong>
-              </a>{" "}
-              with the following:
+              </a>
+              . Include the affected page URL, a clear description of the
+              requested change or issue, any relevant copy or assets, and
+              urgency level. Urgent Premium plan issues may also be submitted
+              by text or phone during business hours.
             </p>
             <div className="mt-4 space-y-3 text-gray-700">
+              <p>
+                <strong>Business Hours:</strong> Monday–Friday, 8am–5pm ET
+                (Eastern Time).
+              </p>
               <p>
                 <strong>Essential Plan:</strong> Initial response within 48
                 hours. Task completion typically within 3–5 business days.
@@ -355,10 +381,10 @@ function ServiceScope() {
                 updates.
               </p>
             </div>
-            <p className="mt-4 text-sm ">
-              *Note: Complex functional changes or large-scale updates may
+            <p className="mt-4 text-sm italic">
+              Note: Complex functional changes or large-scale updates may
               require additional time regardless of tier, which will be
-              communicated upon receipt of the request.*
+              communicated upon receipt of the request.
             </p>
           </section>
 
@@ -383,11 +409,27 @@ function ServiceScope() {
                 downgrade, or cancel via the client portal.
               </p>
               <p>
+                <strong>Refund Policy:</strong> New subscriptions may qualify
+                for a full refund within 7 days of purchase, provided no
+                substantial work has begun. Once service activity starts,
+                payments are non-refundable. See our{" "}
+                <Link to="/terms#return" className={LINK_CLASS}>
+                  Terms of Service
+                </Link>{" "}
+                for full refund eligibility details.
+              </p>
+              <p>
                 <strong>Project Invoicing &amp; Dispute Window:</strong> Project
                 work is billed upon milestone or staging completion (or monthly
                 for ongoing project hours). Any questions regarding itemized
                 hours or deliverables must be raised within 7 business days of
-                invoice receipt.
+                invoice receipt for timely review. This invoice review period
+                does not replace or shorten the formal dispute resolution
+                process or claim periods described in our{" "}
+                <Link to="/terms" className={LINK_CLASS}>
+                  Terms of Service
+                </Link>
+                .
               </p>
             </div>
           </section>
@@ -408,7 +450,7 @@ function ServiceScope() {
               </p>
               <p>
                 <strong>Site Integrity:</strong> Ensure the website is in a
-                maintainable state and notify me of any third-party changes made
+                maintainable state and notify us of any third-party changes made
                 to the code.
               </p>
               <p>
@@ -445,7 +487,6 @@ function ServiceScope() {
               plan or billing option you want to change.
             </p>
           </section>
-          {/* Add the rest of the content here, replacing class -> className and closing tags */}
         </article>
       </div>
     </div>

@@ -41,7 +41,8 @@ substantial work has not begun. Once service activity starts, payments are
 non-refundable. The full terms are at /terms.
 
 iServiceWeb offers a free consultation, which can be booked at
-/connect?service=free-consultation. The FAQ is at /faq, the full service scope
+/connect?service=free-consultation. Business hours are Monday–Friday,
+8am–5pm ET (Eastern Time). The FAQ is at /faq, the full service scope
 is at /service-scope, and the contact page is at /connect.
 `;
 

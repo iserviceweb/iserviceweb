@@ -1,5 +1,5 @@
-import autoRepairWebsite from "../assets/Auto_Repair_Website.png";
-import autoRepairWebsiteRedesign from "../assets/Auto_Repair_website_2.png";
+import autoRepairBefore from "../assets/auto_repair_before.webp";
+import autoRepairAfter from "../assets/auto_repair_after.webp";
 import { Link } from "react-router-dom";
 import {
   ChevronLeftIcon,
@@ -58,14 +58,14 @@ const SERVICES = [
 
 const IMAGES = [
   {
-    src: autoRepairWebsite,
+    src: autoRepairBefore,
     label: "Before",
-    alt: "Outdated auto repair website with crowded banners and sidebars",
+    alt: "Dated boxed-layout Honest Auto repair website with muted slate header and plain sidebar form",
   },
   {
-    src: autoRepairWebsiteRedesign,
+    src: autoRepairAfter,
     label: "After",
-    alt: "Redesigned auto repair website with a clean black and yellow layout",
+    alt: "Redesigned Honest Auto repair website with a modern deep navy, white, and violet layout",
   },
 ];
 
@@ -323,16 +323,18 @@ function ServiceImage({ image }) {
         {image.label}
       </figcaption>
       <div
-        className={`aspect-square overflow-hidden rounded-lg shadow-lg ${
+        className={`aspect-square overflow-hidden rounded-xl shadow-lg ${
           isBeforeImage
-            ? "border border-gray-400/50 bg-slate-200 bg-opacity-[0.11] backdrop-blur-xl"
-            : "border border-gray-500/50 bg-slate-300 bg-opacity-[0.18] backdrop-blur-xl"
+            ? "border border-gray-200 bg-[#F1F3F8]"
+            : "border border-[#8A1DFF]/20 bg-[#F1F3F8]"
         }`}
       >
         <img
           src={image.src}
           alt={image.alt}
-          className="h-full w-full object-contain"
+          width={1024}
+          height={1024}
+          className="h-full w-full object-cover"
         />
       </div>
     </figure>

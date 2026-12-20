@@ -323,22 +323,20 @@ function AIChatbot({
     >
       <div className="rounded-[calc(1.5rem-1.5px)] bg-white p-5 sm:p-7">
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="flex items-start gap-3">
+          <div className="grid grid-cols-[auto_1fr] items-center gap-x-2.5 gap-y-1.5 sm:items-start sm:gap-x-3 sm:gap-y-1">
             <span
               aria-hidden="true"
-              className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#E2F8FC] to-[#F2E9FF] text-[#6A1FCC] ring-1 ring-[#8A1DFF]/15"
+              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#E2F8FC] to-[#F2E9FF] text-[#6A1FCC] ring-1 ring-[#8A1DFF]/15 sm:row-span-2 sm:mt-0.5 sm:h-10 sm:w-10 sm:rounded-2xl"
             >
-              <SparklesIcon className="h-5 w-5" />
+              <SparklesIcon className="h-4 w-4 sm:h-5 sm:w-5" />
             </span>
-            <div>
-              <h2 className="text-xl font-semibold text-gray-900 sm:text-2xl">
-                Ask our FAQ <span className="faq-ai-gradient">AI</span>
-              </h2>
-              <p className="mt-1 text-sm leading-6 text-gray-600 montserrat-font">
-                Get instant answers about our services, plans, and policies.
-                Please don’t share sensitive information.
-              </p>
-            </div>
+            <h2 className="text-xl font-semibold text-gray-900 sm:text-2xl">
+              Ask our FAQ <span className="faq-ai-gradient">AI</span>
+            </h2>
+            <p className="col-span-2 text-sm leading-6 text-gray-600 montserrat-font sm:col-span-1">
+              Get instant answers about our services, plans, and policies.
+              Please don’t share sensitive information.
+            </p>
           </div>
 
           <span
@@ -525,18 +523,18 @@ function AIChatbot({
         </form>
 
         {suggestedQuestions.length > 0 && (
-          <div className="mt-4">
-            <p className="mb-2 text-xs font-medium text-gray-500 montserrat-font">
+          <div className="mt-5">
+            <p className="mb-2.5 text-xs font-medium text-gray-500 montserrat-font">
               Quick FAQ picks (won’t use your AI questions):
             </p>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2.5">
               {suggestedQuestions.map((question) => (
                 <button
                   key={question}
                   type="button"
                   disabled={isSending}
                   onClick={() => handleSuggestedClick(question)}
-                  className="rounded-full border border-[#D9C2FF] bg-white px-3 py-1.5 text-left text-xs text-[#5A00CC] transition-colors hover:bg-[#F6F0FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8A1DFF] disabled:cursor-not-allowed disabled:opacity-50 montserrat-font"
+                  className="rounded-2xl border border-[#D9C2FF] bg-white px-4 py-2.5 text-left text-xs leading-5 text-[#5A00CC] transition-colors hover:bg-[#F6F0FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8A1DFF] disabled:cursor-not-allowed disabled:opacity-50 sm:px-3.5 sm:py-2 montserrat-font"
                 >
                   {question}
                 </button>
