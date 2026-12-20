@@ -116,7 +116,7 @@ const CookieConsentBanner = () => {
             cookies for analytics and live chat.{" "}
             <Link
               to="/privacy"
-              className="font-semibold text-[#5A00CC] underline underline-offset-2 hover:text-[#4A0FAF]"
+              className="font-semibold text-[#5A00CC] underline underline-offset-2 hover:text-[#4A0FAF] dark:text-[#C9A6FF]"
             >
               Privacy
             </Link>
