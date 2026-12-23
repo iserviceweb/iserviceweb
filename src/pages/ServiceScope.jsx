@@ -2,16 +2,16 @@ import { Link } from "react-router-dom";
 import web_design_concept from "../assets/web_design_concept.png";
 
 const LINK_CLASS =
-  "font-medium text-[#5A00CC] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]";
+  "font-medium text-[#5A00CC] dark:text-[#c9a6ff] hover:text-[#6A1FCC] dark:hover:text-[#d9c2ff] hover:underline decoration-[#8A1DFF]";
 
 function ServiceScope() {
   return (
-    <div className="relative isolate overflow-hidden bg-[#dbdfe2] mx-auto max-sm:py-20 sm:pt-20 lg:pt-20  px-6 py-24 sm:py-32  lg:overflow-visible lg:px-0">
+    <div className="relative isolate overflow-hidden bg-[#dbdfe2] dark:bg-[#121216] mx-auto max-sm:py-20 sm:pt-20 lg:pt-20  px-6 py-24 sm:py-32  lg:overflow-visible lg:px-0">
       {/* Background pattern */}
       <div className="absolute inset-0 -z-10 w-full h-full  overflow-hidden">
         <svg
           aria-hidden="true"
-          className="absolute top-0 left-[max(50%,25rem)] h-[64rem] w-[128rem] -translate-x-1/2 [mask-image:radial-gradient(64rem_64rem_at_top,white,transparent)] stroke-gray-200"
+          className="absolute top-0 left-[max(50%,25rem)] h-[64rem] w-[128rem] -translate-x-1/2 [mask-image:radial-gradient(64rem_64rem_at_top,white,transparent)] stroke-gray-200 dark:stroke-[#2b2b38]"
         >
           <defs>
             <pattern
@@ -36,15 +36,15 @@ function ServiceScope() {
       </div>
 
       <div className="flex justify-between max-sm:px-0 px-4 mx-auto max-w-screen-xl lg:max-w-4xl md:max-w-2xl relative isolate pt-12 sm:pt-20 lg:pt-20 lg:px-2">
-        <article className="mx-auto w-full text-gray-700">
+        <article className="mx-auto w-full text-gray-700 dark:text-[#d4d4de]">
           <header className="mb-4 lg:mb-6">
-            <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] leading-normal tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900">
+            <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] leading-normal tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900 dark:text-[#f4f4f6]">
               Web Maintenance{" "}
-              <span className="text-[#8A1DFF] font-semibold">
+              <span className="text-[#8A1DFF] dark:text-[#b388ff] font-semibold">
                 Service Scope
               </span>
             </h1>
-            <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-700 montserrat-font">
+            <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-700 dark:text-[#d4d4de] montserrat-font">
               This page outlines what is included in our monthly website
               maintenance plans, how to submit requests, and how project work
               is scoped, delivered, and billed.
@@ -52,14 +52,14 @@ function ServiceScope() {
           </header>
 
           <section className="mt-12 montserrat-font">
-            <h2 className="text-2xl font-semibold text-gray-900 mb-4">
+            <h2 className="text-2xl font-semibold text-gray-900 dark:text-[#f4f4f6] mb-4">
               Plans & Inclusions
             </h2>
 
             {/* Essential Plan */}
-            <h3 className="text-xl font-bold text-gray-900 mt-6">
+            <h3 className="text-xl font-bold text-gray-900 dark:text-[#f4f4f6] mt-6">
               Essential Maintenance{" "}
-              <span className="inline-flex whitespace-nowrap rounded-full border border-[#8A1DFF]/25 bg-gradient-to-r from-[#E2F8FC] to-[#F2E9FF] px-3 py-1 text-sm font-semibold text-[#5A00CC] align-middle">
+              <span className="inline-flex whitespace-nowrap rounded-full border border-[#8A1DFF]/25 dark:border-[#8A1DFF]/45 bg-gradient-to-r from-[#E2F8FC] to-[#F2E9FF] px-3 py-1 text-sm font-semibold text-[#5A00CC] dark:text-[#c9a6ff] align-middle">
                 $100/month &middot; $1,150/year
               </span>
             </h3>
@@ -87,9 +87,9 @@ function ServiceScope() {
             </ul>
 
             {/* Standard Plan */}
-            <h3 className="text-xl font-bold text-gray-900 mt-6">
+            <h3 className="text-xl font-bold text-gray-900 dark:text-[#f4f4f6] mt-6">
               Standard Maintenance{" "}
-              <span className="inline-flex whitespace-nowrap rounded-full border border-[#8A1DFF]/25 bg-gradient-to-r from-[#E2F8FC] to-[#F2E9FF] px-3 py-1 text-sm font-semibold text-[#5A00CC] align-middle">
+              <span className="inline-flex whitespace-nowrap rounded-full border border-[#8A1DFF]/25 dark:border-[#8A1DFF]/45 bg-gradient-to-r from-[#E2F8FC] to-[#F2E9FF] px-3 py-1 text-sm font-semibold text-[#5A00CC] dark:text-[#c9a6ff] align-middle">
                 $225/month &middot; $2,650/year
               </span>
             </h3>
@@ -117,9 +117,9 @@ function ServiceScope() {
             </ul>
 
             {/* Premium Plan */}
-            <h3 className="text-xl font-bold text-gray-900 mt-6">
+            <h3 className="text-xl font-bold text-gray-900 dark:text-[#f4f4f6] mt-6">
               Premium Maintenance{" "}
-              <span className="inline-flex whitespace-nowrap rounded-full border border-[#8A1DFF]/25 bg-gradient-to-r from-[#E2F8FC] to-[#F2E9FF] px-3 py-1 text-sm font-semibold text-[#5A00CC] align-middle">
+              <span className="inline-flex whitespace-nowrap rounded-full border border-[#8A1DFF]/25 dark:border-[#8A1DFF]/45 bg-gradient-to-r from-[#E2F8FC] to-[#F2E9FF] px-3 py-1 text-sm font-semibold text-[#5A00CC] dark:text-[#c9a6ff] align-middle">
                 $450/month &middot; $5,350/year
               </span>
             </h3>
@@ -160,7 +160,7 @@ function ServiceScope() {
           </section>
 
           <section className="mt-12 montserrat-font">
-            <h2 className="text-2xl font-semibold text-gray-900 mb-4">
+            <h2 className="text-2xl font-semibold text-gray-900 dark:text-[#f4f4f6] mb-4">
               Out-of-Scope / Exclusions
             </h2>
             <p className="">
@@ -168,7 +168,7 @@ function ServiceScope() {
               not included in any maintenance plan and will require a separate
               project quote:
             </p>
-            <div className="mt-2 space-y-3 text-gray-700">
+            <div className="mt-2 space-y-3 text-gray-700 dark:text-[#d4d4de]">
               <p>
                 <strong>New Pages & Features:</strong> New landing pages,
                 large-scale redesigns, significant functionality changes, or
@@ -243,10 +243,10 @@ function ServiceScope() {
           </figure>
 
           <section className="mt-12 montserrat-font">
-            <h2 className="text-2xl font-semibold text-gray-900 mb-4">
+            <h2 className="text-2xl font-semibold text-gray-900 dark:text-[#f4f4f6] mb-4">
               Project-Based Website Services &amp; Delivery Policy
             </h2>
-            <p className="text-gray-700 leading-relaxed">
+            <p className="text-gray-700 dark:text-[#d4d4de] leading-relaxed">
               Beyond ongoing monthly maintenance plans, iServiceWeb provides
               custom website builds, redesigns, landing pages, interactive
               feature development, and targeted optimization or SEO projects
@@ -256,10 +256,10 @@ function ServiceScope() {
             </p>
 
             <section className="mt-8">
-              <h3 className="text-xl font-semibold text-gray-900 mb-4">
+              <h3 className="text-xl font-semibold text-gray-900 dark:text-[#f4f4f6] mb-4">
                 How We Work
               </h3>
-              <ol className="list-decimal list-inside space-y-3 text-gray-700">
+              <ol className="list-decimal list-inside space-y-3 text-gray-700 dark:text-[#d4d4de]">
                 <li>
                 <strong>Define the project:</strong> We agree on the
                 deliverables, timeline, and price in a written estimate or
@@ -284,10 +284,10 @@ function ServiceScope() {
             </section>
 
             <section className="mt-8">
-              <h3 className="text-xl font-semibold text-gray-900 mb-4">
+              <h3 className="text-xl font-semibold text-gray-900 dark:text-[#f4f4f6] mb-4">
                 Delivery &amp; Billing Terms
               </h3>
-              <div className="space-y-4 text-gray-700">
+              <div className="space-y-4 text-gray-700 dark:text-[#d4d4de]">
                 <p>
                   <strong>Defined Scope &amp; Pre-Approval:</strong> Every
                   project begins with a written estimate or Statement of Work
@@ -344,7 +344,7 @@ function ServiceScope() {
           </section>
 
           <section className="mt-12 montserrat-font">
-            <h2 className="text-2xl font-semibold text-gray-900 mb-4">
+            <h2 className="text-2xl font-semibold text-gray-900 dark:text-[#f4f4f6] mb-4">
               Request Submission &amp; Turnaround
             </h2>
 
@@ -352,7 +352,7 @@ function ServiceScope() {
               To ensure a prompt response, all routine maintenance requests must
               be submitted via email to{" "}
               <a
-                className="text-[#5A00CC] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
+                className="text-[#5A00CC] dark:text-[#c9a6ff] hover:text-[#6A1FCC] dark:hover:text-[#d9c2ff] hover:underline decoration-[#8A1DFF]"
                 href="mailto:support@iserviceweb.io"
               >
                 <strong>support@iserviceweb.io</strong>
@@ -362,7 +362,7 @@ function ServiceScope() {
               urgency level. Urgent Premium plan issues may also be submitted
               by text or phone during business hours.
             </p>
-            <div className="mt-4 space-y-3 text-gray-700">
+            <div className="mt-4 space-y-3 text-gray-700 dark:text-[#d4d4de]">
               <p>
                 <strong>Business Hours:</strong> Monday–Friday, 8am–5pm ET
                 (Eastern Time).
@@ -389,10 +389,10 @@ function ServiceScope() {
           </section>
 
           <section className="mt-8 montserrat-font border-t pt-8">
-            <h2 className="text-2xl font-semibold text-gray-900 mb-4">
+            <h2 className="text-2xl font-semibold text-gray-900 dark:text-[#f4f4f6] mb-4">
               Billing & Policy
             </h2>
-            <div className="space-y-3 text-gray-700">
+            <div className="space-y-3 text-gray-700 dark:text-[#d4d4de]">
               <p>
                 <strong>Automatic Billing:</strong> Subscriptions are billed
                 monthly or yearly via Stripe. Yearly plans include a $50
@@ -435,10 +435,10 @@ function ServiceScope() {
           </section>
 
           <section className="mt-12 montserrat-font">
-            <h2 className="text-2xl font-semibold text-gray-900 mb-4">
+            <h2 className="text-2xl font-semibold text-gray-900 dark:text-[#f4f4f6] mb-4">
               Client Responsibilities
             </h2>
-            <div className="mt-2 space-y-3 text-gray-700">
+            <div className="mt-2 space-y-3 text-gray-700 dark:text-[#d4d4de]">
               <p>
                 <strong>Platform Access:</strong> Provide necessary credentials
                 (CMS login, GitHub, Webflow, or FTP/SFTP) to perform updates.
@@ -463,7 +463,7 @@ function ServiceScope() {
           </section>
 
           <section className="mt-12 mb-12 montserrat-font">
-            <h2 className="text-2xl font-semibold text-gray-900 mb-4">
+            <h2 className="text-2xl font-semibold text-gray-900 dark:text-[#f4f4f6] mb-4">
               Manage Your Subscription
             </h2>
 
@@ -472,7 +472,7 @@ function ServiceScope() {
               subscription, please use our secure billing portal. Log in with
               the email used at purchase:{" "}
               <a
-                className="text-[#5A00CC] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
+                className="text-[#5A00CC] dark:text-[#c9a6ff] hover:text-[#6A1FCC] dark:hover:text-[#d9c2ff] hover:underline decoration-[#8A1DFF]"
                 href="https://billing.stripe.com/p/login/bJe14m8n65oh64bbSC5Ne00"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -481,8 +481,8 @@ function ServiceScope() {
               </a>
             </p>
 
-            <p className="mt-2 text-sm text-gray-700">
-              <strong className="text-gray-900">Quick steps:</strong> 1) Click
+            <p className="mt-2 text-sm text-gray-700 dark:text-[#d4d4de]">
+              <strong className="text-gray-900 dark:text-[#f4f4f6]">Quick steps:</strong> 1) Click
               the link above, 2) Log in with your purchase email, 3) Select the
               plan or billing option you want to change.
             </p>

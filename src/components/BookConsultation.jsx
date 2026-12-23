@@ -21,7 +21,7 @@ const BookConsultation = ({ onBack }) => {
         <button
           type="button"
           onClick={onBack}
-          className="group inline-flex items-center rounded-md text-sm font-medium text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A1DFF] focus-visible:ring-offset-2"
+          className="group inline-flex items-center rounded-md text-sm font-medium text-[#8A1DFF] dark:text-[#b388ff] hover:text-[#6A1FCC] dark:hover:text-[#d9c2ff] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A1DFF] focus-visible:ring-offset-2"
         >
           <ArrowLeftIcon
             className="mr-1.5 h-4 w-4 flex-shrink-0"
@@ -31,9 +31,9 @@ const BookConsultation = ({ onBack }) => {
         </button>
       </div>
 
-      <div className="relative h-[700px] w-full overflow-auto bg-[#FBFCFD] shadow-sm md:h-[800px] md:overflow-hidden">
+      <div className="relative h-[700px] w-full overflow-auto bg-[#FBFCFD] dark:bg-[#121216] shadow-sm md:h-[800px] md:overflow-hidden">
         {showLoader && (
-          <div className="absolute inset-0 z-10 flex items-center justify-center bg-[#FBFCFD]/80">
+          <div className="absolute inset-0 z-10 flex items-center justify-center bg-[#FBFCFD]/80 dark:bg-[#121216]/80">
             <Loader message="Loading Calendar..." />
           </div>
         )}

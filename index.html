@@ -19,8 +19,35 @@
   
   <title>iServiceWeb™ | Professional Website Services & Maintenance</title>
   
-
-
+  <!--
+    Theme is resolved before first paint so there is no flash of light mode.
+    Rules: manual choice in localStorage wins, otherwise dark between 18:00 and
+    06:00 local time, otherwise the OS `prefers-color-scheme: dark` setting.
+  -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var theme = "light";
+      try {
+        var stored = window.localStorage.getItem("isw-theme");
+        if (stored === "dark" || stored === "light") {
+          theme = stored;
+        } else {
+          var hour = new Date().getHours();
+          var isNight = hour >= 18 || hour < 6;
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          theme = isNight || prefersDark ? "dark" : "light";
+        }
+      } catch (error) {
+        theme = "light";
+      }
+      root.setAttribute("data-theme", theme);
+      root.classList.toggle("dark", theme === "dark");
+    })();
+  </script>
+  <meta name="color-scheme" content="light dark" />
 
   <link rel="preload" href="/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/zen-dots-latin.woff2" as="font" type="font/woff2" crossorigin>

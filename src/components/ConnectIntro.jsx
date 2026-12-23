@@ -34,7 +34,7 @@ function ConnectIntro({ isCustomWebsiteInquiry, isBookingInquiry }) {
 
       <div className="pt-20 pb-8 relative isolate">
         <div className="mx-auto max-w-2xl  ">
-          <h2 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900">
+          <h2 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900 dark:text-[#f4f4f6]">
             {isBookingInquiry
               ? "Book your free consultation"
               : isCustomWebsiteInquiry
@@ -42,7 +42,7 @@ function ConnectIntro({ isCustomWebsiteInquiry, isBookingInquiry }) {
                 : "Start a Conversation"}
           </h2>
 
-          <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
+          <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 dark:text-[#b0b0c0] montserrat-font">
             {isBookingInquiry
               ? "Book a free call to discuss your website goals and questions. We’ll talk through how our maintenance or development services may fit and identify possible next steps."
               : isCustomWebsiteInquiry

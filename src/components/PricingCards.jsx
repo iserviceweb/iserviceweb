@@ -17,7 +17,7 @@ function PricingCard({
   const isDetailsOpen = openDetailsPlan === data.name;
 
   return (
-    <div className="relative flex h-full w-full flex-col rounded-2xl border border-[#0B0641] bg-[#FBFCFD] p-6 max-sm:p-4 group transition-all duration-300 ease-in hover:bg-[#061741] hover:text-[#FBFCFD] xl:border-none lg:hover:-translate-y-6">
+    <div className="relative flex h-full w-full flex-col rounded-2xl border border-[#0B0641] dark:border-[#2b2b38] bg-[#FBFCFD] dark:bg-[#18181f] p-6 max-sm:p-4 group transition-all duration-300 ease-in hover:bg-[#061741] hover:text-[#FBFCFD] xl:border-none lg:hover:-translate-y-6">
       <div className="flex flex-row items-center gap-5 max-sm:gap-3">
         <div aria-hidden="true">{data.iconComponent}</div>
         <h2 className="zen-dots-font font-normal sm:text-2xl max-sm:text-[1.2rem] tracking-wide">
@@ -25,7 +25,7 @@ function PricingCard({
         </h2>
       </div>
 
-      <h3 className="mt-4 flex text-xl font-semibold tracking-tight text-[#A9A9AA]">
+      <h3 className="mt-4 flex text-xl font-semibold tracking-tight text-[#A9A9AA] dark:text-[#b0b0c0]">
         What You&apos;ll Get
       </h3>
 
@@ -53,7 +53,7 @@ function PricingCard({
                       e.stopPropagation();
                       setOpenDetailsPlan(isDetailsOpen ? null : data.name);
                     }}
-                    className="info-popup-container ml-auto shrink-0 rounded-full p-0.5 text-[#8A1DFF] transition-colors hover:text-[#6A1FCC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A1DFF]"
+                    className="info-popup-container ml-auto shrink-0 rounded-full p-0.5 text-[#8A1DFF] dark:text-[#b388ff] transition-colors hover:text-[#6A1FCC] dark:hover:text-[#d9c2ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A1DFF]"
                   >
                     <BsInfoCircleFill aria-hidden="true" className="h-4 w-4" />
                   </button>
@@ -62,14 +62,14 @@ function PricingCard({
                     <div
                       role="region"
                       aria-label={`${data.name} details`}
-                      className={`info-popup-container absolute z-30 rounded border-l-4 border-[#8A1DFF] bg-[#F2E9FF] p-3 text-sm text-[#1C1C1E] shadow-lg ${
+                      className={`info-popup-container absolute z-30 rounded border-l-4 border-[#8A1DFF] bg-[#F2E9FF] dark:bg-[#1d1d26] p-3 text-sm text-[#1C1C1E] dark:text-[#f4f4f6] shadow-lg ${
                         isMobile
                           ? "bottom-full left-0 right-0 mb-2"
                           : "bottom-full right-0 mb-2 w-72 max-w-[calc(100vw-3rem)]"
                       }`}
                     >
                       <p className="mb-1 font-bold">{data.name}</p>
-                      <div className="text-xs leading-5 text-gray-800">
+                      <div className="text-xs leading-5 text-gray-800 dark:text-[#e6e6ec]">
                         {benefit.info}
                       </div>
                     </div>
@@ -97,7 +97,7 @@ function PricingCard({
           href={monthlyPrice ? data.monthlyUrl : data.yearlyUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="zen-dots-font mt-6 max-sm:mt-4 flex w-full justify-center rounded-md bg-[#F2E9FF] px-4 py-3 text-xl max-sm:text-[1rem] font-semibold text-[#6A1FCC] shadow-sm transition-colors group-hover:bg-[#8A1DFF] group-hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8A1DFF]"
+          className="zen-dots-font mt-6 max-sm:mt-4 flex w-full justify-center rounded-md bg-[#F2E9FF] dark:bg-[#1d1d26] px-4 py-3 text-xl max-sm:text-[1rem] font-semibold text-[#6A1FCC] dark:text-[#c9a6ff] shadow-sm transition-colors group-hover:bg-[#8A1DFF] group-hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8A1DFF]"
         >
           Subscribe
         </a>
@@ -233,7 +233,7 @@ function PricingCards({ monthlyPrice }) {
                 onClick={() => setActivePlanIndex(index)}
                 className={`h-3 w-3 rounded-full cursor-pointer transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#061741] ${
                   activePlanIndex === index
-                    ? "scale-110 bg-white"
+                    ? "scale-110 bg-white dark:bg-[#18181f]"
                     : "bg-white/50 hover:bg-white/80"
                 }`}
               />
@@ -315,7 +315,7 @@ export const PRICING_DATA = [
   {
     name: "Standard Maintenance",
     iconComponent: (
-      <WrenchScrewdriverIcon className="h-8 w-8 text-[#6A1FCC] transition-colors group-hover:text-[#BFC3FF] max-sm:h-6 max-sm:w-6" />
+      <WrenchScrewdriverIcon className="h-8 w-8 text-[#6A1FCC] dark:text-[#c9a6ff] transition-colors group-hover:text-[#BFC3FF] max-sm:h-6 max-sm:w-6" />
     ),
     benefits: [
       "Up to 3 hours/month for minor layout, design, or functional updates",

@@ -23,10 +23,10 @@ function getVisitorId() {
 
 function FallbackLinks() {
   return (
-    <span className="text-xs leading-5 text-gray-600 montserrat-font">
+    <span className="text-xs leading-5 text-gray-600 dark:text-[#b0b0c0] montserrat-font">
       Need a real person?{" "}
       <Link
-        className="font-semibold text-[#6A1FCC] underline underline-offset-2 hover:text-[#5A00CC]"
+        className="font-semibold text-[#6A1FCC] dark:text-[#c9a6ff] underline underline-offset-2 hover:text-[#5A00CC] dark:hover:text-[#d9c2ff]"
         to="/connect"
       >
         Contact us
@@ -321,19 +321,19 @@ function AIChatbot({
       aria-label="iServiceWeb AI and FAQ assistant"
       className="mx-auto mt-8 max-w-3xl rounded-3xl bg-gradient-to-br from-[#8A1DFF]/35 via-[#C4B5FD]/40 to-[#06B6D4]/30 p-[1.5px] shadow-[0_20px_50px_-30px_rgba(138,29,255,0.4)]"
     >
-      <div className="rounded-[calc(1.5rem-1.5px)] bg-white p-5 sm:p-7">
+      <div className="rounded-[calc(1.5rem-1.5px)] bg-white dark:bg-[#18181f] p-5 sm:p-7">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="grid grid-cols-[auto_1fr] items-center gap-x-2.5 gap-y-1.5 sm:items-start sm:gap-x-3 sm:gap-y-1">
             <span
               aria-hidden="true"
-              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#E2F8FC] to-[#F2E9FF] text-[#6A1FCC] ring-1 ring-[#8A1DFF]/15 sm:row-span-2 sm:mt-0.5 sm:h-10 sm:w-10 sm:rounded-2xl"
+              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#E2F8FC] to-[#F2E9FF] text-[#6A1FCC] dark:text-[#c9a6ff] ring-1 ring-[#8A1DFF]/15 sm:row-span-2 sm:mt-0.5 sm:h-10 sm:w-10 sm:rounded-2xl"
             >
               <SparklesIcon className="h-4 w-4 sm:h-5 sm:w-5" />
             </span>
-            <h2 className="text-xl font-semibold text-gray-900 sm:text-2xl">
+            <h2 className="text-xl font-semibold text-gray-900 dark:text-[#f4f4f6] sm:text-2xl">
               Ask our FAQ <span className="faq-ai-gradient">AI</span>
             </h2>
-            <p className="col-span-2 text-sm leading-6 text-gray-600 montserrat-font sm:col-span-1">
+            <p className="col-span-2 text-sm leading-6 text-gray-600 dark:text-[#b0b0c0] montserrat-font sm:col-span-1">
               Get instant answers about our services, plans, and policies.
               Please don’t share sensitive information.
             </p>
@@ -342,8 +342,8 @@ function AIChatbot({
           <span
             className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold montserrat-font ${
               isFAQFallbackMode
-                ? "border-gray-200 bg-gray-100 text-gray-600"
-                : "border-[#D9C2FF] bg-[#F8F5FF] text-[#5A00CC]"
+                ? "border-gray-200 dark:border-[#2b2b38] bg-gray-100 dark:bg-[#1d1d26] text-gray-600 dark:text-[#b0b0c0]"
+                : "border-[#D9C2FF] dark:border-[#4c3570] bg-[#F8F5FF] dark:bg-[#18181f] text-[#5A00CC] dark:text-[#c9a6ff]"
             }`}
           >
             <span
@@ -363,7 +363,7 @@ function AIChatbot({
         {(messages.length > 0 || isSending) && (
           <div
             ref={logRef}
-            className="mt-5 max-h-[26rem] space-y-3 overflow-y-auto rounded-2xl border border-gray-100 bg-[#FBFCFD] p-4"
+            className="mt-5 max-h-[26rem] space-y-3 overflow-y-auto rounded-2xl border border-gray-100 dark:border-[#2b2b38] bg-[#FBFCFD] dark:bg-[#121216] p-4"
             role="log"
             aria-live="polite"
             aria-relevant="additions text"
@@ -382,11 +382,11 @@ function AIChatbot({
               if (message.source === "faq") {
                 return (
                   <div key={message.id} className="flex justify-start">
-                    <article className="max-w-[92%] rounded-2xl rounded-bl-md border border-[#CFEFF6] bg-[#F4FBFE] px-4 py-3 text-sm leading-6 text-gray-700 montserrat-font">
-                      <span className="mb-1.5 inline-flex items-center rounded-full bg-white px-2 py-0.5 text-[11px] font-semibold text-[#006B8F] ring-1 ring-[#006B8F]/15">
+                    <article className="max-w-[92%] rounded-2xl rounded-bl-md border border-[#CFEFF6] dark:border-[#2b3a44] bg-[#F4FBFE] dark:bg-[#18181f] px-4 py-3 text-sm leading-6 text-gray-700 dark:text-[#d4d4de] montserrat-font">
+                      <span className="mb-1.5 inline-flex items-center rounded-full bg-white dark:bg-[#18181f] px-2 py-0.5 text-[11px] font-semibold text-[#006B8F] ring-1 ring-[#006B8F]/15">
                         From FAQ · Free
                       </span>
-                      <h3 className="font-semibold text-gray-900">
+                      <h3 className="font-semibold text-gray-900 dark:text-[#f4f4f6]">
                         {message.faqQuestion}
                       </h3>
                       <div className="mt-1.5">
@@ -402,7 +402,7 @@ function AIChatbot({
               if (message.source === "notice") {
                 return (
                   <div key={message.id} className="flex justify-start">
-                    <p className="max-w-[90%] whitespace-pre-wrap rounded-2xl rounded-bl-md border border-gray-200 bg-white px-4 py-2.5 text-sm leading-6 text-gray-700 montserrat-font">
+                    <p className="max-w-[90%] whitespace-pre-wrap rounded-2xl rounded-bl-md border border-gray-200 dark:border-[#2b2b38] bg-white dark:bg-[#18181f] px-4 py-2.5 text-sm leading-6 text-gray-700 dark:text-[#d4d4de] montserrat-font">
                       {message.text}
                     </p>
                   </div>
@@ -411,8 +411,8 @@ function AIChatbot({
 
               return (
                 <div key={message.id} className="flex justify-start">
-                  <div className="max-w-[92%] rounded-2xl rounded-bl-md border border-[#E7D7FF] bg-[#F8F5FF] px-4 py-3 text-sm leading-6 text-gray-800 montserrat-font">
-                    <span className="mb-1.5 inline-flex items-center gap-1 rounded-full bg-white px-2 py-0.5 text-[11px] font-semibold text-[#5A00CC] ring-1 ring-[#8A1DFF]/15">
+                  <div className="max-w-[92%] rounded-2xl rounded-bl-md border border-[#E7D7FF] dark:border-[#4c3570] bg-[#F8F5FF] dark:bg-[#18181f] px-4 py-3 text-sm leading-6 text-gray-800 dark:text-[#e6e6ec] montserrat-font">
+                    <span className="mb-1.5 inline-flex items-center gap-1 rounded-full bg-white dark:bg-[#18181f] px-2 py-0.5 text-[11px] font-semibold text-[#5A00CC] dark:text-[#c9a6ff] ring-1 ring-[#8A1DFF]/15">
                       <SparklesIcon className="h-3 w-3" aria-hidden="true" />
                       AI Answer
                     </span>
@@ -425,7 +425,7 @@ function AIChatbot({
             {isSending && (
               <div className="flex justify-start">
                 <div
-                  className="inline-flex items-center gap-2 rounded-2xl rounded-bl-md border border-[#E7D7FF] bg-[#F8F5FF] px-4 py-2.5 text-sm text-gray-600 montserrat-font"
+                  className="inline-flex items-center gap-2 rounded-2xl rounded-bl-md border border-[#E7D7FF] dark:border-[#4c3570] bg-[#F8F5FF] dark:bg-[#18181f] px-4 py-2.5 text-sm text-gray-600 dark:text-[#b0b0c0] montserrat-font"
                   role="status"
                 >
                   <span>Thinking</span>
@@ -444,13 +444,13 @@ function AIChatbot({
         )}
 
         {limitMessage && (
-          <div className="mt-4 rounded-2xl border border-[#E7D7FF] bg-[#F8F5FF] px-4 py-3 text-sm text-gray-700 montserrat-font">
-            <p className="font-medium text-gray-900">{limitMessage}</p>
-            <p className="mt-1 text-xs text-gray-600">
+          <div className="mt-4 rounded-2xl border border-[#E7D7FF] dark:border-[#4c3570] bg-[#F8F5FF] dark:bg-[#18181f] px-4 py-3 text-sm text-gray-700 dark:text-[#d4d4de] montserrat-font">
+            <p className="font-medium text-gray-900 dark:text-[#f4f4f6]">{limitMessage}</p>
+            <p className="mt-1 text-xs text-gray-600 dark:text-[#b0b0c0]">
               You can also{" "}
               <Link
                 to="/connect"
-                className="font-semibold text-[#6A1FCC] underline underline-offset-2 hover:text-[#5A00CC]"
+                className="font-semibold text-[#6A1FCC] dark:text-[#c9a6ff] underline underline-offset-2 hover:text-[#5A00CC] dark:hover:text-[#d9c2ff]"
               >
                 send us a message
               </Link>{" "}
@@ -465,7 +465,7 @@ function AIChatbot({
               ? "Search published FAQs"
               : "Ask iServiceWeb a question"}
           </label>
-          <div className="rounded-2xl border border-gray-200 bg-[#FBFCFD] p-3 transition-all focus-within:border-[#8A1DFF] focus-within:bg-white focus-within:shadow-[0_0_0_4px_rgba(138,29,255,0.10)]">
+          <div className="rounded-2xl border border-gray-200 dark:border-[#2b2b38] bg-[#FBFCFD] dark:bg-[#121216] p-3 transition-all focus-within:border-[#8A1DFF] focus-within:bg-white focus-within:shadow-[0_0_0_4px_rgba(138,29,255,0.10)]">
             <textarea
               ref={textareaRef}
               id="isw-ai-chat-input"
@@ -483,17 +483,17 @@ function AIChatbot({
                   ? "Search our FAQs for free (e.g. pricing, refunds, domains)…"
                   : "Ask about maintenance plans, custom projects, timelines, or policies…"
               }
-              className="w-full resize-none bg-transparent px-1 py-1 text-sm leading-6 text-gray-900 outline-none placeholder:text-gray-400 disabled:opacity-60 sm:text-[15px] montserrat-font"
+              className="w-full resize-none bg-transparent px-1 py-1 text-sm leading-6 text-gray-900 dark:text-[#f4f4f6] outline-none placeholder:text-gray-400 dark:placeholder:text-[#8a8a9c] disabled:opacity-60 sm:text-[15px] montserrat-font"
             />
-            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-gray-100 pt-2.5">
-              <div className="flex items-center gap-3 text-xs text-gray-500 montserrat-font">
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-gray-100 dark:border-[#2b2b38] pt-2.5">
+              <div className="flex items-center gap-3 text-xs text-gray-500 dark:text-[#b0b0c0] montserrat-font">
                 <span>
                   {isFAQFallbackMode
                     ? "Unlimited FAQ search · Enter to search"
                     : "Enter to send · Shift+Enter for new line"}
                 </span>
                 {draft.length > 350 && (
-                  <span className="tabular-nums text-gray-400">
+                  <span className="tabular-nums text-gray-400 dark:text-[#8a8a9c]">
                     {draft.length}/{MAX_USER_MESSAGE_LENGTH}
                   </span>
                 )}
@@ -524,7 +524,7 @@ function AIChatbot({
 
         {suggestedQuestions.length > 0 && (
           <div className="mt-5">
-            <p className="mb-2.5 text-xs font-medium text-gray-500 montserrat-font">
+            <p className="mb-2.5 text-xs font-medium text-gray-500 dark:text-[#b0b0c0] montserrat-font">
               Quick FAQ picks (won’t use your AI questions):
             </p>
             <div className="flex flex-wrap gap-2.5">
@@ -534,7 +534,7 @@ function AIChatbot({
                   type="button"
                   disabled={isSending}
                   onClick={() => handleSuggestedClick(question)}
-                  className="rounded-2xl border border-[#D9C2FF] bg-white px-4 py-2.5 text-left text-xs leading-5 text-[#5A00CC] transition-colors hover:bg-[#F6F0FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8A1DFF] disabled:cursor-not-allowed disabled:opacity-50 sm:px-3.5 sm:py-2 montserrat-font"
+                  className="rounded-2xl border border-[#D9C2FF] dark:border-[#4c3570] bg-white dark:bg-[#18181f] px-4 py-2.5 text-left text-xs leading-5 text-[#5A00CC] dark:text-[#c9a6ff] transition-colors hover:bg-[#F6F0FF] dark:hover:bg-[#241a38] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8A1DFF] disabled:cursor-not-allowed disabled:opacity-50 sm:px-3.5 sm:py-2 montserrat-font"
                 >
                   {question}
                 </button>
@@ -543,7 +543,7 @@ function AIChatbot({
           </div>
         )}
 
-        <div className="mt-4 border-t border-gray-100 pt-3">
+        <div className="mt-4 border-t border-gray-100 dark:border-[#2b2b38] pt-3">
           <FallbackLinks />
         </div>
       </div>

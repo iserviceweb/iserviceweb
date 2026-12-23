@@ -9,29 +9,29 @@ const EFFECTIVE_DATE = new Date("2026-12-12").toLocaleDateString("en-US", {
 const VERSION = "1.05";
 
 const LINK_CLASS =
-  "text-[#8A1DFF] underline decoration-[#8A1DFF] underline-offset-2 hover:text-[#6A1FCC] hover:decoration-[#6A1FCC]";
+  "text-[#8A1DFF] dark:text-[#b388ff] underline decoration-[#8A1DFF] underline-offset-2 hover:text-[#6A1FCC] dark:hover:text-[#d9c2ff] hover:decoration-[#6A1FCC]";
 
-const DT_CLASS = "text-sm font-medium leading-6 text-gray-900";
+const DT_CLASS = "text-sm font-medium leading-6 text-gray-900 dark:text-[#f4f4f6]";
 const DD_CLASS =
-  "mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font";
+  "mt-1 text-sm leading-6 text-gray-700 dark:text-[#d4d4de] sm:col-span-2 sm:mt-0 montserrat-font";
 const ROW_CLASS = "py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0";
 
 function TermsOfService() {
   return (
-    <div className="bg-[#FBFCFD]">
+    <div className="bg-[#FBFCFD] dark:bg-[#121216]">
       <div className="relative isolate mx-auto max-w-2xl px-6 pt-32 pb-16 sm:pt-40 sm:pb-20 lg:px-8 lg:pt-40 lg:pb-28">
         <div className="pb-12 sm:pb-16">
-          <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] max-sm:text-[1.72rem] leading-normal tracking-tighter font-normal text-gray-900">
+          <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] max-sm:text-[1.72rem] leading-normal tracking-tighter font-normal text-gray-900 dark:text-[#f4f4f6]">
             Terms of Service
           </h1>
-          <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
+          <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 dark:text-[#b0b0c0] montserrat-font">
             Please read our Terms of Service carefully before using our website
             and services.
           </p>
         </div>
 
-        <div className="border-t border-gray-100">
-          <dl className="divide-y divide-gray-100">
+        <div className="border-t border-gray-100 dark:border-[#2b2b38]">
+          <dl className="divide-y divide-gray-100 dark:divide-[#2b2b38]">
             <div className={ROW_CLASS}>
               <dt className={DT_CLASS}>Company &amp; Services</dt>
               <dd className={DD_CLASS}>
@@ -141,7 +141,7 @@ function TermsOfService() {
             <div id="return" className={ROW_CLASS}>
               <dt className={DT_CLASS}>Refund Policy</dt>
               <dd className={DD_CLASS}>
-                <h2 className="text-base font-semibold mt-4 text-gray-900">
+                <h2 className="text-base font-semibold mt-4 text-gray-900 dark:text-[#f4f4f6]">
                   Refund Eligibility
                 </h2>
                 <p className="mt-1">
@@ -159,7 +159,7 @@ function TermsOfService() {
                   processed.
                 </p>
 
-                <h2 className="text-base font-semibold mt-4 text-gray-900">
+                <h2 className="text-base font-semibold mt-4 text-gray-900 dark:text-[#f4f4f6]">
                   Definition of Substantial Work
                 </h2>
                 <p className="mt-1">
@@ -189,7 +189,7 @@ function TermsOfService() {
                   </li>
                 </ul>
 
-                <h2 className="text-base font-semibold mt-4 text-gray-900">
+                <h2 className="text-base font-semibold mt-4 text-gray-900 dark:text-[#f4f4f6]">
                   Refund Requests and Processing
                 </h2>
                 <p className="mt-1">
@@ -209,7 +209,7 @@ function TermsOfService() {
                   processed according to Stripe’s billing timelines.
                 </p>
 
-                <h2 className="text-base font-semibold mt-4 text-gray-900">
+                <h2 className="text-base font-semibold mt-4 text-gray-900 dark:text-[#f4f4f6]">
                   Policy Changes
                 </h2>
                 <p className="mt-1">
@@ -229,7 +229,7 @@ function TermsOfService() {
                   engaging in any of the following activities:
                 </p>
 
-                <h2 className="text-base font-semibold mt-4 text-gray-900">
+                <h2 className="text-base font-semibold mt-4 text-gray-900 dark:text-[#f4f4f6]">
                   Illegal Activities
                 </h2>
                 <p className="mt-1">
@@ -239,7 +239,7 @@ function TermsOfService() {
                   international laws.
                 </p>
 
-                <h2 className="text-base font-semibold mt-4 text-gray-900">
+                <h2 className="text-base font-semibold mt-4 text-gray-900 dark:text-[#f4f4f6]">
                   Harmful or Abusive Conduct
                 </h2>
                 <p className="mt-1">
@@ -249,7 +249,7 @@ function TermsOfService() {
                   through our website or support channels.
                 </p>
 
-                <h2 className="text-base font-semibold mt-4 text-gray-900">
+                <h2 className="text-base font-semibold mt-4 text-gray-900 dark:text-[#f4f4f6]">
                   Malicious Software &amp; Unauthorized Access
                 </h2>
                 <p className="mt-1">
@@ -258,7 +258,7 @@ function TermsOfService() {
                   systems, or networks associated with iServiceWeb.
                 </p>
 
-                <h2 className="text-base font-semibold mt-4 text-gray-900">
+                <h2 className="text-base font-semibold mt-4 text-gray-900 dark:text-[#f4f4f6]">
                   Impersonation &amp; Privacy Violations
                 </h2>
                 <p className="mt-1">
@@ -268,7 +268,7 @@ function TermsOfService() {
                   without their authorization.
                 </p>
 
-                <h2 className="text-base font-semibold mt-4 text-gray-900">
+                <h2 className="text-base font-semibold mt-4 text-gray-900 dark:text-[#f4f4f6]">
                   Reporting Violations
                 </h2>
                 <p className="mt-1">
@@ -401,7 +401,7 @@ function TermsOfService() {
                 Privacy, Accessibility &amp; Intellectual Property
               </dt>
               <dd className={DD_CLASS}>
-                <h2 className="text-base font-semibold text-gray-900">
+                <h2 className="text-base font-semibold text-gray-900 dark:text-[#f4f4f6]">
                   Data Privacy &amp; GDPR Compliance
                 </h2>
                 <p className="mt-1">
@@ -417,7 +417,7 @@ function TermsOfService() {
                   rectify, or erase your data.
                 </p>
 
-                <h2 className="text-base font-semibold mt-4 text-gray-900">
+                <h2 className="text-base font-semibold mt-4 text-gray-900 dark:text-[#f4f4f6]">
                   Accessibility Statement
                 </h2>
                 <p className="mt-1">
@@ -429,7 +429,7 @@ function TermsOfService() {
                   experience.
                 </p>
 
-                <h2 className="text-base font-semibold mt-4 text-gray-900">
+                <h2 className="text-base font-semibold mt-4 text-gray-900 dark:text-[#f4f4f6]">
                   Intellectual Property &amp; Copyright
                 </h2>
                 <p className="mt-1">
@@ -440,7 +440,7 @@ function TermsOfService() {
                   have been infringed upon on our website, please contact us.
                 </p>
 
-                <h2 className="text-base font-semibold mt-4 text-gray-900">
+                <h2 className="text-base font-semibold mt-4 text-gray-900 dark:text-[#f4f4f6]">
                   Portfolio &amp; Marketing Use
                 </h2>
                 <p className="mt-1">
@@ -488,7 +488,7 @@ function TermsOfService() {
                   dispute or request, you may contact us using the information
                   below.
                 </p>
-                <p className="mt-3 font-medium text-gray-900">iServiceWeb</p>
+                <p className="mt-3 font-medium text-gray-900 dark:text-[#f4f4f6]">iServiceWeb</p>
                 <p>
                   <a className={LINK_CLASS} href="mailto:support@iserviceweb.io">
                     support@iserviceweb.io

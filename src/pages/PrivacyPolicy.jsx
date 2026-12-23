@@ -9,29 +9,29 @@ const EFFECTIVE_DATE = new Date("2026-12-12").toLocaleDateString("en-US", {
 const VERSION = "1.05";
 
 const LINK_CLASS =
-  "text-[#8A1DFF] underline decoration-[#8A1DFF] underline-offset-2 hover:text-[#6A1FCC] hover:decoration-[#6A1FCC]";
+  "text-[#8A1DFF] dark:text-[#b388ff] underline decoration-[#8A1DFF] underline-offset-2 hover:text-[#6A1FCC] dark:hover:text-[#d9c2ff] hover:decoration-[#6A1FCC]";
 
-const DT_CLASS = "text-sm font-medium leading-6 text-gray-900";
+const DT_CLASS = "text-sm font-medium leading-6 text-gray-900 dark:text-[#f4f4f6]";
 const DD_CLASS =
-  "mt-1 text-sm leading-6 text-gray-700 sm:col-span-2 sm:mt-0 montserrat-font";
+  "mt-1 text-sm leading-6 text-gray-700 dark:text-[#d4d4de] sm:col-span-2 sm:mt-0 montserrat-font";
 const ROW_CLASS = "py-6 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0";
 
 function PrivacyPolicy() {
   return (
-    <div className="bg-[#FBFCFD]">
+    <div className="bg-[#FBFCFD] dark:bg-[#121216]">
       <div className="relative isolate mx-auto max-w-2xl px-6 pt-32 pb-16 sm:pt-40 sm:pb-20 lg:px-8 lg:pt-40 lg:pb-28">
         <div className="pb-12 sm:pb-16">
-          <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] max-sm:text-[1.72rem] leading-normal tracking-tighter font-normal text-gray-900">
+          <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] max-sm:text-[1.72rem] leading-normal tracking-tighter font-normal text-gray-900 dark:text-[#f4f4f6]">
             Privacy Policy
           </h1>
-          <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
+          <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 dark:text-[#b0b0c0] montserrat-font">
             Your privacy is important to us. This Privacy Policy outlines how
             iServiceWeb collects, uses, shares, and protects your information.
           </p>
         </div>
 
-        <div className="border-t border-gray-100">
-          <dl className="divide-y divide-gray-100">
+        <div className="border-t border-gray-100 dark:border-[#2b2b38]">
+          <dl className="divide-y divide-gray-100 dark:divide-[#2b2b38]">
             <div className={ROW_CLASS}>
               <dt className={DT_CLASS}>Applicability</dt>
               <dd className={DD_CLASS}>
@@ -329,7 +329,7 @@ function PrivacyPolicy() {
                   </Link>
                   , please contact us at:
                 </p>
-                <p className="mt-3 font-medium text-gray-900">iServiceWeb</p>
+                <p className="mt-3 font-medium text-gray-900 dark:text-[#f4f4f6]">iServiceWeb</p>
                 <p>
                   <a className={LINK_CLASS} href="mailto:support@iserviceweb.io">
                     support@iserviceweb.io

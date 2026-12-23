@@ -3,5 +3,8 @@
     "comments": "",
     "textMateRules": []
   },
-  "liveServer.settings.port": 5501
+  "liveServer.settings.port": 5501,
+  "pycodeloop.provider": "/Users/os/.vscode/extensions/fernandocelmer.pycodeloop-0.5.0/providers/qwen.json",
+  "pycodeloop.url": "",
+  "pycodeloop.model": "qwen-plus"
 }

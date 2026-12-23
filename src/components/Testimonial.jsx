@@ -57,12 +57,12 @@ function Testimonials() {
   }, []);
 
   return (
-    <section className="relative isolate overflow-hidden bg-[#FBFCFD] px-6 py-20 sm:py-28 lg:px-8">
+    <section className="relative isolate overflow-hidden bg-[#FBFCFD] dark:bg-[#121216] px-6 py-20 sm:py-28 lg:px-8">
       <div className="text-center">
-        <p className="mt-2 max-sm:text-[1.72rem] font-normal tracking-tighter text-gray-900 sm:text-3xl">
-          What Our <span className="text-[#8A1DFF]">Clients</span> Say
+        <p className="mt-2 max-sm:text-[1.72rem] font-normal tracking-tighter text-gray-900 dark:text-[#f4f4f6] sm:text-3xl">
+          What Our <span className="text-[#8A1DFF] dark:text-[#b388ff]">Clients</span> Say
         </p>
-        <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
+        <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 dark:text-[#b0b0c0] montserrat-font">
           Join the list of satisfied clients who have experienced exceptional
           results with us.
         </p>
@@ -91,7 +91,7 @@ function Testimonials() {
                   renderTestimonials.length,
               )
             }
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#8A1DFF]/25 bg-white text-[#8A1DFF] shadow-sm transition hover:bg-[#F4EEFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A1DFF]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#8A1DFF]/25 dark:border-[#8A1DFF]/45 bg-white dark:bg-[#18181f] text-[#8A1DFF] dark:text-[#b388ff] shadow-sm transition hover:bg-[#F4EEFF] dark:hover:bg-[#2a2140] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A1DFF]"
           >
             <ChevronLeftIcon className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -104,7 +104,7 @@ function Testimonials() {
                   (currentIndex + 1) % renderTestimonials.length,
               )
             }
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#8A1DFF]/25 bg-white text-[#8A1DFF] shadow-sm transition hover:bg-[#F4EEFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A1DFF]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#8A1DFF]/25 dark:border-[#8A1DFF]/45 bg-white dark:bg-[#18181f] text-[#8A1DFF] dark:text-[#b388ff] shadow-sm transition hover:bg-[#F4EEFF] dark:hover:bg-[#2a2140] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A1DFF]"
           >
             <ChevronRightIcon className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -117,19 +117,19 @@ function Testimonials() {
 function TestimonialCard({ quote, role, className = "" }) {
   return (
     <article
-      className={`mx-auto flex h-full w-full flex-col rounded-2xl border border-gray-200 bg-white p-5 shadow-[0_14px_40px_-28px_rgba(45,27,78,0.35)] sm:p-6 ${className}`}
+      className={`mx-auto flex h-full w-full flex-col rounded-2xl border border-gray-200 dark:border-[#2b2b38] bg-white dark:bg-[#18181f] p-5 shadow-[0_14px_40px_-28px_rgba(45,27,78,0.35)] sm:p-6 ${className}`}
     >
       <span
-        className="mb-3 flex h-8 w-8 items-center justify-center rounded-full bg-[#F4EEFF] text-xl font-semibold leading-none text-[#7C24D8]"
+        className="mb-3 flex h-8 w-8 items-center justify-center rounded-full bg-[#F4EEFF] dark:bg-[#1d1d26] text-xl font-semibold leading-none text-[#7C24D8] dark:text-[#c9a6ff]"
         aria-hidden="true"
       >
         “
       </span>
-      <blockquote className="text-left text-base font-normal leading-7 text-gray-800 montserrat-font">
+      <blockquote className="text-left text-base font-normal leading-7 text-gray-800 dark:text-[#e6e6ec] montserrat-font">
         {quote}
       </blockquote>
-      <footer className="mt-auto flex items-center justify-between gap-3 border-t border-gray-100 pt-4">
-        <p className="text-xs font-semibold text-gray-600 montserrat-font sm:text-sm">
+      <footer className="mt-auto flex items-center justify-between gap-3 border-t border-gray-100 dark:border-[#2b2b38] pt-4">
+        <p className="text-xs font-semibold text-gray-600 dark:text-[#b0b0c0] montserrat-font sm:text-sm">
           {role}
         </p>
         <div

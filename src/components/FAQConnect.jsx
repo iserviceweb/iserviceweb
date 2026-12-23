@@ -15,7 +15,7 @@ import { Link } from "react-router-dom";
           >
             <li>
               Review the Essential, Standard, and Premium options on our{" "}
-              <Link className="text-[#8A1DFF] hover:underline" to="/pricing">
+              <Link className="text-[#8A1DFF] dark:text-[#b388ff] hover:underline" to="/pricing">
                 Pricing page
               </Link>
               .
@@ -37,7 +37,7 @@ import { Link } from "react-router-dom";
           Included services and response times differ by plan. Review the{" "}
           <Link
             to="/service-scope"
-            className="text-[#8A1DFF] hover:underline"
+            className="text-[#8A1DFF] dark:text-[#b388ff] hover:underline"
           >
             service scope
           </Link>{" "}
@@ -82,32 +82,32 @@ const toggleFAQ = (question) => {
 };
 
   return (
-    <div className="relative isolate overflow-hidden bg-[#FBFCFD]  lg:overflow-visible mx-auto  py-20 px-8 max-sm:py-6">
+    <div className="relative isolate overflow-hidden bg-[#FBFCFD] dark:bg-[#121216]  lg:overflow-visible mx-auto  py-20 px-8 max-sm:py-6">
       <hr className="mt-4" />
       <div className="max-w-4xl mx-auto py-10 ">
-        <h1 className="text-center pb-10 tracking-tighter max-sm:text-[1.5rem] font-normal text-gray-900 lg:text-4xl md:text-3xl sm:text-[2rem] ">
+        <h1 className="text-center pb-10 tracking-tighter max-sm:text-[1.5rem] font-normal text-gray-900 dark:text-[#f4f4f6] lg:text-4xl md:text-3xl sm:text-[2rem] ">
           Frequently Asked Questions
         </h1>
         {ConnectFAQs.map((faq) => {
           const isOpen = expandedQuestion === faq.question;
 
           return (
-            <div key={faq.question} className="mb-4 border-b border-gray-200 montserrat-font">
+            <div key={faq.question} className="mb-4 border-b border-gray-200 dark:border-[#2b2b38] montserrat-font">
               {/* Unified button for the whole header row */}
               <button
                 onClick={() => toggleFAQ(faq.question)}
-                className="w-full flex justify-between items-center py-5 text-left focus:outline-none hover:bg-gray-50 transition-colors"
+                className="w-full flex justify-between items-center py-5 text-left focus:outline-none hover:bg-gray-50 dark:hover:bg-[#1d1d26] transition-colors"
               >
                 <span
                   className={`text-xl max-sm:text-sm font-semibold ${
-                    isOpen ? "text-[#6A1FCC]" : "text-gray-900"
+                    isOpen ? "text-[#6A1FCC] dark:text-[#c9a6ff]" : "text-gray-900 dark:text-[#f4f4f6]"
                   }`}
                 >
                   {faq.question}
                 </span>
                 <span
                   className={`text-2xl ${
-                    isOpen ? "text-[#6A1FCC]" : "text-[#8A1DFF]"
+                    isOpen ? "text-[#6A1FCC] dark:text-[#c9a6ff]" : "text-[#8A1DFF] dark:text-[#b388ff]"
                   }`}
                 >
                   {isOpen ? "-" : "+"}
@@ -116,7 +116,7 @@ const toggleFAQ = (question) => {
 
               {/* The Answer Section */}
               {isOpen && (
-                <div className="pb-8 text-gray-800 montserrat-font animate-fadeIn leading-relaxed">
+                <div className="pb-8 text-gray-800 dark:text-[#e6e6ec] montserrat-font animate-fadeIn leading-relaxed">
                   {faq.answer}
                 </div>
               )}

@@ -200,7 +200,7 @@ const FAQ_Answers = [
               See the{" "}
               <Link
                 to="/service-scope"
-                className="text-[#8A1DFF] hover:underline"
+                className="text-[#8A1DFF] dark:text-[#b388ff] hover:underline"
               >
                 full service scope
               </Link>{" "}
@@ -229,7 +229,7 @@ const FAQ_Answers = [
             <p className="mt-3">
               Staging demonstration marks engineering completion, even if live
               publication is scheduled later. See the{" "}
-              <Link to="/service-scope" className="text-[#8A1DFF] hover:underline">
+              <Link to="/service-scope" className="text-[#8A1DFF] dark:text-[#b388ff] hover:underline">
                 project delivery policy
               </Link>{" "}
               for invoicing, client holds, and other terms.
@@ -269,7 +269,7 @@ const FAQ_Answers = [
           <>
             Pricing for custom websites depends on your specific requirements.
             To receive a personalized quote, fill out our{" "}
-            <Link to="/connect" className="text-[#8A1DFF] hover:underline">
+            <Link to="/connect" className="text-[#8A1DFF] dark:text-[#b388ff] hover:underline">
               service request form{" "}
             </Link>
             with details about your project. Our team will review your goals,
@@ -297,7 +297,7 @@ const FAQ_Answers = [
             see our{" "}
             <Link
               to="/terms"
-              className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
+              className="text-[#8A1DFF] dark:text-[#b388ff] hover:text-[#6A1FCC] dark:hover:text-[#d9c2ff] hover:underline decoration-[#8A1DFF]"
             >
               Terms and Service
             </Link>{" "}
@@ -324,7 +324,7 @@ const FAQ_Answers = [
             To request a refund within the eligible window, contact us at{" "}
             <a
               href="mailto:support@iserviceweb.io"
-              className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
+              className="text-[#8A1DFF] dark:text-[#b388ff] hover:text-[#6A1FCC] dark:hover:text-[#d9c2ff] hover:underline decoration-[#8A1DFF]"
             >
               support@iserviceweb.io
             </a>{" "}
@@ -336,7 +336,7 @@ const FAQ_Answers = [
             this policy or where services have already been delivered.{" "}
             <Link
               to="/terms"
-              className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
+              className="text-[#8A1DFF] dark:text-[#b388ff] hover:text-[#6A1FCC] dark:hover:text-[#d9c2ff] hover:underline decoration-[#8A1DFF]"
             >
               Terms and Service
             </Link>{" "}
@@ -363,7 +363,7 @@ const FAQ_Answers = [
             </ul>
             Access the portal here:{" "}
             <a
-              className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
+              className="text-[#8A1DFF] dark:text-[#b388ff] hover:text-[#6A1FCC] dark:hover:text-[#d9c2ff] hover:underline decoration-[#8A1DFF]"
               href="https://billing.stripe.com/p/login/bJe14m8n65oh64bbSC5Ne00"
               target="_blank"
               rel="noopener noreferrer"
@@ -381,7 +381,7 @@ const FAQ_Answers = [
             in with the email used at purchase to upgrade, downgrade, or change
             your billing frequency.{" "}
             <a
-              className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
+              className="text-[#8A1DFF] dark:text-[#b388ff] hover:text-[#6A1FCC] dark:hover:text-[#d9c2ff] hover:underline decoration-[#8A1DFF]"
               href="https://billing.stripe.com/p/login/bJe14m8n65oh64bbSC5Ne00"
               target="_blank"
               rel="noopener noreferrer"
@@ -399,7 +399,7 @@ const FAQ_Answers = [
             Stripe portal. Yearly plans include a $50 savings compared to
             monthly billing. Log in with the email used at purchase:{" "}
             <a
-              className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
+              className="text-[#8A1DFF] dark:text-[#b388ff] hover:text-[#6A1FCC] dark:hover:text-[#d9c2ff] hover:underline decoration-[#8A1DFF]"
               href="https://billing.stripe.com/p/login/bJe14m8n65oh64bbSC5Ne00"
               target="_blank"
               rel="noopener noreferrer"
@@ -417,7 +417,7 @@ const FAQ_Answers = [
             using your purchase email to update your card or billing information
             securely.{" "}
             <a
-              className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
+              className="text-[#8A1DFF] dark:text-[#b388ff] hover:text-[#6A1FCC] dark:hover:text-[#d9c2ff] hover:underline decoration-[#8A1DFF]"
               href="https://billing.stripe.com/p/login/bJe14m8n65oh64bbSC5Ne00"
               target="_blank"
               rel="noopener noreferrer"
@@ -436,7 +436,7 @@ const FAQ_Answers = [
             until the end of the current billing period. Log in with your
             purchase email:{" "}
             <a
-              className="text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline decoration-[#8A1DFF]"
+              className="text-[#8A1DFF] dark:text-[#b388ff] hover:text-[#6A1FCC] dark:hover:text-[#d9c2ff] hover:underline decoration-[#8A1DFF]"
               href="https://billing.stripe.com/p/login/bJe14m8n65oh64bbSC5Ne00"
               target="_blank"
               rel="noopener noreferrer"
@@ -463,7 +463,7 @@ const FAQ_Answers = [
             >
               <li>
                 Review the Essential, Standard, and Premium options on our{" "}
-                <Link to="/pricing" className="text-[#8A1DFF] hover:underline">
+                <Link to="/pricing" className="text-[#8A1DFF] dark:text-[#b388ff] hover:underline">
                   Pricing page
                 </Link>
                 .
@@ -486,7 +486,7 @@ const FAQ_Answers = [
             Please review the{" "}
             <Link
               to="/service-scope"
-              className="text-[#8A1DFF] hover:underline"
+              className="text-[#8A1DFF] dark:text-[#b388ff] hover:underline"
             >
               service scope
             </Link>{" "}
@@ -500,7 +500,7 @@ const FAQ_Answers = [
           <>
             Booking a free consultation is simple. You can schedule it directly
             through our{" "}
-            <Link to="/connect" className="text-[#8A1DFF] hover:underline">
+            <Link to="/connect" className="text-[#8A1DFF] dark:text-[#b388ff] hover:underline">
               contact form{" "}
             </Link>
             and selecting “Free Consultation” from the service dropdown. Once we
@@ -519,7 +519,7 @@ const FAQ_Answers = [
         answer: (
           <>
             &quot;To ask a general question, click the{" "}
-            <Link to="/connect" className="text-[#8A1DFF] hover:underline">
+            <Link to="/connect" className="text-[#8A1DFF] dark:text-[#b388ff] hover:underline">
               Contact Us{" "}
             </Link>{" "}
             button on the website, then select “General Question” from the
@@ -823,18 +823,18 @@ function FAQPage() {
 
   return (
     <>
-      <div className="relative isolate overflow-hidden bg-[#FBFCFD] px-6 pt-20 lg:overflow-visible mx-auto max-w-4xl lg:px-2">
+      <div className="relative isolate overflow-hidden bg-[#FBFCFD] dark:bg-[#121216] px-6 pt-20 lg:overflow-visible mx-auto max-w-4xl lg:px-2">
         <div className="mx-auto max-w-3xl pt-12 pb-8 sm:pt-20">
-          <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] leading-normal tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900 ">
+          <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] leading-normal tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900 dark:text-[#f4f4f6] ">
             Everything you need to know.
           </h1>
-          <p className="mt-6 max-w-2xl text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
+          <p className="mt-6 max-w-2xl text-lg max-sm:text-[1rem] leading-8 text-gray-600 dark:text-[#b0b0c0] montserrat-font">
             Find answers to common questions about our maintenance plans, web
             development process, and how we keep your site secure. Can&apos;t find
             what you&apos;re looking for?{" "}
             <Link
               to="/connect"
-              className="text-[#8a1dff] underline hover:underline focus:underline font-medium"
+              className="text-[#8a1dff] dark:text-[#b388ff] underline hover:underline focus:underline font-medium"
             >
               Reach out to us directly.
             </Link>{" "}
@@ -848,7 +848,7 @@ function FAQPage() {
         <div className="mt-14 ">
           {FAQ_Answers.map((section, sectionIndex) => (
             <div key={sectionIndex} className="mb-12">
-              <h2 className="text-2xl font-bold mb-4 text-gray-900">
+              <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-[#f4f4f6]">
                 {section.title}
               </h2>
               <hr className="mb-6" />
@@ -860,14 +860,14 @@ function FAQPage() {
                   return (
                     <li
                       key={faqIndex}
-                      className="border-b border-gray-100 last:border-0"
+                      className="border-b border-gray-100 dark:border-[#2b2b38] last:border-0"
                     >
                       <div className="flex flex-wrap items-center justify-between montserrat-font">
                         <button
                           onClick={() => toggleFAQ(faq.question)}
                           className={`w-full flex justify-between items-center py-5 text-left transition-colors ${
-                            isOpen ? "text-[#6A1FCC]" : "text-gray-900"
-                          } hover:bg-gray-50 focus:outline-none`}
+                            isOpen ? "text-[#6A1FCC] dark:text-[#c9a6ff]" : "text-gray-900 dark:text-[#f4f4f6]"
+                          } hover:bg-gray-50 dark:hover:bg-[#1d1d26] focus:outline-none`}
                         >
                           <span className="font-semibold text-lg max-sm:text-sm">
                             {faq.question}
@@ -879,7 +879,7 @@ function FAQPage() {
 
                         {/* 4. The Answer Section */}
                         {isOpen && (
-                          <div className="w-full pb-6 text-gray-700 montserrat-font leading-relaxed animate-fadeIn">
+                          <div className="w-full pb-6 text-gray-700 dark:text-[#d4d4de] montserrat-font leading-relaxed animate-fadeIn">
                             {faq.answer}
                           </div>
                         )}

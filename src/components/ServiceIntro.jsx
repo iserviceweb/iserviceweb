@@ -26,11 +26,11 @@ const stats = [
 
 function ServiceIntro() {
   return (
-    <div className="relative isolate overflow-hidden bg-[#dbdfe2] max-sm:py-20 sm:pt-20 lg:pt-20">
+    <div className="relative isolate overflow-hidden bg-[#dbdfe2] dark:bg-[#121216] max-sm:py-20 sm:pt-20 lg:pt-20">
       <div className="absolute inset-0 -z-10 h-full w-full overflow-hidden">
         <svg
           aria-hidden="true"
-          className="absolute left-[max(50%,25rem)] top-0 h-[64rem] w-[128rem] -translate-x-1/2 stroke-gray-200 [mask-image:radial-gradient(64rem_64rem_at_top,white,transparent)]"
+          className="absolute left-[max(50%,25rem)] top-0 h-[64rem] w-[128rem] -translate-x-1/2 stroke-gray-200 dark:stroke-[#2b2b38] [mask-image:radial-gradient(64rem_64rem_at_top,white,transparent)]"
         >
           <defs>
             <pattern
@@ -56,10 +56,10 @@ function ServiceIntro() {
 
       <div className="relative isolate mx-auto max-w-7xl px-6 pt-12 sm:pt-20 sm:pb-28 lg:px-44 lg:py-20">
         <div className="mx-auto max-w-2xl lg:mx-0">
-          <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] max-sm:text-[1.72rem] tracking-tighter font-normal text-black">
+          <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] max-sm:text-[1.72rem] tracking-tighter font-normal text-black dark:text-[#f4f4f6]">
             Our Services
           </h1>
-          <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-black montserrat-font">
+          <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-black dark:text-[#f4f4f6] montserrat-font">
             We take the stress out of website management. iServiceWeb
             specializes in keeping your online presence running at peak
             performance through routine maintenance, security monitoring, and
@@ -76,7 +76,7 @@ function ServiceIntro() {
                 <span className="mr-2 shrink-0" aria-hidden="true">
                   {stat.icon}
                 </span>
-                <p className="max-2xl:text-base max-sm:text-sm leading-5 text-black montserrat-font">
+                <p className="max-2xl:text-base max-sm:text-sm leading-5 text-black dark:text-[#f4f4f6] montserrat-font">
                   {stat.name}
                 </p>
               </div>

@@ -230,27 +230,27 @@ function Connect() {
           />
         </div>
       )}
-      <div className="bg-[#FAFAFA] isolate">
+      <div className="bg-[#FAFAFA] dark:bg-[#121216] isolate">
         {!showBookingComponent && (
           <div>
             {!isCustomWebsiteInquiry && !isBookingInquiry ? (
               <div className="mx-auto grid max-w-7xl items-start gap-4 px-2 pb-10 pt-20 sm:px-6 sm:pt-28 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-8 lg:px-8 lg:pb-16 lg:pt-32">
                 <aside className="px-4 pt-5 lg:self-start lg:pt-0">
-                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#7C24D8] montserrat-font sm:text-sm">
+                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#7C24D8] dark:text-[#c9a6ff] montserrat-font sm:text-sm">
                     We’re here to help
                   </p>
-                  <h1 className="mt-3 text-4xl font-normal tracking-tight text-gray-950 sm:text-5xl xl:text-6xl">
+                  <h1 className="mt-3 text-4xl font-normal tracking-tight text-gray-950 dark:text-[#ffffff] sm:text-5xl xl:text-6xl">
                     Let’s Talk
                   </h1>
-                  <p className="mt-3 max-w-lg text-base leading-7 text-gray-600 montserrat-font lg:hidden">
+                  <p className="mt-3 max-w-lg text-base leading-7 text-gray-600 dark:text-[#b0b0c0] montserrat-font lg:hidden">
                     Tell us what you need, and we’ll get back to you promptly.
                   </p>
-                  <p className="mt-5 hidden max-w-lg text-lg leading-8 text-gray-600 montserrat-font lg:block">
+                  <p className="mt-5 hidden max-w-lg text-lg leading-8 text-gray-600 dark:text-[#b0b0c0] montserrat-font lg:block">
                     Have a question or project in mind? Tell us a little about
                     what you need, and our team will follow up with the best
                     next step.
                   </p>
-                  <div className="mt-6 hidden overflow-hidden rounded-3xl border border-white/80 shadow-[0_24px_70px_-44px_rgba(47,76,66,0.5)] lg:block">
+                  <div className="mt-6 hidden overflow-hidden rounded-3xl border border-white/80 dark:border-[#2b2b38] shadow-[0_24px_70px_-44px_rgba(47,76,66,0.5)] lg:block">
                     <img
                       src={contactLandscape}
                       alt="Morning light over a mountain lake and forest"
@@ -282,19 +282,19 @@ function Connect() {
                 }}
               >
                 <div
-                  className="relative w-full max-w-3xl max-h-[85vh] mx-auto bg-[#FBFCFD] rounded-2xl shadow-2xl p-6 lg:p-10 overflow-y-auto mt-16 border border-gray-200"
+                  className="relative w-full max-w-3xl max-h-[85vh] mx-auto bg-[#FBFCFD] dark:bg-[#121216] rounded-2xl shadow-2xl p-6 lg:p-10 overflow-y-auto mt-16 border border-gray-200 dark:border-[#2b2b38]"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  <div className="bg-[#FBFCFD]">
+                  <div className="bg-[#FBFCFD] dark:bg-[#121216]">
                     <div className="flex items-center justify-center mb-6">
-                      <h2 className="text-xl lg:text-2xl font-bold text-gray-900 montserrat-font text-center">
+                      <h2 className="text-xl lg:text-2xl font-bold text-gray-900 dark:text-[#f4f4f6] montserrat-font text-center">
                         {isSmallScreen
                           ? "Review Your Form"
                           : "Review Your Details Before Submitting"}
                       </h2>
                     </div>
                     <button
-                      className="absolute top-6 right-6 lg:top-10 lg:right-10 flex items-center justify-center h-10 w-10 rounded-full border border-gray-300/60 bg-gray-100/50 text-[#8A1DFF] transition-all duration-300 hover:bg-[#8A1DFF] hover:text-white hover:scale-110 shadow-sm"
+                      className="absolute top-6 right-6 lg:top-10 lg:right-10 flex items-center justify-center h-10 w-10 rounded-full border border-gray-300/60 dark:border-[#3a3a4a]/60 bg-gray-100/50 text-[#8A1DFF] dark:text-[#b388ff] transition-all duration-300 hover:bg-[#8A1DFF] hover:text-white hover:scale-110 shadow-sm"
                       onClick={() => {
                         setIsEditing(true);
                       }}

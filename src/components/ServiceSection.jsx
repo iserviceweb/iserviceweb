@@ -128,7 +128,7 @@ function ServiceSection() {
   }, [openServiceIndex]);
 
   return (
-    <div className="bg-[#FBFCFD]">
+    <div className="bg-[#FBFCFD] dark:bg-[#121216]">
       <div className="pt-6">
         <nav aria-label="Breadcrumb">
           <ol className="mx-auto flex max-w-2xl items-center space-x-2 px-4 sm:px-6 lg:max-w-7xl lg:px-8 montserrat-font">
@@ -136,7 +136,7 @@ function ServiceSection() {
               <div className="flex items-center">
                 <Link
                   to="/"
-                  className="mr-2 text-sm font-medium text-gray-900 hover:text-[#6A1FCC] hover:underline"
+                  className="mr-2 text-sm font-medium text-gray-900 dark:text-[#f4f4f6] hover:text-[#6A1FCC] dark:hover:text-[#d9c2ff] hover:underline"
                 >
                   Home
                 </Link>
@@ -153,7 +153,7 @@ function ServiceSection() {
               </div>
             </li>
             <li className="text-sm" aria-current="page">
-              <span className="font-medium text-gray-500">Services</span>
+              <span className="font-medium text-gray-500 dark:text-[#b0b0c0]">Services</span>
             </li>
           </ol>
         </nav>
@@ -171,14 +171,14 @@ function ServiceSection() {
                 type="button"
                 aria-label="Show previous service image"
                 onClick={() => showAdjacentImage(-1)}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#8A1DFF]/25 bg-white text-[#8A1DFF] shadow-sm transition hover:bg-[#F4EEFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A1DFF]"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#8A1DFF]/25 dark:border-[#8A1DFF]/45 bg-white dark:bg-[#18181f] text-[#8A1DFF] dark:text-[#b388ff] shadow-sm transition hover:bg-[#F4EEFF] dark:hover:bg-[#2a2140] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A1DFF]"
               >
                 <ChevronLeftIcon className="h-5 w-5" aria-hidden="true" />
               </button>
               <p
                 aria-live="polite"
                 aria-atomic="true"
-                className="min-w-24 text-center text-sm font-medium text-gray-600 montserrat-font"
+                className="min-w-24 text-center text-sm font-medium text-gray-600 dark:text-[#b0b0c0] montserrat-font"
               >
                 {IMAGES[activeImageIndex].label} · {activeImageIndex + 1} of{" "}
                 {IMAGES.length}
@@ -187,7 +187,7 @@ function ServiceSection() {
                 type="button"
                 aria-label="Show next service image"
                 onClick={() => showAdjacentImage(1)}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#8A1DFF]/25 bg-white text-[#8A1DFF] shadow-sm transition hover:bg-[#F4EEFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A1DFF]"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#8A1DFF]/25 dark:border-[#8A1DFF]/45 bg-white dark:bg-[#18181f] text-[#8A1DFF] dark:text-[#b388ff] shadow-sm transition hover:bg-[#F4EEFF] dark:hover:bg-[#2a2140] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A1DFF]"
               >
                 <ChevronRightIcon className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -204,28 +204,28 @@ function ServiceSection() {
         {/* Service info */}
         <div className="mx-auto max-w-2xl px-4 pb-16 pt-10 sm:px-6 lg:grid lg:max-w-7xl lg:grid-cols-3 lg:grid-rows-[auto,auto,1fr] lg:gap-x-8 lg:px-8 lg:pb-24 lg:pt-16">
           <div className="lg:col-span-2 lg:border-r lg:border-gray-200 lg:pr-8">
-            <h2 className="text-2xl font-normal tracking-tight text-gray-900 sm:text-3xl">
+            <h2 className="text-2xl font-normal tracking-tight text-gray-900 dark:text-[#f4f4f6] sm:text-3xl">
               Keep Your Website Running Smoothly
             </h2>
           </div>
 
           <div className="mt-4 lg:row-span-3 lg:mt-0">
             <div className="mt-6 space-y-6 montserrat-font">
-              <p className="text-sm leading-6 text-gray-600">
+              <p className="text-sm leading-6 text-gray-600 dark:text-[#b0b0c0]">
                 Interested in keeping your website running smoothly and
                 up-to-date? We specialize in maintaining, updating, and
                 improving existing websites to ensure they stay functional,
                 secure, and optimized.{" "}
                 <Link
                   to="/service-scope"
-                  className="font-semibold text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline"
+                  className="font-semibold text-[#8A1DFF] dark:text-[#b388ff] hover:text-[#6A1FCC] dark:hover:text-[#d9c2ff] hover:underline"
                 >
                   See our full service scope
                 </Link>{" "}
                 or{" "}
                 <Link
                   to="/connect"
-                  className="font-semibold text-[#8A1DFF] hover:text-[#6A1FCC] hover:underline"
+                  className="font-semibold text-[#8A1DFF] dark:text-[#b388ff] hover:text-[#6A1FCC] dark:hover:text-[#d9c2ff] hover:underline"
                 >
                   contact us
                 </Link>{" "}
@@ -245,11 +245,11 @@ function ServiceSection() {
 
           <div className="py-10 lg:col-span-2 lg:col-start-1 lg:border-r lg:border-gray-200 lg:pb-16 lg:pr-8 lg:pt-6">
             <div className="space-y-6">
-              <p className="font-normal text-gray-600 montserrat-font">
+              <p className="font-normal text-gray-600 dark:text-[#b0b0c0] montserrat-font">
                 Need a new website? We can help with that too —{" "}
                 <Link
                   to="/connect"
-                  className="font-medium text-[#8a1dff] underline hover:text-[#6A1FCC] focus:underline"
+                  className="font-medium text-[#8a1dff] dark:text-[#b388ff] underline hover:text-[#6A1FCC] dark:hover:text-[#d9c2ff] focus:underline"
                 >
                   contact us
                 </Link>{" "}
@@ -258,7 +258,7 @@ function ServiceSection() {
             </div>
 
             <div className="mt-10">
-              <h3 className="text-base font-medium text-gray-900 montserrat-font">
+              <h3 className="text-base font-medium text-gray-900 dark:text-[#f4f4f6] montserrat-font">
                 Services We Specialize In
               </h3>
 
@@ -270,7 +270,7 @@ function ServiceSection() {
                       <li
                         key={service.name}
                         ref={isOpen ? activeItemRef : null}
-                        className="relative flex items-center justify-between text-gray-600"
+                        className="relative flex items-center justify-between text-gray-600 dark:text-[#b0b0c0]"
                       >
                         <span>{service.name}</span>
 
@@ -281,7 +281,7 @@ function ServiceSection() {
                           onClick={() =>
                             setOpenServiceIndex(isOpen ? null : index)
                           }
-                          className="ml-2 shrink-0 rounded-full p-0.5 text-[#8A1DFF] transition-colors hover:text-[#6A1FCC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A1DFF]"
+                          className="ml-2 shrink-0 rounded-full p-0.5 text-[#8A1DFF] dark:text-[#b388ff] transition-colors hover:text-[#6A1FCC] dark:hover:text-[#d9c2ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A1DFF]"
                         >
                           <InformationCircleIcon
                             aria-hidden="true"
@@ -293,10 +293,10 @@ function ServiceSection() {
                           <div
                             role="region"
                             aria-label={service.name}
-                            className="absolute right-0 top-full z-20 mt-2 w-72 max-w-[calc(100vw-3rem)] rounded border-l-2 border-[#8A1DFF] bg-[#F2E9FF] p-3 text-sm text-[#1C1C1E] shadow-md"
+                            className="absolute right-0 top-full z-20 mt-2 w-72 max-w-[calc(100vw-3rem)] rounded border-l-2 border-[#8A1DFF] bg-[#F2E9FF] dark:bg-[#1d1d26] p-3 text-sm text-[#1C1C1E] dark:text-[#f4f4f6] shadow-md"
                           >
                             <p className="font-semibold">{service.name}:</p>
-                            <p className="mt-1 text-xs leading-5 text-gray-800">
+                            <p className="mt-1 text-xs leading-5 text-gray-800 dark:text-[#e6e6ec]">
                               {service.description}
                             </p>
                           </div>
@@ -319,14 +319,14 @@ function ServiceImage({ image }) {
 
   return (
     <figure>
-      <figcaption className="mb-2 text-sm font-semibold uppercase tracking-wide text-gray-600 montserrat-font">
+      <figcaption className="mb-2 text-sm font-semibold uppercase tracking-wide text-gray-600 dark:text-[#b0b0c0] montserrat-font">
         {image.label}
       </figcaption>
       <div
         className={`aspect-square overflow-hidden rounded-xl shadow-lg ${
           isBeforeImage
-            ? "border border-gray-200 bg-[#F1F3F8]"
-            : "border border-[#8A1DFF]/20 bg-[#F1F3F8]"
+            ? "border border-gray-200 dark:border-[#2b2b38] bg-[#F1F3F8] dark:bg-[#1d1d26]"
+            : "border border-[#8A1DFF]/20 bg-[#F1F3F8] dark:bg-[#1d1d26]"
         }`}
       >
         <img

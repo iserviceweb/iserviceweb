@@ -48,6 +48,174 @@
     U+A720-A7FF;
 }
 
+/* ----------------------------------------------------------------
+   Theme tokens
+   ---------------------------------------------------------------- */
+:root {
+  --isw-bg: #fbfcfd;
+  --isw-bg-elevated: #ffffff;
+  --isw-bg-subtle: #f4f5f7;
+  --isw-bg-muted: #f7f7fa;
+  --isw-border: #e5e7eb;
+  --isw-text: #111827;
+  --isw-text-muted: #4b5563;
+  --isw-accent: #8a1dff;
+  --isw-accent-strong: #6a1fcc;
+  --isw-accent-soft: #f4eeff;
+  --isw-accent-soft-border: #d9c2ff;
+  --isw-accent-link: #5a00cc;
+  --isw-pill-from: #e2f8fc;
+  --isw-pill-to: #f2e9ff;
+  --isw-card-shadow: 0 14px 40px -28px rgb(45 27 78 / 35%);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --isw-bg: #121216;
+  --isw-bg-elevated: #18181f;
+  --isw-bg-subtle: #1d1d26;
+  --isw-bg-muted: #16161d;
+  --isw-border: #2b2b38;
+  --isw-text: #f4f4f6;
+  --isw-text-muted: #b0b0c0;
+  --isw-accent: #a55cff;
+  --isw-accent-strong: #c9a6ff;
+  --isw-accent-soft: #241a38;
+  --isw-accent-soft-border: #4c3570;
+  --isw-accent-link: #c9a6ff;
+  --isw-pill-from: #123340;
+  --isw-pill-to: #2c1b4a;
+  --isw-card-shadow: 0 18px 44px -26px rgb(0 0 0 / 70%);
+}
+
+html[data-theme="dark"] body {
+  background-color: var(--isw-bg);
+  color: var(--isw-text);
+}
+
+/* Existing literal light-surface colors are re-mapped to design tokens
+   under the dark theme so the whole site adapts consistently. */
+html[data-theme="dark"] .bg-\[\#FBFCFD\],
+html[data-theme="dark"] .bg-\[\#FAFAFA\] {
+  background-color: var(--isw-bg);
+}
+
+html[data-theme="dark"] .bg-\[\#F9F5FF\],
+html[data-theme="dark"] .bg-\[\#F8F5FF\],
+html[data-theme="dark"] .bg-\[\#F6F0FF\],
+html[data-theme="dark"] .bg-\[\#F4FBFE\] {
+  background-color: var(--isw-bg-elevated);
+}
+
+html[data-theme="dark"] .bg-\[\#F4EEFF\],
+html[data-theme="dark"] .bg-\[\#F2E9FF\],
+html[data-theme="dark"] .bg-\[\#F7F7FA\],
+html[data-theme="dark"] .bg-\[\#F1F3F8\] {
+  background-color: var(--isw-bg-subtle);
+}
+
+html[data-theme="dark"] .bg-\[\#dbdfe2\] {
+  background-color: var(--isw-bg);
+}
+
+html[data-theme="dark"] .bg-\[\#E2F8FC\]\/60 {
+  background-color: rgb(18 18 22 / 60%);
+}
+
+html[data-theme="dark"] .text-\[\#5A00CC\],
+html[data-theme="dark"] .text-\[\#7C24D8\] {
+  color: var(--isw-accent-strong);
+}
+
+html[data-theme="dark"] .text-\[\#8A1DFF\],
+html[data-theme="dark"] .text-\[\#8a1dff\] {
+  color: var(--isw-accent);
+}
+
+html[data-theme="dark"] .border-\[\#D9C2FF\],
+html[data-theme="dark"] .border-\[\#CFEFF6\],
+html[data-theme="dark"] .border-\[\#E7D7FF\],
+html[data-theme="dark"] .border-\[\#8A1DFF\]\/40,
+html[data-theme="dark"] .border-\[\#8A1DFF\]\/20,
+html[data-theme="dark"] .border-\[\#8A1DFF\]\/15 {
+  border-color: var(--isw-accent-soft-border);
+}
+
+html[data-theme="dark"] .from-\[\#E2F8FC\] {
+  --tw-gradient-from: var(--isw-pill-from) var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(18 51 64 / 0%) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+
+html[data-theme="dark"] .to-\[\#F2E9FF\] {
+  --tw-gradient-to: var(--isw-pill-to) var(--tw-gradient-to-position);
+}
+
+html[data-theme="dark"] .to-\[\#E9D5FF\] {
+  --tw-gradient-to: #3d2a63 var(--tw-gradient-to-position);
+}
+
+html[data-theme="dark"] .from-\[\#D3F4FB\] {
+  --tw-gradient-from: #164452 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(22 68 82 / 0%) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+
+/* FAQ AI gradient: keep "AI" legible on the dark navbar/footer/pill surfaces. */
+html[data-theme="dark"] .faq-ai-gradient {
+  background: conic-gradient(
+    from var(--faq-ai-angle, 0deg),
+    #67e8f9,
+    #a5b4fc,
+    #d8b4fe,
+    #f0abfc,
+    #67e8f9
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  filter: drop-shadow(0 0 1px rgb(165 180 252 / 45%));
+}
+
+html[data-theme="dark"] .faq-assistant-cta {
+  box-shadow:
+    0 0 14px 2px rgb(138 29 255 / 30%),
+    0 0 20px 4px rgb(0 183 219 / 16%);
+}
+
+/*
+  Navbar "FAQ AI" label. In dark mode the animated gradient's blues and
+  purples were dim next to the white nav links, so the "AI" span gets a
+  solid, full-contrast color that matches the surrounding link text.
+*/
+.faq-ai-nav-label {
+  font-weight: 600;
+}
+
+html[data-theme="dark"] .faq-ai-nav-label {
+  color: #ffffff;
+  background: none;
+  background-clip: border-box;
+  -webkit-background-clip: border-box;
+  filter: none;
+  animation: none;
+}
+
+html[data-theme="light"] .faq-ai-nav-label {
+  color: transparent;
+  background: conic-gradient(
+    from var(--faq-ai-angle, 0deg),
+    #006b8f,
+    #1d4ed8,
+    #6a1fcc,
+    #a21caf,
+    #006b8f
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  filter: drop-shadow(0 0 1px rgb(65 105 225 / 25%));
+  animation: faq-ai-color-rotation 6s linear infinite;
+}
+
 @property --faq-ai-angle {
   syntax: "<angle>";
   initial-value: 0deg;
@@ -92,7 +260,7 @@
 @layer base {
   html {
     font-family: 'Zen Dots', cursive;
-    background-color: #FBFCFD;
+    background-color: var(--isw-bg);
   }
   .zen-dots-font {
     font-family: 'Zen Dots', cursive;
@@ -102,6 +270,9 @@
   }
   .error-color{
     color:#D32F2F;
+  }
+  html[data-theme="dark"] .error-color {
+    color: #ff8a8a;
   }
 
   .blue_theme {

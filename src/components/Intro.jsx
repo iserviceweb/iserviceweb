@@ -17,7 +17,7 @@ function Intro() {
   );
 
   return (
-    <div className="bg-[#FBFCFD]">
+    <div className="bg-[#FBFCFD] dark:bg-[#121216]">
       <div className="relative isolate overflow-hidden px-6 pt-12 lg:px-8">
         <div
           className="absolute inset-x-0 -top-40 -z-10 transform-gpu overflow-hidden blur-3xl sm:-top-80"
@@ -42,16 +42,16 @@ function Intro() {
             </Link>
           </div>
           <div className="text-center">
-            <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900">
+            <h1 className="lg:text-6xl md:text-[3rem] sm:text-[2rem] tracking-tighter max-sm:text-[1.72rem] font-normal text-gray-900 dark:text-[#f4f4f6]">
               {pageTitle}
             </h1>
-            <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 montserrat-font">
+            <p className="mt-6 text-lg max-sm:text-[1rem] leading-8 text-gray-600 dark:text-[#b0b0c0] montserrat-font">
               Stop worrying about updates, security, and technical glitches. At
               iServiceWeb, we build, maintain, and optimize your digital
               presence so you can focus on what you do best—running your
               business.
             </p>
-            <p className="mt-4 text-base max-sm:text-sm font-medium text-gray-800 montserrat-font">
+            <p className="mt-4 text-base max-sm:text-sm font-medium text-gray-800 dark:text-[#e6e6ec] montserrat-font">
               Expert care for the life of your website.
             </p>
             <div className="mt-10 flex items-center justify-center gap-x-6 montserrat-font">
@@ -63,7 +63,7 @@ function Intro() {
               </Link>
               <Link
                 to="/about"
-                className="rounded-md border border-[#8A1DFF] px-4 py-2.5 text-sm font-medium text-[#8A1DFF] transition-colors hover:bg-[#8A1DFF]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8A1DFF]"
+                className="rounded-md border border-[#8A1DFF] dark:border-[#8A1DFF]/60 px-4 py-2.5 text-sm font-medium text-[#8A1DFF] dark:text-[#c9a6ff] transition-colors hover:bg-[#8A1DFF]/10 dark:hover:bg-[#8A1DFF]/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8A1DFF]"
               >
                 Learn more
               </Link>
@@ -71,7 +71,7 @@ function Intro() {
             <div className="mt-7 flex justify-center">
               <Link
                 to="/faq"
-                className="faq-assistant-cta inline-flex items-center gap-2 rounded-full border border-[#8A1DFF]/40 bg-gradient-to-r from-[#E2F8FC] to-[#F2E9FF] px-5 py-3 text-sm font-semibold text-[#5A00CC] transition-all hover:from-[#D3F4FB] hover:to-[#E9D5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8A1DFF]"
+                className="faq-assistant-cta inline-flex items-center gap-2 rounded-full border border-[#8A1DFF]/40 dark:border-[#8A1DFF]/55 bg-gradient-to-r from-[#E2F8FC] to-[#F2E9FF] px-5 py-3 text-sm font-semibold text-[#5A00CC] dark:text-[#e4d4ff] transition-all hover:from-[#D3F4FB] hover:to-[#E9D5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8A1DFF]"
               >
                 <SparklesIcon
                   aria-hidden="true"

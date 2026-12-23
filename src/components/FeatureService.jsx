@@ -37,28 +37,28 @@ const features = [
 
 function FeatureService() {
   return (
-    <div className="overflow-hidden bg-[#FBFCFD] py-20 sm:py-20">
+    <div className="overflow-hidden bg-[#FBFCFD] dark:bg-[#121216] py-20 sm:py-20">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-2">
           <div className="lg:pr-8 lg:pt-4">
             <div className="lg:max-w-lg ">
-              <p className="mt-2 max-sm:text-[1.72rem] font-normal tracking-tighter text-gray-900 sm:text-3xl">
-                <span className="text-[#8A1DFF]">Top Rated</span> Services
+              <p className="mt-2 max-sm:text-[1.72rem] font-normal tracking-tighter text-gray-900 dark:text-[#f4f4f6] sm:text-3xl">
+                <span className="text-[#8A1DFF] dark:text-[#b388ff]">Top Rated</span> Services
               </p>
-              <p className="mt-6 text-lg leading-8 max-sm:text-[1rem] text-gray-600 montserrat-font">
+              <p className="mt-6 text-lg leading-8 max-sm:text-[1rem] text-gray-600 dark:text-[#b0b0c0] montserrat-font">
                 Is your websites up to date? Our experts ensure design
                 integrity, responsiveness, and flawless functionality. Keep your
                 online presence fresh and engaging.{" "}
               </p>
-              <dl className="mt-10 max-w-xl space-y-8 text-base leading-7 text-gray-600 lg:max-w-none">
+              <dl className="mt-10 max-w-xl space-y-8 text-base leading-7 text-gray-600 dark:text-[#b0b0c0] lg:max-w-none">
                 {features.map((feature) => (
                   <div
                     key={feature.name}
                     className="relative pl-9 montserrat-font"
                   >
-                    <dt className="inline font-semibold text-gray-900">
+                    <dt className="inline font-semibold text-gray-900 dark:text-[#f4f4f6]">
                       <feature.icon
-                        className="absolute left-1 top-1 h-5 w-5 text-[#8A1DFF] hover:text-[#6A1FCC]"
+                        className="absolute left-1 top-1 h-5 w-5 text-[#8A1DFF] dark:text-[#b388ff] hover:text-[#6A1FCC] dark:hover:text-[#d9c2ff]"
                         aria-hidden="true"
                       />
                       {feature.name}

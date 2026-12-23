@@ -106,7 +106,7 @@ const CookieConsentBanner = () => {
   return (
     <>
       {bannerVisible && (
-        <section className="fixed z-[60] bottom-3 left-3 right-3 max-w-md p-3 mx-auto bg-[#F9F5FF] border border-gray-200 dark:bg-gray-800 sm:left-12 sm:right-auto sm:p-4 sm:bottom-16 rounded-2xl drop-shadow-2xl">
+        <section className="fixed z-[60] bottom-3 left-3 right-3 max-w-md p-3 mx-auto bg-[#F9F5FF] dark:bg-[#18181f] border border-gray-200 dark:border-[#2b2b38] sm:left-12 sm:right-auto sm:p-4 sm:bottom-16 rounded-2xl drop-shadow-2xl">
           <h2 className="pr-7 text-sm font-semibold text-gray-800 dark:text-white">
             🥠 Cookie Notice
           </h2>
@@ -116,7 +116,7 @@ const CookieConsentBanner = () => {
             cookies for analytics and live chat.{" "}
             <Link
               to="/privacy"
-              className="font-semibold text-[#5A00CC] underline underline-offset-2 hover:text-[#4A0FAF] dark:text-[#C9A6FF]"
+              className="font-semibold text-[#5A00CC] dark:text-[#c9a6ff] underline underline-offset-2 hover:text-[#4A0FAF] dark:text-[#C9A6FF]"
             >
               Privacy
             </Link>

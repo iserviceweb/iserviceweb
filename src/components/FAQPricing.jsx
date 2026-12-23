@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 
 const LINK_CLASS =
-  "font-medium text-[#8A1DFF] underline decoration-[#8A1DFF] underline-offset-2 hover:text-[#6A1FCC] hover:decoration-[#6A1FCC]";
+  "font-medium text-[#8A1DFF] dark:text-[#b388ff] underline decoration-[#8A1DFF] underline-offset-2 hover:text-[#6A1FCC] dark:hover:text-[#d9c2ff] hover:decoration-[#6A1FCC]";
 
 const PricingFAQs = [
   {
@@ -202,12 +202,12 @@ const FAQPricing = () => {
   };
 
   return (
-    <div className="relative isolate overflow-hidden bg-[#FBFCFD] mx-auto max-w-4xl py-20 px-8 max-sm:py-6">
+    <div className="relative isolate overflow-hidden bg-[#FBFCFD] dark:bg-[#121216] mx-auto max-w-4xl py-20 px-8 max-sm:py-6">
       <div>
-        <h2 className="text-center pt-10 pb-4 tracking-tighter max-sm:text-[1.5rem] font-normal text-gray-900 lg:text-4xl md:text-3xl sm:text-[2rem]">
+        <h2 className="text-center pt-10 pb-4 tracking-tighter max-sm:text-[1.5rem] font-normal text-gray-900 dark:text-[#f4f4f6] lg:text-4xl md:text-3xl sm:text-[2rem]">
           Frequently Asked Questions
         </h2>
-        <hr className="mb-10 border-gray-200" />
+        <hr className="mb-10 border-gray-200 dark:border-[#2b2b38]" />
 
         {PricingFAQs.map((faq) => {
           const isThisOneOpen = expandedQuestion === faq.question;
@@ -215,31 +215,31 @@ const FAQPricing = () => {
           return (
             <div
               key={faq.question}
-              className="mb-4 border-b border-gray-200 montserrat-font"
+              className="mb-4 border-b border-gray-200 dark:border-[#2b2b38] montserrat-font"
             >
               <button
                 type="button"
                 aria-expanded={isThisOneOpen}
                 onClick={() => toggleFAQ(faq.question)}
-                className="w-full flex justify-between items-center py-4 text-left hover:bg-gray-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A1DFF] rounded"
+                className="w-full flex justify-between items-center py-4 text-left hover:bg-gray-50 dark:hover:bg-[#1d1d26] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A1DFF] rounded"
               >
                 <span
                   className={`text-xl max-sm:text-sm font-semibold ${
-                    isThisOneOpen ? "text-[#8a1dff]" : "text-gray-900"
+                    isThisOneOpen ? "text-[#8a1dff] dark:text-[#b388ff]" : "text-gray-900 dark:text-[#f4f4f6]"
                   }`}
                 >
                   {faq.question}
                 </span>
                 <span
                   aria-hidden="true"
-                  className="text-2xl text-[#8a1dff] ml-4"
+                  className="text-2xl text-[#8a1dff] dark:text-[#b388ff] ml-4"
                 >
                   {isThisOneOpen ? "-" : "+"}
                 </span>
               </button>
 
               {isThisOneOpen && (
-                <div className="pb-6 text-gray-800 montserrat-font">
+                <div className="pb-6 text-gray-800 dark:text-[#e6e6ec] montserrat-font">
                   {faq.answer}
                 </div>
               )}
