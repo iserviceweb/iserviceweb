@@ -805,14 +805,37 @@ const findFAQMatches = (query) => {
     .slice(0, 1);
 };
 
+function pickSuggestedQuestions(count, exclude = []) {
+  const excludeSet = new Set(exclude);
+  const pool = FAQ_SUGGESTED_QUESTIONS.filter(
+    (question) => !excludeSet.has(question)
+  );
+  const shuffled = [...pool].sort(() => Math.random() - 0.5);
+  return shuffled.slice(0, count);
+}
+
 function FAQPage() {
   const [expandedQuestion, setExpandedQuestion] = useState(null);
   const [suggestedQuestions, setSuggestedQuestions] = useState([]);
 
   useEffect(() => {
-    const shuffle = [...FAQ_SUGGESTED_QUESTIONS].sort(() => Math.random() - 0.5);
-    setSuggestedQuestions(shuffle.slice(0, 3));
+    setSuggestedQuestions(pickSuggestedQuestions(3));
   }, []);
+
+  // Replace the clicked pick with a fresh question that is not already shown,
+  // so the visitor can keep clicking new picks.
+  const replaceSuggestedQuestion = (clickedQuestion) => {
+    setSuggestedQuestions((current) => {
+      const replacement = pickSuggestedQuestions(1, [
+        ...current,
+        clickedQuestion,
+      ]);
+      if (replacement.length === 0) return current;
+      return current.map((question) =>
+        question === clickedQuestion ? replacement[0] : question
+      );
+    });
+  };
 
   const toggleFAQ = (questionText) => {
     // 2. Logic: If clicking the same one, close it. Otherwise, open the new one.
@@ -842,6 +865,7 @@ function FAQPage() {
         </div>
         <AIChatbot
           suggestedQuestions={suggestedQuestions}
+          onSuggestedQuestionClick={replaceSuggestedQuestion}
           onSearchFAQ={findFAQMatches}
           renderFAQAnswer={(answer) => <TypedFAQAnswer answer={answer} />}
         />

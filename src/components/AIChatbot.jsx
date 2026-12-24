@@ -5,22 +5,18 @@ import {
   SparklesIcon,
 } from "@heroicons/react/24/outline";
 import { Link } from "react-router-dom";
-import { linkifyAnswer } from "../utils/linkify";
+import { formatAIAnswer } from "../utils/formatAIAnswer";
+import {
+  AI_LIMIT_STORAGE_KEY,
+  consumeQuestion,
+  getRemainingToday,
+  getVisitorId,
+  refundQuestion,
+} from "../utils/aiLimit";
 
-const VISITOR_ID_KEY = "isw-ai-chat-visitor";
-const VISITOR_ID_PATTERN = /^[a-zA-Z0-9-]{16,80}$/;
 const MAX_USER_MESSAGE_LENGTH = 500;
-
-function getVisitorId() {
-  const existingId = window.localStorage.getItem(VISITOR_ID_KEY);
-  if (existingId && VISITOR_ID_PATTERN.test(existingId)) return existingId;
-
-  const visitorId =
-    window.crypto?.randomUUID?.() ??
-    `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`;
-  window.localStorage.setItem(VISITOR_ID_KEY, visitorId);
-  return visitorId;
-}
+const LIMIT_MESSAGE =
+  "You’ve used your 3 free AI questions for today. You can keep searching our FAQs for free below.";
 
 function FallbackLinks() {
   return (
@@ -39,18 +35,41 @@ function FallbackLinks() {
 
 function AIChatbot({
   suggestedQuestions = [],
+  onSuggestedQuestionClick,
   onSearchFAQ,
   renderFAQAnswer,
 }) {
   const [draft, setDraft] = useState("");
   const [isSending, setIsSending] = useState(false);
-  const [questionsRemaining, setQuestionsRemaining] = useState(null);
-  const [limitMessage, setLimitMessage] = useState("");
+  const [questionsRemaining, setQuestionsRemaining] = useState(() =>
+    getRemainingToday(),
+  );
+  const [limitMessage, setLimitMessage] = useState(() =>
+    getRemainingToday() === 0 ? LIMIT_MESSAGE : "",
+  );
   const [messages, setMessages] = useState([]);
   const logRef = useRef(null);
   const textareaRef = useRef(null);
 
   const isFAQFallbackMode = Boolean(limitMessage);
+
+  // Keep the count in sync when another tab changes it or the day rolls over.
+  useEffect(() => {
+    const syncLimit = () => {
+      const remaining = getRemainingToday();
+      setQuestionsRemaining(remaining);
+      setLimitMessage(remaining === 0 ? LIMIT_MESSAGE : "");
+    };
+    const handleStorage = (event) => {
+      if (event.key === AI_LIMIT_STORAGE_KEY) syncLimit();
+    };
+    window.addEventListener("storage", handleStorage);
+    const intervalId = window.setInterval(syncLimit, 60 * 1000);
+    return () => {
+      window.removeEventListener("storage", handleStorage);
+      window.clearInterval(intervalId);
+    };
+  }, []);
 
   useEffect(() => {
     if (!logRef.current || messages.length === 0) return;
@@ -127,11 +146,25 @@ function AIChatbot({
       return;
     }
 
+    // Browser-side daily limit: 3 AI questions per device per Pacific day.
+    const remainingAfterThis = consumeQuestion();
+    if (remainingAfterThis === null) {
+      setDraft("");
+      resetTextarea();
+      setQuestionsRemaining(0);
+      setLimitMessage(LIMIT_MESSAGE);
+      appendFAQResult(question);
+      return;
+    }
+    setQuestionsRemaining(remainingAfterThis);
+
     let visitorId;
     try {
       visitorId = getVisitorId();
     } catch (error) {
       console.error("Could not access chat visitor storage:", error?.name);
+      refundQuestion();
+      setQuestionsRemaining(getRemainingToday());
       appendFAQResult(question, {
         prefixNotice:
           "Browser storage is unavailable for the AI limit tracker, so here’s the closest match from our FAQs instead.",
@@ -197,15 +230,16 @@ function AIChatbot({
         const hitLimit =
           result.code === "visitor-limit" || result.code === "daily-limit";
 
-        if (Number.isInteger(result.questionsRemaining)) {
-          setQuestionsRemaining(result.questionsRemaining);
-        }
-
         if (hitLimit) {
+          // The server rejected this question, so it should not count here.
+          refundQuestion();
+          setQuestionsRemaining(0);
           setLimitMessage(
             result.message || "The assistant has reached its limit for today.",
           );
-          setQuestionsRemaining(0);
+        } else {
+          refundQuestion();
+          setQuestionsRemaining(getRemainingToday());
         }
 
         const faqFallbackMatches =
@@ -246,10 +280,7 @@ function AIChatbot({
         return;
       }
 
-      if (
-        typeof result.answer !== "string" ||
-        !Number.isInteger(result.questionsRemaining)
-      ) {
+      if (typeof result.answer !== "string") {
         throw new Error("The assistant returned an invalid response.");
       }
 
@@ -270,14 +301,14 @@ function AIChatbot({
           text: result.answer,
         },
       ]);
-      setQuestionsRemaining(result.questionsRemaining);
-      if (result.questionsRemaining === 0) {
-        setLimitMessage(
-          "You’ve used your 3 free AI questions for today. You can keep searching our FAQs for free below.",
-        );
+      if (remainingAfterThis === 0) {
+        setLimitMessage(LIMIT_MESSAGE);
       }
     } catch (error) {
       console.error("Chatbot request failed:", error?.name || "unknown error");
+      // No answer was produced, so the question does not count against the day.
+      refundQuestion();
+      setQuestionsRemaining(getRemainingToday());
       replacePendingUser((currentMessages) => [
         ...currentMessages,
         {
@@ -315,6 +346,8 @@ function AIChatbot({
   const handleSuggestedClick = (question) => {
     if (isSending) return;
     appendFAQResult(question);
+    // Let the parent swap this pick for a fresh one right after it is used.
+    onSuggestedQuestionClick?.(question);
   };
 
   return (
@@ -355,9 +388,7 @@ function AIChatbot({
             />
             {isFAQFallbackMode
               ? "FAQ search active"
-              : questionsRemaining === null
-                ? "Up to 3 free AI questions/day"
-                : `${questionsRemaining} free AI question${questionsRemaining === 1 ? "" : "s"} left`}
+              : `${questionsRemaining} free AI question${questionsRemaining === 1 ? "" : "s"} left`}
           </span>
         </div>
 
@@ -417,9 +448,7 @@ function AIChatbot({
                       <SparklesIcon className="h-3 w-3" aria-hidden="true" />
                       AI Answer
                     </span>
-                    <p className="whitespace-pre-wrap">
-                      {linkifyAnswer(message.text)}
-                    </p>
+                    <div>{formatAIAnswer(message.text)}</div>
                   </div>
                 </div>
               );
