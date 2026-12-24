@@ -5,6 +5,7 @@ import {
   SparklesIcon,
 } from "@heroicons/react/24/outline";
 import { Link } from "react-router-dom";
+import { linkifyAnswer } from "../utils/linkify";
 
 const VISITOR_ID_KEY = "isw-ai-chat-visitor";
 const VISITOR_ID_PATTERN = /^[a-zA-Z0-9-]{16,80}$/;
@@ -416,7 +417,9 @@ function AIChatbot({
                       <SparklesIcon className="h-3 w-3" aria-hidden="true" />
                       AI Answer
                     </span>
-                    <p className="whitespace-pre-wrap">{message.text}</p>
+                    <p className="whitespace-pre-wrap">
+                      {linkifyAnswer(message.text)}
+                    </p>
                   </div>
                 </div>
               );
