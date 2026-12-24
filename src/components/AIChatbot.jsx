@@ -231,13 +231,16 @@ function AIChatbot({
           result.code === "visitor-limit" || result.code === "daily-limit";
 
         if (hitLimit) {
-          // The server rejected this question, so it should not count here.
-          refundQuestion();
+          // The server has used up this visitor's (or the site's) daily
+          // allowance. Keep the question counted locally so the badge and
+          // FAQ fallback stay in sync with the server.
           setQuestionsRemaining(0);
           setLimitMessage(
             result.message || "The assistant has reached its limit for today.",
           );
         } else {
+          // No answer was produced (e.g. provider outage), so the question
+          // should not count against the device.
           refundQuestion();
           setQuestionsRemaining(getRemainingToday());
         }
@@ -303,6 +306,8 @@ function AIChatbot({
       ]);
       if (remainingAfterThis === 0) {
         setLimitMessage(LIMIT_MESSAGE);
+      } else {
+        setQuestionsRemaining(remainingAfterThis);
       }
     } catch (error) {
       console.error("Chatbot request failed:", error?.name || "unknown error");
